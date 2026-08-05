@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Leaf, Video } from "lucide-react";
+import { ArrowRight, Leaf, Navigation, Video } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -14,6 +14,17 @@ const apps = [
     href: "/dda",
     docsHref: "/dda/docs",
     icon: Video,
+  },
+  {
+    slug: "navigate",
+    name: "NavigateMyDay",
+    shortName: "NavigateMyDay",
+    description:
+      "Your calendar stops and go-to places, ready for one-tap directions. The iOS app that turns a busy day into a clear next destination.",
+    status: "Coming soon",
+    href: "/navigate",
+    docsHref: null,
+    icon: Navigation,
   },
 ];
 
@@ -40,6 +51,8 @@ export default function AppsHomePage() {
         <div className="mt-12 grid gap-5">
           {apps.map((app) => {
             const Icon = app.icon;
+            const isWip =
+              app.status === "Work in Progress" || app.status === "Coming soon";
             return (
               <article
                 key={app.slug}
@@ -55,7 +68,11 @@ export default function AppsHomePage() {
                         <h2 className="text-xl font-semibold text-ink">
                           {app.name}
                         </h2>
-                        <span className="rounded-full bg-glow/80 px-2.5 py-0.5 text-xs font-medium text-forest">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium text-forest ${
+                            isWip ? "bg-mist" : "bg-glow/80"
+                          }`}
+                        >
                           {app.status}
                         </span>
                       </div>
@@ -73,12 +90,14 @@ export default function AppsHomePage() {
                       Learn more
                       <ArrowRight className="h-4 w-4" />
                     </Link>
-                    <Link
-                      href={app.docsHref}
-                      className="inline-flex items-center rounded-full border border-forest/15 px-4 py-2.5 text-sm font-medium text-forest transition hover:bg-mist/60"
-                    >
-                      Documentation
-                    </Link>
+                    {app.docsHref ? (
+                      <Link
+                        href={app.docsHref}
+                        className="inline-flex items-center rounded-full border border-forest/15 px-4 py-2.5 text-sm font-medium text-forest transition hover:bg-mist/60"
+                      >
+                        Documentation
+                      </Link>
+                    ) : null}
                   </div>
                 </div>
               </article>

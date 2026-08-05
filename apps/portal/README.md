@@ -14,6 +14,7 @@ Monorepo for the fenna.tech company site and apps portal.
 | `/` | Catalog of fenna software |
 | `/dda` | Plain-language landing page for the secure upload portal |
 | `/dda/docs` | Full documentation (Nextra + search) |
+| `/navigate` | Plain-language landing page for NavigateMyDay (WIP) |
 
 ## Develop
 
