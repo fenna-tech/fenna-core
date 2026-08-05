@@ -53,7 +53,7 @@ Point DNS accordingly (A/CNAME records to each deployment). No middleware subdom
 - Framer Motion + Lucide icons
 - Nextra 4.5 docs theme + Pagefind search (`apps/portal`)
 
-> Nextra is pinned to **4.5.1** because 4.6.1 currently breaks under Zod 4.4 (`Layout` children validation). Bump when a fixed release ships.
+> Nextra is **exact-pinned to 4.5.1** (not `^4.5.1`). Version 4.6.x breaks docs prerender under Zod 4.4 (`Layout` children validation). A root `overrides` entry keeps installs honest on Vercel. Bump when a fixed Nextra release ships.
 
 ## Content
 
