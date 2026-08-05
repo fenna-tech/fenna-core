@@ -1,16 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { LogoMark } from "@/components/logo";
 
-const fadeUp = {
+const EASE_OUT_SOFT = [0.22, 1, 0.36, 1] as const;
+
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 18 },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: 0.08 * i, duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    transition: { delay: 0.08 * i, duration: 0.55, ease: EASE_OUT_SOFT },
   }),
 };
 
@@ -95,7 +97,7 @@ export default function HomePage() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.45, duration: 0.6, ease: EASE_OUT_SOFT }}
           className="mt-20 grid gap-4 md:grid-cols-3"
         >
           {[

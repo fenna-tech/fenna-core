@@ -46,6 +46,18 @@ Deploy **two** Vercel (or similar) projects from this repo:
 
 Point DNS accordingly (A/CNAME records to each deployment). No middleware subdomain rewrite is required.
 
+### Lockfile note
+
+Only the **root** `package-lock.json` should exist — no per-app lockfiles. Tailwind 4 pulls native binaries (`lightningcss`, `@tailwindcss/oxide`), and the lockfile must record every platform variant or Linux CI builds fail with `Cannot find module '../lightningcss.linux-x64-gnu.node'`.
+
+If that happens, regenerate from a clean slate rather than hand-editing:
+
+```bash
+rm -rf node_modules apps/*/node_modules package-lock.json
+npm install
+rg -o '"node_modules/lightningcss-linux-x64-gnu"' package-lock.json  # must match
+```
+
 ## Stack
 
 - Next.js 16 (App Router) + TypeScript
