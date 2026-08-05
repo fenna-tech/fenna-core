@@ -6,10 +6,10 @@ import { SiteFooter } from "@/components/site-footer";
 const apps = [
   {
     slug: "dda",
-    name: "DDAGMA Upload Portal",
+    name: "Secure Upload Portal",
     shortName: "DDAGMA",
     description:
-      "A simple, secure way for parents to send General Movements Assessment videos to the clinic — no accounts, no tech stress.",
+      "Collect a single file through a private, one-time link that drops it straight into your own cloud storage. Currently deployed as DDAGMA, helping the Developmental Disabilities Association collect General Movements Assessment videos from parents.",
     status: "Available",
     href: "/dda",
     docsHref: "/dda/docs",
@@ -89,9 +89,19 @@ export default function AppsHomePage() {
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-mist text-moss">
               <Leaf className="h-4 w-4" />
             </div>
-            <p className="font-medium text-forest">More apps are on the way</p>
+            <p className="font-medium text-forest">
+              Want something built for your team?
+            </p>
             <p className="mt-1 text-sm text-ink-soft">
-              New tools will appear here as we ship them.
+              More apps are on the way — and we build tailored versions of these
+              tools for other organizations.{" "}
+              <Link
+                href="/dda/docs/for-organizations"
+                className="font-medium text-forest underline-offset-2 hover:underline"
+              >
+                See how it works
+              </Link>
+              .
             </p>
           </div>
         </div>
