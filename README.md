@@ -15,6 +15,27 @@ Monorepo for the fenna.tech company site and apps portal.
 | `/dda` | Plain-language landing page for the secure upload portal |
 | `/dda/docs` | Full documentation (Nextra + search) |
 | `/navigate` | Plain-language landing page for NavigateMyDay (WIP) |
+| `/api/navigate/*` | Location-group API used by the NavigateMyDay iOS app |
+
+### NavigateMyDay location groups API
+
+Persists to **Neon Postgres** when `DATABASE_URL` is set (preferred). Falls back to a local JSON file only if it is missing.
+
+```bash
+# apps/portal/.env.local
+DATABASE_URL=postgresql://...
+
+# create tables (once)
+cd apps/portal && npx tsx src/lib/navigate/migrate.ts
+
+npm run dev:portal
+```
+
+The iOS app talks to `https://apps.fenna.tech/api/navigate` by default. To point it at
+this local server instead, set its `NavigateAPIBaseURL` Info.plist key to
+`http://127.0.0.1:3001/api/navigate`.
+
+Also add `DATABASE_URL` to the **Vercel portal** project env (Production + Preview), then redeploy `apps.fenna.tech`.
 
 ## Develop
 
