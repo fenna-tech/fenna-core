@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* next-themes toggles a `.dark` class, so `dark:` must not follow the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --cream: #f4f1ea;
   --cream-deep: #e8e2d6;
@@ -11,6 +14,41 @@
   --mist: #dce8df;
   --glow: #c5e0c9;
   --card: #ffffff;
+
+  --hero-glow: radial-gradient(
+      circle at 85% 10%,
+      rgba(127, 176, 138, 0.28),
+      transparent 45%
+    ),
+    radial-gradient(circle at 10% 80%, rgba(220, 232, 223, 0.9), transparent 40%);
+}
+
+/*
+ * Dark mode re-points the same palette tokens rather than adding `dark:`
+ * variants per element, so anything built from these tokens inverts with it.
+ * The light/dark roles are deliberately mirrored: `forest` is the strongest
+ * accent in both themes, it just swaps from near-black green to pale green.
+ */
+.dark {
+  --cream: #0f1a13;
+  --cream-deep: #16241b;
+  --ink: #e9efe9;
+  --ink-soft: #a4b9aa;
+  --moss: #8cc79a;
+  --leaf: #a3d9ae;
+  --forest: #bfe0c8;
+  --mist: #22362a;
+  --glow: #2e5039;
+  --card: #17251c;
+
+  --hero-glow: radial-gradient(
+      circle at 85% 10%,
+      rgba(103, 158, 116, 0.22),
+      transparent 45%
+    ),
+    radial-gradient(circle at 10% 80%, rgba(34, 54, 42, 0.85), transparent 40%);
+
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -28,14 +66,22 @@
   --font-display: var(--font-display);
 }
 
+/*
+ * Background lives on <html> so the Nextra docs theme can override it with its
+ * own `--nextra-bg` rule. Setting it on <body> would paint over the docs chrome.
+ */
 html {
+  background: var(--cream);
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--cream);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.hero-glow {
+  background-image: var(--hero-glow);
 }
 
 ::selection {

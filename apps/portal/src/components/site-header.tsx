@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoTile } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader({
   active,
@@ -35,6 +36,7 @@ export function SiteHeader({
           >
             Company
           </a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

@@ -43,14 +43,14 @@ const steps = [
 
 export default function DdaLandingPage() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-cream text-ink">
       <SiteHeader active="dda" />
 
       <main className="flex-1">
         <section className="relative overflow-hidden border-b border-forest/10">
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(127,176,138,0.28),transparent_45%),radial-gradient(circle_at_10%_80%,rgba(220,232,223,0.9),transparent_40%)]"
+            className="hero-glow pointer-events-none absolute inset-0"
           />
           <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-6 py-16 md:grid-cols-[1.2fr_0.8fr] md:px-10 md:py-20">
             <div>
@@ -77,7 +77,7 @@ export default function DdaLandingPage() {
                 </Link>
                 <Link
                   href="/dda/docs/for-clinic-staff"
-                  className="inline-flex items-center rounded-full border border-forest/15 bg-white/60 px-5 py-3 text-sm font-medium text-forest transition hover:bg-white"
+                  className="inline-flex items-center rounded-full border border-forest/15 bg-card/60 px-5 py-3 text-sm font-medium text-forest transition hover:bg-card"
                 >
                   For clinic staff
                 </Link>
@@ -144,7 +144,7 @@ export default function DdaLandingPage() {
           </ol>
         </section>
 
-        <section className="border-y border-forest/10 bg-white/50">
+        <section className="border-y border-forest/10 bg-cream-deep/40">
           <div className="mx-auto grid w-full max-w-5xl gap-8 px-6 py-14 md:grid-cols-2 md:px-10">
             <div>
               <h2 className="font-[family-name:var(--font-display)] text-2xl text-ink">

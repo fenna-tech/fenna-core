@@ -2,6 +2,7 @@ import { Footer, Layout, Navbar } from "nextra-theme-docs";
 import { Head } from "nextra/components";
 import { getPageMap } from "nextra/page-map";
 import "nextra-theme-docs/style.css";
+import Link from "next/link";
 import { LogoMark } from "@/components/logo";
 
 export const metadata = {
@@ -16,19 +17,27 @@ export const metadata = {
 const navbar = (
   <Navbar
     logo={
-      <span
-        style={{ display: "flex", alignItems: "center", gap: 9, fontWeight: 600 }}
-      >
-        <LogoMark
-          style={{ width: 22, height: 22, color: "#5f8f6b", flexShrink: 0 }}
-        />
-        <span>DDAGMA</span>
-        <span style={{ opacity: 0.55, fontWeight: 400 }}>Docs</span>
+      <span className="flex items-center gap-2 font-semibold text-forest">
+        <LogoMark className="h-5 w-5 shrink-0 text-moss" />
+        DDAGMA
+        <span className="font-normal opacity-55">Docs</span>
       </span>
     }
     logoLink="/dda/docs"
-    projectLink="https://fenna.tech"
-  />
+  >
+    <Link
+      href="/dda"
+      className="text-sm whitespace-nowrap text-ink-soft transition hover:text-forest"
+    >
+      Overview
+    </Link>
+    <Link
+      href="/"
+      className="text-sm whitespace-nowrap text-ink-soft transition hover:text-forest"
+    >
+      All apps
+    </Link>
+  </Navbar>
 );
 
 const footer = (
@@ -41,13 +50,25 @@ const footer = (
 export default async function DocsLayout({ children }) {
   return (
     <>
-      <Head />
+      <Head
+        // Lifted lightness in dark mode keeps links legible on the dark background.
+        color={{
+          hue: 145,
+          saturation: { light: 35, dark: 40 },
+          lightness: { light: 32, dark: 66 },
+        }}
+        backgroundColor={{ light: "#F4F1EA", dark: "#0F1A13" }}
+      />
       <Layout
         navbar={navbar}
         pageMap={await getPageMap("/dda/docs")}
-        docsRepositoryBase="https://github.com/fenna-tech/fenna-tech/tree/main/apps/portal/content"
+        docsRepositoryBase="https://github.com/mfan88/fenna-tech/tree/main/apps/portal"
         footer={footer}
-        sidebar={{ defaultMenuCollapseLevel: 1, toggleButton: true }}
+        // This audience is clinic staff and parents, not contributors.
+        editLink={null}
+        feedback={{ content: null }}
+        sidebar={{ defaultMenuCollapseLevel: 2, toggleButton: true }}
+        toc={{ title: "On this page" }}
       >
         {children}
       </Layout>

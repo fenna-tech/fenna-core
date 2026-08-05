@@ -19,7 +19,7 @@ const apps = [
 
 export default function AppsHomePage() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-cream text-ink">
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-14 md:px-10">
@@ -85,7 +85,7 @@ export default function AppsHomePage() {
             );
           })}
 
-          <div className="rounded-[1.75rem] border border-dashed border-forest/20 bg-white/40 p-8 text-center">
+          <div className="rounded-[1.75rem] border border-dashed border-forest/20 bg-card/40 p-8 text-center">
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-mist text-moss">
               <Leaf className="h-4 w-4" />
             </div>

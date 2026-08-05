@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { LogoMark } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const EASE_OUT_SOFT = [0.22, 1, 0.36, 1] as const;
 
@@ -30,13 +31,16 @@ export default function HomePage() {
             fenna.tech
           </span>
         </Link>
-        <a
-          href="https://apps.fenna.tech"
-          className="inline-flex items-center gap-1.5 rounded-full border border-forest/15 bg-white/50 px-4 py-2 text-sm font-medium text-forest backdrop-blur transition hover:border-forest/30 hover:bg-white/80"
-        >
-          Open apps
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </a>
+        <div className="flex items-center gap-2">
+          <a
+            href="https://apps.fenna.tech"
+            className="inline-flex items-center gap-1.5 rounded-full border border-forest/15 bg-card/50 px-4 py-2 text-sm font-medium text-forest backdrop-blur transition hover:border-forest/30 hover:bg-card/80"
+          >
+            Open apps
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          <ThemeToggle />
+        </div>
       </header>
 
       <section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pb-24 pt-10 md:px-10 md:pt-6">
@@ -116,7 +120,7 @@ export default function HomePage() {
           ].map((card) => (
             <article
               key={card.title}
-              className="rounded-3xl border border-forest/10 bg-white/55 p-6 shadow-[0_1px_0_rgba(31,61,43,0.04)] backdrop-blur-sm"
+              className="rounded-3xl border border-forest/10 bg-card/55 p-6 shadow-[0_1px_0_rgba(31,61,43,0.04)] backdrop-blur-sm"
             >
               <h2 className="font-[family-name:var(--font-display)] text-xl text-forest">
                 {card.title}
@@ -144,9 +148,9 @@ export default function HomePage() {
 function BackgroundLeaves() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute -top-32 -right-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(127,176,138,0.35),transparent_68%)] blur-2xl" />
-      <div className="absolute top-1/3 -left-24 h-[22rem] w-[22rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(95,143,107,0.22),transparent_70%)] blur-2xl" />
-      <div className="absolute right-[12%] bottom-[-4rem] h-[18rem] w-[18rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(220,232,223,0.9),transparent_70%)]" />
+      <div className="absolute -top-32 -right-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle_at_center,var(--bloom-leaf),transparent_68%)] blur-2xl" />
+      <div className="absolute top-1/3 -left-24 h-[22rem] w-[22rem] rounded-full bg-[radial-gradient(circle_at_center,var(--bloom-moss),transparent_70%)] blur-2xl" />
+      <div className="absolute right-[12%] bottom-[-4rem] h-[18rem] w-[18rem] rounded-full bg-[radial-gradient(circle_at_center,var(--bloom-mist),transparent_70%)]" />
 
       <svg
         className="absolute top-24 right-[8%] h-40 w-40 text-leaf/40 md:h-52 md:w-52"
@@ -160,7 +164,7 @@ function BackgroundLeaves() {
         />
         <path
           d="M100 40c0 50 0 90 0 120"
-          stroke="#1f3d2b"
+          stroke="var(--forest)"
           strokeWidth="2"
           strokeLinecap="round"
           opacity="0.35"

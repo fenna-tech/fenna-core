@@ -1,4 +1,4 @@
-export default {
+const meta = {
   index: "Start here",
   "what-is-ddagma": "What is DDAGMA?",
   "for-clinic-staff": "For clinic staff",
@@ -12,3 +12,5 @@ export default {
   },
   technical: "Technical docs",
 };
+
+export default meta;

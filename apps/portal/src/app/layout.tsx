@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const outfit = Outfit({
   variable: "--font-sans",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F4F1EA" },
-    { media: "(prefers-color-scheme: dark)", color: "#14261C" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F1A13" },
   ],
 };
 
@@ -37,8 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-cream text-ink">
-        {children}
+      {/*
+        Kept free of layout/colour utilities: the Nextra docs theme manages its
+        own full-height chrome under this same root layout.
+      */}
+      <body className="min-h-full">
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

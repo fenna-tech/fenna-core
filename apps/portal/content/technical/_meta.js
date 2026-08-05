@@ -1,4 +1,4 @@
-export default {
+const meta = {
   index: "Technical overview",
   architecture: "Architecture",
   "api-reference": "API reference",
@@ -6,3 +6,5 @@ export default {
   "environment-variables": "Environment variables",
   troubleshooting: "Troubleshooting",
 };
+
+export default meta;
