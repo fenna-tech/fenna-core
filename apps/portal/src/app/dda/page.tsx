@@ -302,12 +302,39 @@ export default function DdaLandingPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
-                  href="https://fenna.tech"
+                  href="mailto:support@fenna.tech"
                   className="inline-flex items-center rounded-full border border-forest/15 px-5 py-3 text-sm font-medium text-forest transition hover:bg-mist/60"
                 >
-                  Get in touch
+                  Email support@fenna.tech
                 </a>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-forest/10">
+          <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-10">
+            <div>
+              <h2 className="text-sm font-semibold text-forest">
+                Privacy &amp; terms
+              </h2>
+              <p className="mt-1 max-w-xl text-sm text-ink-soft">
+                How we handle information and the rules for using this portal.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/dda/docs/privacy"
+                className="inline-flex items-center rounded-full border border-forest/15 px-4 py-2 text-sm font-medium text-forest transition hover:bg-mist/60"
+              >
+                Privacy
+              </Link>
+              <Link
+                href="/dda/docs/tos"
+                className="inline-flex items-center rounded-full border border-forest/15 px-4 py-2 text-sm font-medium text-forest transition hover:bg-mist/60"
+              >
+                Terms of service
+              </Link>
             </div>
           </div>
         </section>

@@ -131,7 +131,13 @@ export default function HomePage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} fenna.tech</p>
           <p className="max-w-md sm:text-right">
-            Built with intention — soft on the eyes, strong where it matters.
+            Inquiries:{" "}
+            <a
+              href="mailto:support@fenna.tech"
+              className="font-medium text-forest underline-offset-2 hover:underline"
+            >
+              support@fenna.tech
+            </a>
           </p>
         </div>
       </footer>

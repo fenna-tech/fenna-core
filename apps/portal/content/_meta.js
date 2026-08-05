@@ -15,6 +15,12 @@ const meta = {
     title: "For organizations",
   },
   "for-organizations": "Bring this to your team",
+  "-- Legal": {
+    type: "separator",
+    title: "Legal",
+  },
+  privacy: "Privacy",
+  tos: "Terms of service",
   "-- Technical": {
     type: "separator",
     title: "Technical reference",

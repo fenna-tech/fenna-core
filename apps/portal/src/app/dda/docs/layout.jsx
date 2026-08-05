@@ -42,8 +42,8 @@ const navbar = (
 
 const footer = (
   <Footer>
-    © {new Date().getFullYear()} fenna.tech · Built for the Developmental
-    Disabilities Association
+    © {new Date().getFullYear()} fenna.tech ·{" "}
+    <a href="mailto:support@fenna.tech">support@fenna.tech</a>
   </Footer>
 );
 
