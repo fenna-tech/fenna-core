@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   authenticate,
   leaveGroup,
+  listEvents,
   listPlaces,
   rotateJoinCode,
 } from "@/lib/navigate/store";
@@ -33,6 +34,7 @@ export async function GET(
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
     const places = await listPlaces(groupId);
+    const events = await listEvents(groupId);
     return NextResponse.json({
       group: {
         id: session.group.id,
@@ -43,6 +45,7 @@ export async function GET(
       },
       role: session.membership.role,
       places,
+      events,
     });
   } catch (error) {
     console.error(error);

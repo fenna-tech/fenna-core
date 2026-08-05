@@ -66,6 +66,41 @@ export async function ensureSchema() {
         CREATE INDEX IF NOT EXISTS navigate_groups_join_code_idx
         ON navigate_groups (join_code)
       `;
+      await db`
+        CREATE TABLE IF NOT EXISTS navigate_events (
+          id TEXT PRIMARY KEY,
+          group_id TEXT NOT NULL REFERENCES navigate_groups(id) ON DELETE CASCADE,
+          title TEXT NOT NULL,
+          location TEXT NOT NULL DEFAULT '',
+          starts_at TIMESTAMPTZ NOT NULL,
+          ends_at TIMESTAMPTZ NOT NULL,
+          day_sheet_date DATE,
+          completed_at TIMESTAMPTZ,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          updated_by_device_id TEXT NOT NULL,
+          deleted_at TIMESTAMPTZ
+        )
+      `;
+      await db`
+        CREATE INDEX IF NOT EXISTS navigate_events_group_idx
+        ON navigate_events (group_id, starts_at)
+        WHERE deleted_at IS NULL
+      `;
+      await db`
+        CREATE TABLE IF NOT EXISTS navigate_checkins (
+          id TEXT PRIMARY KEY,
+          group_id TEXT NOT NULL REFERENCES navigate_groups(id) ON DELETE CASCADE,
+          device_id TEXT NOT NULL,
+          status TEXT NOT NULL CHECK (status IN ('on_my_way', 'arrived')),
+          label TEXT NOT NULL DEFAULT '',
+          related_event_id TEXT,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+      await db`
+        CREATE INDEX IF NOT EXISTS navigate_checkins_group_idx
+        ON navigate_checkins (group_id, created_at DESC)
+      `;
     })();
   }
   await schemaReady;

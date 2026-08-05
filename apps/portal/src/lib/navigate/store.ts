@@ -31,16 +31,45 @@ export type Place = {
   deletedAt: string | null;
 };
 
+export type GroupEvent = {
+  id: string;
+  groupId: string;
+  title: string;
+  location: string;
+  startsAt: string;
+  endsAt: string;
+  /** YYYY-MM-DD when this event is part of a published day sheet. */
+  daySheetDate: string | null;
+  completedAt: string | null;
+  updatedAt: string;
+  updatedByDeviceId: string;
+  deletedAt: string | null;
+};
+
+export type CheckIn = {
+  id: string;
+  groupId: string;
+  deviceId: string;
+  status: "on_my_way" | "arrived";
+  label: string;
+  relatedEventId: string | null;
+  createdAt: string;
+};
+
 type StoreData = {
   groups: Group[];
   memberships: Membership[];
   places: Place[];
+  events: GroupEvent[];
+  checkins: CheckIn[];
 };
 
 const emptyStore = (): StoreData => ({
   groups: [],
   memberships: [],
   places: [],
+  events: [],
+  checkins: [],
 });
 
 function storePath() {
@@ -53,7 +82,14 @@ function storePath() {
 async function readStore(): Promise<StoreData> {
   try {
     const raw = await readFile(storePath(), "utf8");
-    return JSON.parse(raw) as StoreData;
+    const parsed = JSON.parse(raw) as Partial<StoreData>;
+    return {
+      groups: parsed.groups ?? [],
+      memberships: parsed.memberships ?? [],
+      places: parsed.places ?? [],
+      events: parsed.events ?? [],
+      checkins: parsed.checkins ?? [],
+    };
   } catch {
     return emptyStore();
   }
@@ -103,6 +139,32 @@ export function publicPlace(place: Place) {
     name: place.name,
     address: place.address,
     updatedAt: place.updatedAt,
+  };
+}
+
+export function publicEvent(event: GroupEvent) {
+  return {
+    id: event.id,
+    groupId: event.groupId,
+    title: event.title,
+    location: event.location,
+    startsAt: event.startsAt,
+    endsAt: event.endsAt,
+    daySheetDate: event.daySheetDate,
+    completedAt: event.completedAt,
+    updatedAt: event.updatedAt,
+  };
+}
+
+export function publicCheckIn(checkin: CheckIn) {
+  return {
+    id: checkin.id,
+    groupId: checkin.groupId,
+    deviceId: checkin.deviceId,
+    status: checkin.status,
+    label: checkin.label,
+    relatedEventId: checkin.relatedEventId,
+    createdAt: checkin.createdAt,
   };
 }
 
@@ -588,4 +650,385 @@ export async function rotateJoinCode(groupId: string) {
 
 export function canWrite(role: MemberRole) {
   return role === "owner" || role === "editor";
+}
+
+function rowEvent(row: {
+  id: string;
+  group_id: string;
+  title: string;
+  location: string;
+  starts_at: string | Date;
+  ends_at: string | Date;
+  day_sheet_date: string | Date | null;
+  completed_at: string | Date | null;
+  updated_at: string | Date;
+  updated_by_device_id: string;
+  deleted_at: string | Date | null;
+}): GroupEvent {
+  const day =
+    row.day_sheet_date == null
+      ? null
+      : row.day_sheet_date instanceof Date
+        ? row.day_sheet_date.toISOString().slice(0, 10)
+        : String(row.day_sheet_date).slice(0, 10);
+  return {
+    id: row.id,
+    groupId: row.group_id,
+    title: row.title,
+    location: row.location ?? "",
+    startsAt:
+      row.starts_at instanceof Date
+        ? row.starts_at.toISOString()
+        : String(row.starts_at),
+    endsAt:
+      row.ends_at instanceof Date ? row.ends_at.toISOString() : String(row.ends_at),
+    daySheetDate: day,
+    completedAt:
+      row.completed_at == null
+        ? null
+        : row.completed_at instanceof Date
+          ? row.completed_at.toISOString()
+          : String(row.completed_at),
+    updatedAt:
+      row.updated_at instanceof Date
+        ? row.updated_at.toISOString()
+        : String(row.updated_at),
+    updatedByDeviceId: row.updated_by_device_id,
+    deletedAt:
+      row.deleted_at == null
+        ? null
+        : row.deleted_at instanceof Date
+          ? row.deleted_at.toISOString()
+          : String(row.deleted_at),
+  };
+}
+
+function rowCheckIn(row: {
+  id: string;
+  group_id: string;
+  device_id: string;
+  status: string;
+  label: string;
+  related_event_id: string | null;
+  created_at: string | Date;
+}): CheckIn {
+  return {
+    id: row.id,
+    groupId: row.group_id,
+    deviceId: row.device_id,
+    status: row.status as CheckIn["status"],
+    label: row.label ?? "",
+    relatedEventId: row.related_event_id,
+    createdAt:
+      row.created_at instanceof Date
+        ? row.created_at.toISOString()
+        : String(row.created_at),
+  };
+}
+
+export async function listEvents(groupId: string, daySheetDate?: string | null) {
+  if (usingPostgres()) {
+    await ensureSchema();
+    const db = getSql();
+    if (daySheetDate) {
+      const rows = await db`
+        SELECT *
+        FROM navigate_events
+        WHERE group_id = ${groupId}
+          AND deleted_at IS NULL
+          AND day_sheet_date = ${daySheetDate}
+        ORDER BY starts_at ASC
+      `;
+      return (rows as never[]).map((row) => publicEvent(rowEvent(row)));
+    }
+    const rows = await db`
+      SELECT *
+      FROM navigate_events
+      WHERE group_id = ${groupId} AND deleted_at IS NULL
+      ORDER BY starts_at ASC
+    `;
+    return (rows as never[]).map((row) => publicEvent(rowEvent(row)));
+  }
+
+  const data = await readStore();
+  return data.events
+    .filter(
+      (e) =>
+        e.groupId === groupId &&
+        !e.deletedAt &&
+        (!daySheetDate || e.daySheetDate === daySheetDate),
+    )
+    .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
+    .map(publicEvent);
+}
+
+export async function addEvent(input: {
+  groupId: string;
+  title: string;
+  location?: string;
+  startsAt: string;
+  endsAt: string;
+  daySheetDate?: string | null;
+  deviceId: string;
+}) {
+  const event: GroupEvent = {
+    id: newId(),
+    groupId: input.groupId,
+    title: input.title.trim(),
+    location: (input.location ?? "").trim(),
+    startsAt: input.startsAt,
+    endsAt: input.endsAt,
+    daySheetDate: input.daySheetDate ?? null,
+    completedAt: null,
+    updatedAt: new Date().toISOString(),
+    updatedByDeviceId: input.deviceId,
+    deletedAt: null,
+  };
+
+  if (usingPostgres()) {
+    await ensureSchema();
+    const db = getSql();
+    await db`
+      INSERT INTO navigate_events (
+        id, group_id, title, location, starts_at, ends_at, day_sheet_date,
+        completed_at, updated_at, updated_by_device_id, deleted_at
+      ) VALUES (
+        ${event.id},
+        ${event.groupId},
+        ${event.title},
+        ${event.location},
+        ${event.startsAt},
+        ${event.endsAt},
+        ${event.daySheetDate},
+        NULL,
+        ${event.updatedAt},
+        ${event.updatedByDeviceId},
+        NULL
+      )
+    `;
+    return publicEvent(event);
+  }
+
+  const data = await readStore();
+  data.events.push(event);
+  await writeStore(data);
+  return publicEvent(event);
+}
+
+export async function updateEvent(input: {
+  groupId: string;
+  eventId: string;
+  title?: string;
+  location?: string;
+  startsAt?: string;
+  endsAt?: string;
+  daySheetDate?: string | null;
+  completed?: boolean;
+  deviceId: string;
+}) {
+  if (usingPostgres()) {
+    await ensureSchema();
+    const db = getSql();
+    const rows = await db`
+      SELECT * FROM navigate_events
+      WHERE id = ${input.eventId} AND group_id = ${input.groupId} AND deleted_at IS NULL
+      LIMIT 1
+    `;
+    if (!rows[0]) return null;
+    const event = rowEvent(rows[0] as never);
+    if (input.title !== undefined) event.title = input.title.trim();
+    if (input.location !== undefined) event.location = input.location.trim();
+    if (input.startsAt !== undefined) event.startsAt = input.startsAt;
+    if (input.endsAt !== undefined) event.endsAt = input.endsAt;
+    if (input.daySheetDate !== undefined) event.daySheetDate = input.daySheetDate;
+    if (input.completed === true) event.completedAt = new Date().toISOString();
+    if (input.completed === false) event.completedAt = null;
+    event.updatedAt = new Date().toISOString();
+    event.updatedByDeviceId = input.deviceId;
+    await db`
+      UPDATE navigate_events
+      SET title = ${event.title},
+          location = ${event.location},
+          starts_at = ${event.startsAt},
+          ends_at = ${event.endsAt},
+          day_sheet_date = ${event.daySheetDate},
+          completed_at = ${event.completedAt},
+          updated_at = ${event.updatedAt},
+          updated_by_device_id = ${event.updatedByDeviceId}
+      WHERE id = ${event.id}
+    `;
+    return publicEvent(event);
+  }
+
+  const data = await readStore();
+  const event = data.events.find(
+    (e) => e.id === input.eventId && e.groupId === input.groupId && !e.deletedAt,
+  );
+  if (!event) return null;
+  if (input.title !== undefined) event.title = input.title.trim();
+  if (input.location !== undefined) event.location = input.location.trim();
+  if (input.startsAt !== undefined) event.startsAt = input.startsAt;
+  if (input.endsAt !== undefined) event.endsAt = input.endsAt;
+  if (input.daySheetDate !== undefined) event.daySheetDate = input.daySheetDate;
+  if (input.completed === true) event.completedAt = new Date().toISOString();
+  if (input.completed === false) event.completedAt = null;
+  event.updatedAt = new Date().toISOString();
+  event.updatedByDeviceId = input.deviceId;
+  await writeStore(data);
+  return publicEvent(event);
+}
+
+export async function deleteEvent(input: {
+  groupId: string;
+  eventId: string;
+  deviceId: string;
+}) {
+  if (usingPostgres()) {
+    await ensureSchema();
+    const db = getSql();
+    const now = new Date().toISOString();
+    const rows = await db`
+      UPDATE navigate_events
+      SET deleted_at = ${now}, updated_at = ${now}, updated_by_device_id = ${input.deviceId}
+      WHERE id = ${input.eventId} AND group_id = ${input.groupId} AND deleted_at IS NULL
+      RETURNING id
+    `;
+    return rows.length > 0;
+  }
+
+  const data = await readStore();
+  const event = data.events.find(
+    (e) => e.id === input.eventId && e.groupId === input.groupId && !e.deletedAt,
+  );
+  if (!event) return false;
+  event.deletedAt = new Date().toISOString();
+  event.updatedAt = event.deletedAt;
+  event.updatedByDeviceId = input.deviceId;
+  await writeStore(data);
+  return true;
+}
+
+/** Publish selected events onto a day sheet date (caregiver day push). */
+export async function publishDaySheet(input: {
+  groupId: string;
+  daySheetDate: string;
+  eventIds: string[];
+  deviceId: string;
+}) {
+  if (usingPostgres()) {
+    await ensureSchema();
+    const db = getSql();
+    await db`
+      UPDATE navigate_events
+      SET day_sheet_date = NULL,
+          updated_at = ${new Date().toISOString()},
+          updated_by_device_id = ${input.deviceId}
+      WHERE group_id = ${input.groupId}
+        AND day_sheet_date = ${input.daySheetDate}
+        AND deleted_at IS NULL
+    `;
+    if (input.eventIds.length > 0) {
+      for (const eventId of input.eventIds) {
+        await db`
+          UPDATE navigate_events
+          SET day_sheet_date = ${input.daySheetDate},
+              updated_at = ${new Date().toISOString()},
+              updated_by_device_id = ${input.deviceId}
+          WHERE id = ${eventId}
+            AND group_id = ${input.groupId}
+            AND deleted_at IS NULL
+        `;
+      }
+    }
+    return listEvents(input.groupId, input.daySheetDate);
+  }
+
+  const data = await readStore();
+  for (const event of data.events) {
+    if (
+      event.groupId === input.groupId &&
+      !event.deletedAt &&
+      event.daySheetDate === input.daySheetDate
+    ) {
+      event.daySheetDate = null;
+      event.updatedAt = new Date().toISOString();
+      event.updatedByDeviceId = input.deviceId;
+    }
+  }
+  for (const event of data.events) {
+    if (
+      input.eventIds.includes(event.id) &&
+      event.groupId === input.groupId &&
+      !event.deletedAt
+    ) {
+      event.daySheetDate = input.daySheetDate;
+      event.updatedAt = new Date().toISOString();
+      event.updatedByDeviceId = input.deviceId;
+    }
+  }
+  await writeStore(data);
+  return listEvents(input.groupId, input.daySheetDate);
+}
+
+export async function listCheckIns(groupId: string, limit = 20) {
+  if (usingPostgres()) {
+    await ensureSchema();
+    const db = getSql();
+    const rows = await db`
+      SELECT * FROM navigate_checkins
+      WHERE group_id = ${groupId}
+      ORDER BY created_at DESC
+      LIMIT ${limit}
+    `;
+    return (rows as never[]).map((row) => publicCheckIn(rowCheckIn(row)));
+  }
+
+  const data = await readStore();
+  return data.checkins
+    .filter((c) => c.groupId === groupId)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, limit)
+    .map(publicCheckIn);
+}
+
+export async function addCheckIn(input: {
+  groupId: string;
+  deviceId: string;
+  status: CheckIn["status"];
+  label?: string;
+  relatedEventId?: string | null;
+}) {
+  const checkin: CheckIn = {
+    id: newId(),
+    groupId: input.groupId,
+    deviceId: input.deviceId,
+    status: input.status,
+    label: (input.label ?? "").trim(),
+    relatedEventId: input.relatedEventId ?? null,
+    createdAt: new Date().toISOString(),
+  };
+
+  if (usingPostgres()) {
+    await ensureSchema();
+    const db = getSql();
+    await db`
+      INSERT INTO navigate_checkins (
+        id, group_id, device_id, status, label, related_event_id, created_at
+      ) VALUES (
+        ${checkin.id},
+        ${checkin.groupId},
+        ${checkin.deviceId},
+        ${checkin.status},
+        ${checkin.label},
+        ${checkin.relatedEventId},
+        ${checkin.createdAt}
+      )
+    `;
+    return publicCheckIn(checkin);
+  }
+
+  const data = await readStore();
+  data.checkins.push(checkin);
+  await writeStore(data);
+  return publicCheckIn(checkin);
 }
