@@ -18,7 +18,7 @@ import { SiteFooter } from "@/components/site-footer";
 export const metadata: Metadata = {
   title: "Secure Upload Portal",
   description:
-    "A secure upload portal that collects a single file through a private, one-time link and drops it straight into your own cloud storage. Currently powering DDAGMA for the Developmental Disabilities Association.",
+    "A secure upload portal that collects a single file through a private, one-time link and drops it straight into your own cloud storage. Currently live as a General Movements Assessment Parent Upload Portal for the Developmental Disabilities Association.",
 };
 
 const capabilities = [
@@ -91,8 +91,9 @@ export default function DdaLandingPage() {
                 A focused web portal that collects a single file through a
                 private, one-time link — no accounts, no huge email
                 attachments — and drops it straight into cloud storage you own.
-                It’s currently powering <strong>DDAGMA</strong> for the
-                Developmental Disabilities Association.
+                It’s currently live as a{" "}
+                <strong>General Movements Assessment Parent Upload Portal</strong>{" "}
+                for the Developmental Disabilities Association.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -176,14 +177,15 @@ export default function DdaLandingPage() {
               In use today
             </div>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-ink">
-              DDAGMA: GMA videos for the DDA
+              GMA Parent Upload Portal for the DDA
             </h2>
             <p className="mt-3 max-w-2xl text-ink-soft">
-              Right now the portal is deployed as <strong>DDAGMA</strong>, which
-              helps clinic staff at the Developmental Disabilities Association
-              collect General Movements Assessment (GMA) videos from parents.
-              Parents get a temporary link; the clinic gets the video in
-              OneDrive — named correctly and ready to review. Here’s that flow.
+              Right now the portal is deployed as a{" "}
+              <strong>General Movements Assessment Parent Upload Portal</strong>{" "}
+              for clinic staff at the Developmental Disabilities Association.
+              It collects GMA videos from parents through a temporary link; the
+              clinic gets the video in OneDrive — named correctly and ready to
+              review. Here’s that flow.
             </p>
 
             <ol className="mt-10 grid gap-4 md:grid-cols-2">
@@ -286,10 +288,10 @@ export default function DdaLandingPage() {
                 Want a portal like this for your organization?
               </h2>
               <p className="mt-3 max-w-2xl text-ink-soft">
-                DDAGMA is one deployment of a reusable pattern. If your team
-                collects files from people outside the organization — forms,
-                documents, photos, recordings — fenna.tech can build a version
-                tailored to your workflow, branding, and storage.
+                The DDA portal is one deployment of a reusable pattern. If your
+                team collects files from people outside the organization —
+                forms, documents, photos, recordings — fenna.tech can build a
+                version tailored to your workflow, branding, and storage.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link

@@ -7,9 +7,9 @@ const apps = [
   {
     slug: "dda",
     name: "Secure Upload Portal",
-    shortName: "DDAGMA",
+    shortName: "GMA Portal",
     description:
-      "Collect a single file through a private, one-time link that drops it straight into your own cloud storage. Currently deployed as DDAGMA, helping the Developmental Disabilities Association collect General Movements Assessment videos from parents.",
+      "Collect a single file through a private, one-time link that drops it straight into your own cloud storage. Currently live as a General Movements Assessment Parent Upload Portal for the Developmental Disabilities Association.",
     status: "Available",
     href: "/dda",
     docsHref: "/dda/docs",

@@ -12,7 +12,7 @@ Monorepo for the fenna.tech company site and apps portal.
 | Path | Purpose |
 | --- | --- |
 | `/` | Catalog of fenna software |
-| `/dda` | Plain-language landing page for DDAGMA |
+| `/dda` | Plain-language landing page for the secure upload portal |
 | `/dda/docs` | Full documentation (Nextra + search) |
 
 ## Develop
@@ -69,7 +69,7 @@ rg -o '"node_modules/lightningcss-linux-x64-gnu"' package-lock.json  # must matc
 
 ## Content
 
-Friendly DDAGMA docs live in `apps/portal/content/`. Edit the MDX files and the sidebar order in `_meta.js`.
+Friendly upload portal docs live in `apps/portal/content/`. Edit the MDX files and the sidebar order in `_meta.js`.
 
 ## Brand
 

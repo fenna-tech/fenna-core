@@ -7,11 +7,11 @@ import { LogoMark } from "@/components/logo";
 
 export const metadata = {
   title: {
-    default: "DDAGMA Docs",
-    template: "%s · DDAGMA Docs",
+    default: "Upload Portal Docs",
+    template: "%s · Upload Portal Docs",
   },
   description:
-    "Friendly documentation for the DDAGMA Upload Portal — for clinic staff, parents, and maintainers.",
+    "Friendly documentation for the secure upload portal — for clinic staff, parents, organizations, and maintainers.",
 };
 
 const navbar = (
@@ -19,7 +19,7 @@ const navbar = (
     logo={
       <span className="flex items-center gap-2 font-semibold text-forest">
         <LogoMark className="h-5 w-5 shrink-0 text-moss" />
-        DDAGMA
+        Upload Portal
         <span className="font-normal opacity-55">Docs</span>
       </span>
     }
