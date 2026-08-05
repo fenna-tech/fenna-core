@@ -1,0 +1,90 @@
+# fenna.tech
+
+Monorepo for the fenna.tech company site and apps portal.
+
+| Domain | App | Local |
+| --- | --- | --- |
+| [fenna.tech](https://fenna.tech) | `apps/web` | http://localhost:3000 |
+| [apps.fenna.tech](https://apps.fenna.tech) | `apps/portal` | http://localhost:3001 |
+
+## Routes on apps.fenna.tech
+
+| Path | Purpose |
+| --- | --- |
+| `/` | Catalog of fenna software |
+| `/dda` | Plain-language landing page for DDAGMA |
+| `/dda/docs` | Full documentation (Nextra + search) |
+
+## Develop
+
+```bash
+# from repo root
+npm install
+
+# company landing
+npm run dev:web
+
+# apps portal + docs (separate terminal)
+npm run dev:portal
+```
+
+## Build
+
+```bash
+npm run build:web
+npm run build:portal
+```
+
+Portal docs search is indexed with Pagefind via the `postbuild` script.
+
+## Deploy / DNS
+
+Deploy **two** Vercel (or similar) projects from this repo:
+
+1. **web** → root directory `apps/web` → attach `fenna.tech` (+ `www` if desired)
+2. **portal** → root directory `apps/portal` → attach `apps.fenna.tech`
+
+Point DNS accordingly (A/CNAME records to each deployment). No middleware subdomain rewrite is required.
+
+## Stack
+
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS 4
+- Framer Motion + Lucide icons
+- Nextra 4.5 docs theme + Pagefind search (`apps/portal`)
+
+> Nextra is pinned to **4.5.1** because 4.6.1 currently breaks under Zod 4.4 (`Layout` children validation). Bump when a fixed release ships.
+
+## Content
+
+Friendly DDAGMA docs live in `apps/portal/content/`. Edit the MDX files and the sidebar order in `_meta.js`.
+
+## Brand
+
+The mark is a lowercase **f** whose terminal unfurls like a fern fiddlehead — a nod to *fenna* and the green fauna palette. It's monoline, so it stays legible down to 16px.
+
+| Colour | Hex |
+| --- | --- |
+| Forest | `#1F3D2B` |
+| Moss | `#5F8F6B` |
+| Cream | `#F4F1EA` |
+
+Master vectors live in `brand/`. Every derived asset is generated from one path definition:
+
+```bash
+node scripts/generate-brand.mjs
+```
+
+That writes, for each app:
+
+| Asset | Location |
+| --- | --- |
+| `favicon.ico` (16/32/48) | `src/app/` |
+| `icon.svg` | `src/app/` |
+| `apple-icon.png` (180) | `src/app/` |
+| `opengraph-image.png` (1200×630) | `src/app/` |
+| PWA + maskable icons | `public/` |
+
+Next.js picks these up automatically via file conventions; `app/manifest.ts` wires the PWA icons. In React, use `<LogoMark />` / `<LogoTile />` from `src/components/logo.tsx` — it inherits `currentColor`.
+
+If you change the mark, update both `scripts/generate-brand.mjs` and the two `logo.tsx` components, then re-run the generator.

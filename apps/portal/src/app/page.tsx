@@ -1,0 +1,103 @@
+import Link from "next/link";
+import { ArrowRight, Leaf, Video } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+
+const apps = [
+  {
+    slug: "dda",
+    name: "DDAGMA Upload Portal",
+    shortName: "DDAGMA",
+    description:
+      "A simple, secure way for parents to send General Movements Assessment videos to the clinic — no accounts, no tech stress.",
+    status: "Available",
+    href: "/dda",
+    docsHref: "/dda/docs",
+    icon: Video,
+  },
+];
+
+export default function AppsHomePage() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+
+      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-14 md:px-10">
+        <div className="max-w-2xl">
+          <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-moss uppercase">
+            apps.fenna.tech
+          </p>
+          <h1 className="font-[family-name:var(--font-display)] text-4xl leading-tight text-ink md:text-5xl">
+            Software we&apos;ve grown
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+            Everything fenna.tech builds lives here. Pick an app to learn what
+            it does — in plain language — or open the docs if you need the
+            details.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-5">
+          {apps.map((app) => {
+            const Icon = app.icon;
+            return (
+              <article
+                key={app.slug}
+                className="group rounded-[1.75rem] border border-forest/10 bg-card p-6 shadow-[0_18px_40px_-28px_rgba(31,61,43,0.45)] transition hover:-translate-y-0.5 hover:border-moss/30 md:p-8"
+              >
+                <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                  <div className="flex gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-mist text-forest">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-xl font-semibold text-ink">
+                          {app.name}
+                        </h2>
+                        <span className="rounded-full bg-glow/80 px-2.5 py-0.5 text-xs font-medium text-forest">
+                          {app.status}
+                        </span>
+                      </div>
+                      <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-ink-soft">
+                        {app.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 md:shrink-0">
+                    <Link
+                      href={app.href}
+                      className="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-cream transition hover:bg-ink"
+                    >
+                      Learn more
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <Link
+                      href={app.docsHref}
+                      className="inline-flex items-center rounded-full border border-forest/15 px-4 py-2.5 text-sm font-medium text-forest transition hover:bg-mist/60"
+                    >
+                      Documentation
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+
+          <div className="rounded-[1.75rem] border border-dashed border-forest/20 bg-white/40 p-8 text-center">
+            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-mist text-moss">
+              <Leaf className="h-4 w-4" />
+            </div>
+            <p className="font-medium text-forest">More apps are on the way</p>
+            <p className="mt-1 text-sm text-ink-soft">
+              New tools will appear here as we ship them.
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}
