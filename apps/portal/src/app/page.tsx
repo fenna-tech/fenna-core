@@ -20,7 +20,7 @@ const apps = [
 export default function AppsHomePage() {
   return (
     <div className="flex min-h-screen flex-col bg-cream text-ink">
-      <SiteHeader />
+      <SiteHeader active="apps" />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-14 md:px-10">
         <div className="max-w-2xl">

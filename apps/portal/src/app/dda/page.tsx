@@ -44,7 +44,7 @@ const steps = [
 export default function DdaLandingPage() {
   return (
     <div className="flex min-h-screen flex-col bg-cream text-ink">
-      <SiteHeader active="dda" />
+      <SiteHeader />
 
       <main className="flex-1">
         <section className="relative overflow-hidden border-b border-forest/10">
