@@ -89,12 +89,6 @@ export default function HomePage() {
               Explore our apps
               <ArrowUpRight className="h-4 w-4" />
             </a>
-            <a
-              href="https://apps.fenna.tech/dda"
-              className="inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-medium text-ink-soft transition hover:text-forest"
-            >
-              Learn about DDAGMA
-            </a>
           </motion.div>
         </motion.div>
 
