@@ -13,6 +13,7 @@ const apps = [
     status: "Available",
     href: "/dda",
     docsHref: "/dda/docs",
+    docsLabel: "Documentation",
     icon: Video,
   },
   {
@@ -22,8 +23,9 @@ const apps = [
     description:
       "Your calendar stops and go-to places, ready for one-tap directions. The iOS app that turns a busy day into a clear next destination.",
     status: "Coming soon",
-    href: "/navigate",
-    docsHref: null,
+    href: "/navigate/docs",
+    docsHref: "/navigate/privacy",
+    docsLabel: "Privacy",
     icon: Navigation,
   },
 ];
@@ -95,7 +97,7 @@ export default function AppsHomePage() {
                         href={app.docsHref}
                         className="inline-flex items-center rounded-full border border-forest/15 px-4 py-2.5 text-sm font-medium text-forest transition hover:bg-mist/60"
                       >
-                        Documentation
+                        {app.docsLabel ?? "Documentation"}
                       </Link>
                     ) : null}
                   </div>
