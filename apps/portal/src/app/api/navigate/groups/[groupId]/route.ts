@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   authenticate,
+  deleteGroup,
   leaveGroup,
   listEvents,
   listPlaces,
@@ -67,7 +68,12 @@ export async function DELETE(
     if (!session) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
-    await leaveGroup({ groupId, deviceId: creds.deviceId });
+    // Owners destroy the group for everyone; other roles only leave.
+    if (session.membership.role === "owner") {
+      await deleteGroup(groupId);
+    } else {
+      await leaveGroup({ groupId, deviceId: creds.deviceId });
+    }
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error(error);

@@ -624,6 +624,156 @@ export async function leaveGroup(input: {
   return true;
 }
 
+/**
+ * Re-issue member tokens for every group this device belongs to.
+ * Used after reinstall / local data loss while the Keychain deviceId survives.
+ */
+export async function restoreMemberships(deviceId: string) {
+  type Restored = {
+    group: {
+      id: string;
+      name: string;
+      joinCode: string | null;
+      createdAt: string;
+    };
+    role: MemberRole;
+    memberToken: string;
+  };
+  const results: Restored[] = [];
+
+  if (usingPostgres()) {
+    await ensureSchema();
+    const db = getSql();
+    const rows = await db`
+      SELECT
+        m.id, m.group_id, m.device_id, m.role, m.token_hash, m.created_at,
+        g.id AS g_id, g.name AS g_name, g.join_code AS g_join_code, g.created_at AS g_created_at
+      FROM navigate_memberships m
+      JOIN navigate_groups g ON g.id = m.group_id
+      WHERE m.device_id = ${deviceId}
+      ORDER BY g.name ASC
+    `;
+
+    for (const raw of rows as never[]) {
+      const row = raw as {
+        id: string;
+        group_id: string;
+        device_id: string;
+        role: string;
+        token_hash: string;
+        created_at: string | Date;
+        g_id: string;
+        g_name: string;
+        g_join_code: string;
+        g_created_at: string | Date;
+      };
+      const membership = rowMembership(row);
+      const group = rowGroup({
+        id: row.g_id,
+        name: row.g_name,
+        join_code: row.g_join_code,
+        created_at: row.g_created_at,
+      });
+      const token = newMemberToken();
+      const tokenHash = hashToken(token);
+      await db`
+        UPDATE navigate_memberships
+        SET token_hash = ${tokenHash}
+        WHERE id = ${membership.id}
+      `;
+      results.push({
+        group: {
+          id: group.id,
+          name: group.name,
+          joinCode: membership.role === "owner" ? group.joinCode : null,
+          createdAt: group.createdAt,
+        },
+        role: membership.role,
+        memberToken: token,
+      });
+    }
+    return { memberships: results };
+  }
+
+  const data = await readStore();
+  const owned = data.memberships
+    .filter((m) => m.deviceId === deviceId)
+    .sort((a, b) => {
+      const ga = data.groups.find((g) => g.id === a.groupId)?.name ?? "";
+      const gb = data.groups.find((g) => g.id === b.groupId)?.name ?? "";
+      return ga.localeCompare(gb);
+    });
+
+  for (const membership of owned) {
+    const group = data.groups.find((g) => g.id === membership.groupId);
+    if (!group) continue;
+    const token = newMemberToken();
+    membership.tokenHash = hashToken(token);
+    results.push({
+      group: {
+        id: group.id,
+        name: group.name,
+        joinCode: membership.role === "owner" ? group.joinCode : null,
+        createdAt: group.createdAt,
+      },
+      role: membership.role,
+      memberToken: token,
+    });
+  }
+  await writeStore(data);
+  return { memberships: results };
+}
+
+/** Owner-only: permanently remove the group and soft-delete its content. */
+export async function deleteGroup(groupId: string) {
+  const now = new Date().toISOString();
+
+  if (usingPostgres()) {
+    await ensureSchema();
+    const db = getSql();
+    const existing = await db`
+      SELECT id FROM navigate_groups WHERE id = ${groupId} LIMIT 1
+    `;
+    if (!existing[0]) return false;
+
+    await db`
+      UPDATE navigate_places
+      SET deleted_at = ${now}, updated_at = ${now}
+      WHERE group_id = ${groupId} AND deleted_at IS NULL
+    `;
+    await db`
+      UPDATE navigate_events
+      SET deleted_at = ${now}, updated_at = ${now}
+      WHERE group_id = ${groupId} AND deleted_at IS NULL
+    `;
+    await db`DELETE FROM navigate_checkins WHERE group_id = ${groupId}`;
+    await db`DELETE FROM navigate_memberships WHERE group_id = ${groupId}`;
+    await db`DELETE FROM navigate_groups WHERE id = ${groupId}`;
+    return true;
+  }
+
+  const data = await readStore();
+  if (!data.groups.some((g) => g.id === groupId)) return false;
+
+  for (const place of data.places) {
+    if (place.groupId === groupId && !place.deletedAt) {
+      place.deletedAt = now;
+      place.updatedAt = now;
+    }
+  }
+  for (const event of data.events) {
+    if (event.groupId === groupId && !event.deletedAt) {
+      event.deletedAt = now;
+      event.updatedAt = now;
+    }
+  }
+  data.checkins = data.checkins.filter((c) => c.groupId !== groupId);
+  data.memberships = data.memberships.filter((m) => m.groupId !== groupId);
+  data.groups = data.groups.filter((g) => g.id !== groupId);
+  await writeStore(data);
+  return true;
+}
+
 export async function rotateJoinCode(groupId: string) {
   const next = newJoinCode();
 
