@@ -100,7 +100,7 @@ export default function NavigateDocsPage() {
       <section className="border-t border-forest/10 bg-cream-deep/40">
         <div className="mx-auto w-full max-w-3xl px-6 py-14 md:px-10 md:py-16">
           <p className="text-xs font-semibold tracking-[0.2em] text-moss uppercase">
-            Coming soon on iOS
+            Beta on iOS
           </p>
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-ink md:text-3xl">
             Your day. One tap from directions.
@@ -125,15 +125,13 @@ export default function NavigateDocsPage() {
           </ul>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="https://testflight.apple.com/join/5N9JMWnK"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/navigate/beta"
               className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-ink"
             >
-              See beta on TestFlight
+              View beta
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
             <Link
               href="/"
               className="inline-flex items-center rounded-full border border-forest/15 px-5 py-3 text-sm font-medium text-forest transition hover:bg-mist/60"
