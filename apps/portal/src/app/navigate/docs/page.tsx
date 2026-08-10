@@ -126,10 +126,12 @@ export default function NavigateDocsPage() {
 
           <div className="mt-10 flex flex-wrap gap-3">
             <a
-              href="mailto:support@fenna.tech?subject=NavigateMyDay%20early%20access"
+              href="https://testflight.apple.com/join/5N9JMWnK"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-ink"
             >
-              Request early access
+              See beta on TestFlight
               <ArrowRight className="h-4 w-4" />
             </a>
             <Link
