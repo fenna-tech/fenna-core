@@ -97,14 +97,14 @@ export default function DdaLandingPage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href="/dda/docs"
+                  href="/secure-upload-portal/docs"
                   className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-ink"
                 >
                   Read the guide
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/dda/docs/for-organizations"
+                  href="/secure-upload-portal/docs/for-organizations"
                   className="inline-flex items-center rounded-full border border-forest/15 bg-card/60 px-5 py-3 text-sm font-medium text-forest transition hover:bg-card"
                 >
                   Build one for your team
@@ -227,17 +227,17 @@ export default function DdaLandingPage() {
                 <AudienceCard
                   title="Clinic administrators"
                   body="Generate links, connect OneDrive, manage settings, and stay notified when videos arrive."
-                  href="/dda/docs/for-clinic-staff"
+                  href="/secure-upload-portal/docs/for-clinic-staff"
                 />
                 <AudienceCard
                   title="Parents & caregivers"
                   body="Open a link, pick a video, upload. That’s the whole job — designed for phones first."
-                  href="/dda/docs/for-parents"
+                  href="/secure-upload-portal/docs/for-parents"
                 />
                 <AudienceCard
                   title="Technical maintainers"
                   body="Architecture, APIs, environment variables, and troubleshooting live in the docs too."
-                  href="/dda/docs/technical"
+                  href="/secure-upload-portal/docs/technical"
                 />
               </div>
             </div>
@@ -268,7 +268,7 @@ export default function DdaLandingPage() {
                 </li>
               </ul>
               <Link
-                href="/dda/docs"
+                href="/secure-upload-portal/docs"
                 className="mt-8 inline-flex items-center gap-2 rounded-full bg-cream px-5 py-3 text-sm font-semibold text-forest transition hover:bg-glow"
               >
                 Open documentation
@@ -295,7 +295,7 @@ export default function DdaLandingPage() {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
-                  href="/dda/docs/for-organizations"
+                  href="/secure-upload-portal/docs/for-organizations"
                   className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-ink"
                 >
                   How it works for teams
@@ -324,13 +324,13 @@ export default function DdaLandingPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Link
-                href="/dda/docs/privacy"
+                href="/secure-upload-portal/docs/privacy"
                 className="inline-flex items-center rounded-full border border-forest/15 px-4 py-2 text-sm font-medium text-forest transition hover:bg-mist/60"
               >
                 Privacy
               </Link>
               <Link
-                href="/dda/docs/tos"
+                href="/secure-upload-portal/docs/tos"
                 className="inline-flex items-center rounded-full border border-forest/15 px-4 py-2 text-sm font-medium text-forest transition hover:bg-mist/60"
               >
                 Terms of service

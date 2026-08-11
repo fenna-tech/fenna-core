@@ -1,17 +1,46 @@
 # Creating a parent link
 
-Follow these steps whenever a parent needs to send a GMA video.
+Follow these steps whenever a parent needs to send a GMA video. The admin console is at **[upload.develop.bc.ca/setup](https://upload.develop.bc.ca/setup)**.
+
+If OneDrive is not connected yet, finish [Login and first-time setup](/secure-upload-portal/docs/for-clinic-staff#login-and-first-time-setup) first.
 
 ## Steps
 
-1. Sign in to the admin console (`/setup`).
-2. Find the child in the reference sheet list.
-3. Generate the link.
-4. Copy the full URL. It looks like:
+### Step 1 — Open the admin console
 
-   `https://your-clinic-app.example/portalaccess/………………`
+Go to [upload.develop.bc.ca](https://upload.develop.bc.ca) and sign in to `/setup` with an allowlisted Microsoft account.
 
-5. Send that URL to the parent through your usual clinic channel (secure messaging, email, SMS — whatever your clinic already uses).
+![Step 1: Go to upload.develop.bc.ca to access the admin console](/secure-upload-portal/guide/generate-1.png)
+
+### Step 2 — Open the child list
+
+Under **Create New Link**, click the **Select a Child** dropdown.
+
+![Step 2: Click on the Select a Child dropdown](/secure-upload-portal/guide/generate-2.png)
+
+### Step 3 — Choose the child
+
+Click the child’s name that you wish to generate a link for. Names come from the reference Excel workbook configured in Settings.
+
+![Step 3: Click on the child’s name that you wish to generate a link for](/secure-upload-portal/guide/generate-3.png)
+
+### Step 4 — Generate the link
+
+Click **Generate new link** to create the link for that child.
+
+![Step 4: Click Generate new link to create the link for the child](/secure-upload-portal/guide/generate-4.png)
+
+### Step 5 — Copy the link
+
+Under **Active Links (Click to Copy to Clipboard)**, click the new URL to copy it. The row shows the child name, EDC, timestamp, and status (often **Provisioning** for a short buffer, then ready for upload).
+
+The URL looks like:
+
+`https://upload.develop.bc.ca/portalaccess/…`
+
+Send that full URL to the parent through your usual clinic channel (secure messaging, email, SMS — whatever your clinic already uses).
+
+![Step 5: Click the link under Active Links to copy it to your clipboard](/secure-upload-portal/guide/generate-5.png)
 
 ## What the parent experiences
 
@@ -25,3 +54,4 @@ Follow these steps whenever a parent needs to send a GMA video.
 - Remind them the page works best on a phone where the video already lives.
 - If a link expires unused, simply generate a new one — don’t ask the parent to “refresh” an old link.
 - If they say “it says used,” create a fresh link. The previous upload may have already completed.
+- Use the **X** on a link row in **Active Links** when you no longer need that entry listed.
