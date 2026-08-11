@@ -1,54 +1,69 @@
-# What is the GMA Parent Upload Portal?
+# GMA Parent Upload Portal
 
-The **General Movements Assessment Parent Upload Portal** is the live deployment of fenna.tech's secure upload portal, built in collaboration with the Developmental Disabilities Association (**DDA**) to collect General Movements Assessment (GMA) videos from parents.
+The **General Movements Assessment Parent Upload Portal** is a live example of fenna.tech’s **secure upload portal** — a focused way for an organization to collect one file through a private, one-time link and have it land in cloud storage the organization already owns.
 
-The live clinic console is at **[upload.develop.bc.ca/setup](https://upload.develop.bc.ca/setup)**.
+It was built with the Developmental Disabilities Association (**DDA**) so clinics can collect short GMA videos from parents without emailing huge attachments or asking families to manage OneDrive accounts. The same pattern can be tailored for other teams and file types.
 
-The portal itself is general-purpose — see [Bring this to your team](/secure-upload-portal/docs/for-organizations) if you want a version for your own organization. This page describes how it is configured **for the DDA today**.
+## Who this page is for
 
-## In everyday words
+This overview is for **anyone evaluating the product** — another clinic, nonprofit, or program that needs a similar flow. Day-to-day DDA staff guides live under **Using the portal (DDA)** in the sidebar and are password-protected for that team.
 
-Clinics need parents to send short videos used in developmental assessments. Asking parents to "upload to OneDrive" or "email a huge file" is confusing and unreliable.
+If you want a version for your own organization, start with [Bring this to your team](/secure-upload-portal/docs/for-organizations).
 
-This portal gives the clinic a simple admin console, and gives parents a private webpage that only works for a short time.
+## The problem it solves
 
-## The two main screens
+Teams often need a file from someone outside the organization. Common workarounds are painful:
 
-### 1. Parent upload page
+- large email attachments that bounce or get lost
+- shared folders that expose more than intended
+- accounts the sender will never use again
+- files that arrive with no useful name or context
 
-Parents open a special link on their phone or computer. They:
+A secure upload portal replaces that with one private link and a clear destination you control.
 
-- enter (or confirm) the date the video was recorded
-- choose the video file
-- wait for the upload to finish
+## How the DDA example works
 
-They never see clinic settings, other children's names, or OneDrive folders.
+In the DDA deployment, clinic staff create a temporary link for a specific child. A parent opens that link on their phone, picks the recording date and the video, and uploads once. The file is saved into the clinic’s own OneDrive and named automatically; staff get an email when it arrives.
 
-### 2. Admin console (`/setup`)
+Parents never see clinic settings, other children’s names, or OneDrive folders. They do not need a password, an app, or a Microsoft account.
 
-Clinic staff sign in with an approved Microsoft account at [upload.develop.bc.ca/setup](https://upload.develop.bc.ca/setup). They can:
+```text
+Clinic creates a one-time link
+        ↓
+Parent opens it and uploads one video
+        ↓
+File lands in the clinic’s OneDrive
+        ↓
+Staff get a notification email
+```
 
-- connect the clinic OneDrive folder that should receive videos
-- choose settings (upload folder, reference workbook, how long links last, who is allowed to administer)
-- pick a child under **Create New Link** and generate a parent link
-- copy links from **Active Links**, and see which links are provisioning, waiting, used, or expired
+## What’s general vs. what’s DDA-specific
 
-## Who built it?
+| General secure upload portal | In the DDA GMA deployment |
+| --- | --- |
+| One private, usually single-use link | Same |
+| Sender uploads one file plus a few details | Video + recording date |
+| Files go to storage you own | Clinic OneDrive folder |
+| Admin console for your staff | Microsoft sign-in for allowlisted clinic accounts |
+| Naming and notifications you configure | GMA-oriented filenames and clinic email alerts |
 
-Published by Marcus Fan in collaboration with the Developmental Disabilities Association, and hosted under [fenna.tech](https://fenna.tech). Questions: [support@fenna.tech](mailto:support@fenna.tech).
+Your deployment can change branding, fields, storage provider, naming rules, who may administer, and how long links last.
 
 ## What this portal is not
 
 - It is **not** a video editing tool
 - It is **not** a full medical record system
-- It does **not** require parents to create accounts
+- It does **not** require the person uploading to create an account
 
-It is a focused bridge: **parent phone → clinic OneDrive**, safely and simply.
+It is a focused bridge: **someone outside your organization → your cloud storage**, safely and simply.
 
-## Clinic how-tos
+## Next steps
 
-| I need to… | Go here |
+| I want to… | Go here |
 | --- | --- |
-| Sign in and connect OneDrive | [For clinic staff — Login and setup](/secure-upload-portal/docs/for-clinic-staff#login-and-first-time-setup) |
-| Change folder, workbook, or admins | [For clinic staff — Change settings](/secure-upload-portal/docs/for-clinic-staff#change-settings) |
-| Create a parent upload link | [Creating a parent link](/secure-upload-portal/docs/creating-a-parent-link) |
+| See if this pattern fits my team | [Bring this to your team](/secure-upload-portal/docs/for-organizations) |
+| Read the product overview | [Secure Upload Portal](/secure-upload-portal) |
+| Read privacy or terms | [Privacy](/secure-upload-portal/docs/privacy) · [Terms of service](/secure-upload-portal/docs/tos) |
+| I’m on the DDA clinic team | Unlock **Using the portal (DDA)** in the sidebar |
+
+Published by Marcus Fan in collaboration with the Developmental Disabilities Association, under [fenna.tech](https://fenna.tech). Questions: [support@fenna.tech](mailto:support@fenna.tech).
