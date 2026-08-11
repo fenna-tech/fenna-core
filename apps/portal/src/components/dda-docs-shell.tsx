@@ -14,6 +14,11 @@ import {
 import { usePathname } from "next/navigation";
 import { Lock } from "lucide-react";
 import { Layout } from "nextra-theme-docs";
+import {
+  DDA_DOCS_STORAGE_KEY,
+  DDA_DOCS_UNLOCK_EVENT,
+  DDA_DOCS_UNLOCKED_EVENT,
+} from "@/components/dda-section-separator-title";
 
 /** Slugs under “Using the portal (DDA)” that stay password-protected. */
 export const DDA_PROTECTED_SLUGS = [
@@ -26,7 +31,6 @@ export const DDA_PROTECTED_SLUGS = [
 
 const DDA_PROTECTED_SET = new Set<string>(DDA_PROTECTED_SLUGS);
 
-const STORAGE_KEY = "dda-docs-unlocked";
 const PASSWORD = "develop.bc.ca";
 const DDA_SEPARATOR_KEY = "-- Using the portal";
 
@@ -43,7 +47,7 @@ const DdaDocsAccessContext = createContext<DdaDocsAccessValue | null>(null);
 
 function readStoredUnlock(): boolean {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "1";
+    return window.localStorage.getItem(DDA_DOCS_STORAGE_KEY) === "1";
   } catch {
     return false;
   }
@@ -51,7 +55,7 @@ function readStoredUnlock(): boolean {
 
 function persistUnlock() {
   try {
-    window.localStorage.setItem(STORAGE_KEY, "1");
+    window.localStorage.setItem(DDA_DOCS_STORAGE_KEY, "1");
   } catch {
     // Still unlock this session if storage is unavailable.
   }
@@ -72,43 +76,23 @@ function isDdaProtectedPath(pathname: string | null): boolean {
   return DDA_PROTECTED_SET.has(match[1]);
 }
 
-function LockedSectionTitle({ onUnlock }: { onUnlock: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onUnlock}
-      className="flex w-full items-center gap-1.5 text-left"
-      title="Unlock DDA clinic docs"
-      aria-label="Using the portal (DDA), locked. Click to unlock."
-    >
-      <span>Using the portal (DDA)</span>
-      <Lock className="h-3.5 w-3.5 shrink-0 opacity-80" aria-hidden />
-    </button>
-  );
-}
+/**
+ * Hide protected clinic pages while locked. The separator title (with lock) is
+ * provided by content/_meta.jsx so Nextra always renders it.
+ */
+function adaptPageMap(pageMap: unknown[], unlocked: boolean): unknown[] {
+  if (unlocked) return pageMap;
 
-function adaptPageMap(pageMap: unknown[], unlocked: boolean, onUnlock: () => void) {
-  return pageMap.map((item) => {
-    if (!item || typeof item !== "object" || !("data" in item)) {
-      return item;
+  return pageMap.flatMap((raw) => {
+    if (!raw || typeof raw !== "object") return [raw];
+    const item = raw as Record<string, unknown>;
+
+    if (typeof item.name === "string" && DDA_PROTECTED_SET.has(item.name)) {
+      return [];
     }
 
-    const metaFile = item as { data: Record<string, unknown> };
-    const data = { ...metaFile.data };
-
-    if (data[DDA_SEPARATOR_KEY]) {
-      data[DDA_SEPARATOR_KEY] = unlocked
-        ? {
-            type: "separator",
-            title: "Using the portal (DDA)",
-          }
-        : {
-            type: "separator",
-            title: <LockedSectionTitle onUnlock={onUnlock} />,
-          };
-    }
-
-    if (!unlocked) {
+    if (item.data && typeof item.data === "object") {
+      const data = { ...(item.data as Record<string, unknown>) };
       for (const slug of DDA_PROTECTED_SLUGS) {
         if (data[slug] === undefined) continue;
         const current = data[slug];
@@ -121,12 +105,28 @@ function adaptPageMap(pageMap: unknown[], unlocked: boolean, onUnlock: () => voi
                 typeof (current as { title: unknown }).title === "string"
               ? (current as { title: string }).title
               : slug;
-
         data[slug] = { title, display: "hidden" };
       }
+      // Keep separator key present; title comes from the JSX meta component.
+      if (data[DDA_SEPARATOR_KEY] && typeof data[DDA_SEPARATOR_KEY] === "object") {
+        data[DDA_SEPARATOR_KEY] = {
+          ...(data[DDA_SEPARATOR_KEY] as object),
+          type: "separator",
+        };
+      }
+      return [{ ...item, data }];
     }
 
-    return { ...metaFile, data };
+    if (Array.isArray(item.children)) {
+      return [
+        {
+          ...item,
+          children: adaptPageMap(item.children as unknown[], unlocked),
+        },
+      ];
+    }
+
+    return [item];
   });
 }
 
@@ -311,8 +311,19 @@ export function DdaDocsShell({
     persistUnlock();
     setStatus("unlocked");
     setModalOpen(false);
+    window.dispatchEvent(new Event(DDA_DOCS_UNLOCKED_EVENT));
     return true;
   }, []);
+
+  useEffect(() => {
+    function onUnlockRequest() {
+      openUnlockModal();
+    }
+    window.addEventListener(DDA_DOCS_UNLOCK_EVENT, onUnlockRequest);
+    return () => {
+      window.removeEventListener(DDA_DOCS_UNLOCK_EVENT, onUnlockRequest);
+    };
+  }, [openUnlockModal]);
 
   const accessValue = useMemo<DdaDocsAccessValue>(
     () => ({
@@ -325,8 +336,8 @@ export function DdaDocsShell({
   );
 
   const adaptedPageMap = useMemo(
-    () => adaptPageMap(pageMap, unlocked, openUnlockModal),
-    [pageMap, unlocked, openUnlockModal],
+    () => adaptPageMap(pageMap, unlocked),
+    [pageMap, unlocked],
   );
 
   return (

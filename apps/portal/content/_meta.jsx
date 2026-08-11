@@ -1,9 +1,11 @@
+import { DdaSectionSeparatorTitle } from "../src/components/dda-section-separator-title";
+
 const meta = {
   index: "Start here",
   "what-is-dda": "GMA Parent Upload Portal",
   "-- Using the portal": {
     type: "separator",
-    title: "Using the portal (DDA)",
+    title: <DdaSectionSeparatorTitle />,
   },
   "for-clinic-staff": "For clinic staff",
   "creating-a-parent-link": "Creating a parent link",
