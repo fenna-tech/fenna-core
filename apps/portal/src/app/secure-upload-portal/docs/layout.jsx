@@ -1,10 +1,10 @@
-import { Footer, Layout, Navbar } from "nextra-theme-docs";
+import { Footer, Navbar } from "nextra-theme-docs";
 import { Head } from "nextra/components";
 import { getPageMap } from "nextra/page-map";
 import "nextra-theme-docs/style.css";
 import Link from "next/link";
 import { LogoMark } from "@/components/logo";
-import { DdaDocsPasswordGate } from "@/components/dda-docs-password-gate";
+import { DdaDocsShell } from "@/components/dda-docs-shell";
 
 export const metadata = {
   title: {
@@ -49,6 +49,8 @@ const footer = (
 );
 
 export default async function DocsLayout({ children }) {
+  const pageMap = await getPageMap("/secure-upload-portal/docs");
+
   return (
     <>
       <Head
@@ -60,19 +62,9 @@ export default async function DocsLayout({ children }) {
         }}
         backgroundColor={{ light: "#F4F1EA", dark: "#0F1A13" }}
       />
-      <Layout
-        navbar={navbar}
-        pageMap={await getPageMap("/secure-upload-portal/docs")}
-        docsRepositoryBase="https://github.com/mfan88/fenna-tech/tree/main/apps/portal"
-        footer={footer}
-        // This audience is clinic staff and parents, not contributors.
-        editLink={null}
-        feedback={{ content: null }}
-        sidebar={{ defaultMenuCollapseLevel: 2, toggleButton: true }}
-        toc={{ title: "On this page" }}
-      >
-        <DdaDocsPasswordGate>{children}</DdaDocsPasswordGate>
-      </Layout>
+      <DdaDocsShell pageMap={pageMap} navbar={navbar} footer={footer}>
+        {children}
+      </DdaDocsShell>
     </>
   );
 }

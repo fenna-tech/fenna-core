@@ -1,10 +1,10 @@
 const meta = {
   index: "Start here",
+  "what-is-dda": "GMA Parent Upload Portal",
   "-- Using the portal": {
     type: "separator",
     title: "Using the portal (DDA)",
   },
-  "what-is-dda": "GMA Parent Upload Portal",
   "for-clinic-staff": "For clinic staff",
   "creating-a-parent-link": "Creating a parent link",
   "for-parents": "For parents",
