@@ -1,41 +1,110 @@
 # For clinic staff
 
-This page is for day-to-day use of the admin console. If you are still doing first-time setup, keep reading — then jump to [Creating a parent link](/dda/docs/creating-a-parent-link).
+This page covers day-to-day use of the **GMA Upload Portal** admin console for the DDA: first-time login and OneDrive setup, then changing settings later.
 
-## First-time setup (once per clinic)
+The live console is at **[upload.develop.bc.ca/setup](https://upload.develop.bc.ca/setup)**.
 
-1. Open the admin console at `/setup`.
-2. Sign in with a Microsoft account that is on the allowlist.
-3. Connect the **receiving OneDrive** account (the place videos should land).
-4. Open **Settings** and confirm:
-   - Upload folder name (default is usually `uploads`)
-   - Reference Excel workbook name (the child list)
-   - Which columns hold the child name and EDC (expected date of confinement / due date)
-   - How long links stay usable
-   - Which emails are allowed as admins
-5. Confirm the child list loads from the Excel workbook in OneDrive.
+When you are ready to send a parent a link, jump to [Creating a parent link](/secure-upload-portal/docs/creating-a-parent-link).
 
-If something on this list fails, ask your technical contact — see [Troubleshooting](/dda/docs/technical/troubleshooting).
+## Login and first-time setup
+
+Do this once when the clinic first connects the portal (or whenever you need to reconnect OneDrive).
+
+### Step 1 — Open the admin console
+
+Go to [upload.develop.bc.ca](https://upload.develop.bc.ca) and open the admin console at `/setup`. Bookmark **GMA Upload Portal** if you use it often.
+
+![Step 1: Go to upload.develop.bc.ca to access the admin console](/secure-upload-portal/guide/login-1.png)
+
+### Step 2 — Sign in with Microsoft
+
+**2a.** If you are not already signed in to Microsoft 365, enter your work email and password.
+
+![Step 2a: If you are not signed in to Microsoft 365, enter your email and password](/secure-upload-portal/guide/login-2.png)
+
+**2b.** If Microsoft shows **Pick an account**, choose the allowlisted clinic account you use for this portal.
+
+![Step 2b: Pick the account to sign into](/secure-upload-portal/guide/login-3.png)
+
+Only emails listed under **Allowed admin emails** can open the console.
+
+### Step 3 — Connect the receiving OneDrive
+
+Videos land in a Microsoft OneDrive account you choose. That receiving account must already appear in **Allowed admin emails** before you connect it. Console login can still use a *different* allowlisted account.
+
+**3a.** Under **Current Status**, click **Connect receiving OneDrive** and complete the Microsoft sign-in for the account that should store videos.
+
+![Step 3a: Click Connect receiving OneDrive to set up the account that stores videos](/secure-upload-portal/guide/login-4.png)
+
+**3b.** Confirm the receiving account is on the allowlist. In **Settings**, you should see one Microsoft account email per line. Add the destination email on its own line if it is missing, then save (see [Change settings](#change-settings) below).
+
+![Step 3b: Ensure the receiving OneDrive account is among Allowed admin emails](/secure-upload-portal/guide/login-5.png)
+
+### Step 4 — Verify the connection is active
+
+Under **Current Status**, you should see a green **Active** indicator and a line like **Videos upload to:** followed by the connected email. You can use **Change receiving OneDrive** or **Disconnect** later if the destination needs to change.
+
+![Step 4: Verify Current Status shows Active](/secure-upload-portal/guide/login-6.png)
+
+After setup, confirm the child list loads from the reference Excel workbook in OneDrive (configured under Settings). If something fails, ask your technical contact — see [Troubleshooting](/secure-upload-portal/docs/technical/troubleshooting).
+
+## Change settings
+
+Use this when you need to change the upload folder, child list workbook, link timing, or who can administer the portal.
+
+### Step 1 — Open the admin console
+
+Go to [upload.develop.bc.ca/setup](https://upload.develop.bc.ca/setup) and sign in if needed.
+
+![Step 1: Go to upload.develop.bc.ca to access the admin console](/secure-upload-portal/guide/settings-1.png)
+
+### Step 2 — Unlock Settings
+
+In the **Settings** card, click **Change** to unlock the fields.
+
+![Step 2: Click Change to unlock the settings](/secure-upload-portal/guide/settings-2.png)
+
+### Step 3 — Choose the upload folder
+
+Open the **Upload folder** dropdown and pick the OneDrive root folder where videos should land (for example **GMA Uploads**). The list shows root folders in the connected OneDrive.
+
+![Step 3: Click the Upload folder dropdown to change the destination folder](/secure-upload-portal/guide/settings-3.png)
+
+### Step 4 — Choose the reference workbook
+
+Open the **Reference workbook** dropdown and select the Excel (`.xlsx`) file that holds the child list. Set **Child name column** and **EDC column** to the header text (or letter) used in that workbook.
+
+![Step 4: Click the Reference workbook dropdown to change the Excel file for data](/secure-upload-portal/guide/settings-4.png)
+
+### Step 5 — Adjust link timing and admin access
+
+Use the arrows to set **Link buffer** and **Link expiry** (how long a new link waits before parents can upload, and how long it stays usable).
+
+Under **Allowed admin emails**, add one Microsoft account email per line, or remove a line to revoke console access. The receiving OneDrive account must stay on this list.
+
+![Step 5: Set link buffer and expiry, and edit Allowed admin emails](/secure-upload-portal/guide/settings-5.png)
+
+### Step 6 — Save
+
+Click **Save** to apply the changes and lock the settings fields again. Use **Cancel** if you want to discard edits.
+
+![Step 6: Click Save to lock the changes](/secure-upload-portal/guide/settings-6.png)
 
 ## Your daily workflow
 
-1. Sign in at `/setup`.
-2. Choose a child from the reference list (or enter details if your clinic supports that).
-3. Generate a link.
-4. Copy the full URL and send it to the parent.
-5. Wait for the upload email, or check OneDrive.
-6. Dismiss used links when you no longer need them in the list.
+1. Sign in at [upload.develop.bc.ca/setup](https://upload.develop.bc.ca/setup).
+2. Under **Create New Link**, select a child and generate a link — see [Creating a parent link](/secure-upload-portal/docs/creating-a-parent-link).
+3. Click the new URL under **Active Links** to copy it, then send it to the parent.
+4. Wait for the upload email, or check the configured OneDrive folder.
+5. Dismiss used links (the **X** on a link row) when you no longer need them listed.
 
 ## Important things to know
 
 - Links are **single-use**. After a successful upload, they stop working.
-- New links may wait a short **buffer** (often about one minute) before parents can upload. This is normal.
-- Links also **expire** after the configured lifetime (often one hour unless changed).
+- New links may show **Provisioning** and wait a short **buffer** before parents can upload. This is normal.
+- Links also **expire** after the configured lifetime.
 - Opening a link does **not** use it up. Only a finished upload does.
-
-## Changing the receiving OneDrive
-
-Use **Change receiving OneDrive** in the admin console. Only allowlisted accounts can become the destination. Reconnect if tokens stop working after password or app-secret changes.
+- Reconnect OneDrive if tokens stop working after a password or app-secret change.
 
 ## Public pages you might see
 
@@ -45,4 +114,4 @@ Use **Change receiving OneDrive** in the admin console. Only allowlisted account
 | `/privacy` | Privacy policy in the live app |
 | `/tos` | Terms of service in the live app |
 
-fenna.tech also publishes product-level [Privacy](/dda/docs/privacy) and [Terms of service](/dda/docs/tos) in these docs. For questions, email [support@fenna.tech](mailto:support@fenna.tech).
+fenna.tech also publishes product-level [Privacy](/secure-upload-portal/docs/privacy) and [Terms of service](/secure-upload-portal/docs/tos) in these docs. For questions, email [support@fenna.tech](mailto:support@fenna.tech).

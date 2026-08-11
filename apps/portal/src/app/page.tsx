@@ -5,14 +5,14 @@ import { SiteFooter } from "@/components/site-footer";
 
 const apps = [
   {
-    slug: "dda",
+    slug: "secure-upload-portal",
     name: "Secure Upload Portal",
     shortName: "GMA Portal",
     description:
       "Collect a single file through a private, one-time link that drops it straight into your own cloud storage. Currently live as a General Movements Assessment Parent Upload Portal for the Developmental Disabilities Association.",
     status: "Available",
-    href: "/dda",
-    docsHref: "/dda/docs",
+    href: "/secure-upload-portal",
+    docsHref: "/secure-upload-portal/docs",
     docsLabel: "Documentation",
     icon: Video,
   },
@@ -117,7 +117,7 @@ export default function AppsHomePage() {
               More apps are on the way — and we build tailored versions of these
               tools for other organizations.{" "}
               <Link
-                href="/dda/docs/for-organizations"
+                href="/secure-upload-portal/docs/for-organizations"
                 className="font-medium text-forest underline-offset-2 hover:underline"
               >
                 See how it works

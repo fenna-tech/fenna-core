@@ -4,6 +4,7 @@ import { getPageMap } from "nextra/page-map";
 import "nextra-theme-docs/style.css";
 import Link from "next/link";
 import { LogoMark } from "@/components/logo";
+import { DdaDocsPasswordGate } from "@/components/dda-docs-password-gate";
 
 export const metadata = {
   title: {
@@ -23,10 +24,10 @@ const navbar = (
         <span className="font-normal opacity-55">Docs</span>
       </span>
     }
-    logoLink="/dda/docs"
+    logoLink="/secure-upload-portal/docs"
   >
     <Link
-      href="/dda"
+      href="/secure-upload-portal"
       className="text-sm whitespace-nowrap text-ink-soft transition hover:text-forest"
     >
       Overview
@@ -61,7 +62,7 @@ export default async function DocsLayout({ children }) {
       />
       <Layout
         navbar={navbar}
-        pageMap={await getPageMap("/dda/docs")}
+        pageMap={await getPageMap("/secure-upload-portal/docs")}
         docsRepositoryBase="https://github.com/mfan88/fenna-tech/tree/main/apps/portal"
         footer={footer}
         // This audience is clinic staff and parents, not contributors.
@@ -70,7 +71,7 @@ export default async function DocsLayout({ children }) {
         sidebar={{ defaultMenuCollapseLevel: 2, toggleButton: true }}
         toc={{ title: "On this page" }}
       >
-        {children}
+        <DdaDocsPasswordGate>{children}</DdaDocsPasswordGate>
       </Layout>
     </>
   );
