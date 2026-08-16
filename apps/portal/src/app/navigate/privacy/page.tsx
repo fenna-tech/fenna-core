@@ -19,7 +19,7 @@ export default function NavigatePrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-ink-soft">
-          Last updated: August 5, 2026 · Applies only to the{" "}
+          Last updated: August 16, 2026 · Applies only to the{" "}
           <strong className="text-ink">NavigateMyDay</strong> iOS app.
         </p>
 
@@ -76,7 +76,7 @@ export default function NavigatePrivacyPage() {
                     [
                       "Calendar data (Google)",
                       "Same fields from Google Calendar after you sign in",
-                      "Show, sync, create, update, or delete events you choose",
+                      "Show today’s stops, sync calendars, and create, update, or delete events you choose",
                     ],
                     [
                       "Google account basics",
@@ -87,6 +87,11 @@ export default function NavigatePrivacyPage() {
                       "Saved places",
                       "Names, addresses, and pins you add",
                       "Keep go-to destinations one tap away",
+                    ],
+                    [
+                      "Location groups (optional)",
+                      "Shared places, day-sheet events, check-ins you join or create",
+                      "Coordinate stops with people you invite (e.g. assisted care)",
                     ],
                     [
                       "App preferences",
@@ -121,18 +126,49 @@ export default function NavigatePrivacyPage() {
             </h2>
             <p>
               When you connect Google Calendar, NavigateMyDay requests access
-              via Google Sign-In with the Google Calendar scope (
+              via Google Sign-In with these scopes only (not the broad{" "}
               <code className="rounded bg-mist px-1.5 py-0.5 text-[13px] text-ink">
                 https://www.googleapis.com/auth/calendar
-              </code>
-              ). With that access, the app may:
+              </code>{" "}
+              scope):
             </p>
             <ul className="list-disc space-y-2 pl-5">
-              <li>List your calendars and read events (title, times, location, notes)</li>
-              <li>Show those events on your dashboard so you can navigate to them</li>
-              <li>Create, update, or delete events when you do so in the app</li>
-              <li>Keep a short-lived sync token on device so refreshes stay efficient</li>
+              <li>
+                <code className="rounded bg-mist px-1.5 py-0.5 text-[13px] text-ink">
+                  https://www.googleapis.com/auth/calendar.events
+                </code>{" "}
+                — view and manage events (title, times, location, notes;
+                create, update, or delete when you do so in the app)
+              </li>
+              <li>
+                <code className="rounded bg-mist px-1.5 py-0.5 text-[13px] text-ink">
+                  https://www.googleapis.com/auth/calendar.calendarlist.readonly
+                </code>{" "}
+                — list the calendars available on your account (read-only)
+              </li>
             </ul>
+            <p>With that access, the app may:</p>
+            <ul className="list-disc space-y-2 pl-5">
+              <li>
+                List your calendars and read events so stops with locations
+                appear on your dashboard
+              </li>
+              <li>
+                Create, update, or delete Google Calendar events when you take
+                those actions in the app (for example editing an event or
+                publishing a day sheet)
+              </li>
+              <li>
+                Keep a short-lived sync token on device so refreshes stay
+                efficient
+              </li>
+            </ul>
+            <p>
+              NavigateMyDay does{" "}
+              <strong className="text-ink">not</strong> request permission to
+              create or delete calendars themselves — only to read your calendar
+              list and to manage events on calendars you already have.
+            </p>
             <p>
               Google OAuth tokens are stored in the iOS Keychain on your device
               so the app can stay signed in. NavigateMyDay does{" "}
@@ -162,10 +198,11 @@ export default function NavigatePrivacyPage() {
             <p>
               Calendar events, saved places, preferences, and Google tokens are
               processed on your device (and, for Google Calendar, retrieved from
-              Google&apos;s servers when you are signed in). Optional location
-              group / shared-places features may use fenna.tech APIs only for
-              the group data you explicitly join or create — not as a general
-              archive of your Google Calendar.
+              or written to Google&apos;s servers when you are signed in and use
+              those features). Optional location groups — shared places, day
+              sheets, and check-ins — may use fenna.tech APIs only for the group
+              data you explicitly join or create. fenna.tech does not keep a
+              general archive of your full Google Calendar.
             </p>
           </section>
 
