@@ -19,7 +19,7 @@ export default function NavigatePrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-ink-soft">
-          Last updated: August 5, 2026 · Applies only to the{" "}
+          Last updated: August 16, 2026 · Applies only to the{" "}
           <strong className="text-ink">NavigateMyDay</strong> iOS app.
         </p>
 
@@ -75,8 +75,8 @@ export default function NavigatePrivacyPage() {
                     ],
                     [
                       "Calendar data (Google)",
-                      "Same fields from Google Calendar after you sign in",
-                      "Show, sync, create, update, or delete events you choose",
+                      "Same fields from Google Calendar after you sign in (read-only)",
+                      "Show and sync events so you can navigate to them",
                     ],
                     [
                       "Google account basics",
@@ -120,19 +120,34 @@ export default function NavigatePrivacyPage() {
               How we use Google user data
             </h2>
             <p>
-              When you connect Google Calendar, NavigateMyDay requests access
-              via Google Sign-In with the Google Calendar scope (
-              <code className="rounded bg-mist px-1.5 py-0.5 text-[13px] text-ink">
-                https://www.googleapis.com/auth/calendar
-              </code>
-              ). With that access, the app may:
+              When you connect Google Calendar, NavigateMyDay requests
+              read-only access via Google Sign-In with these scopes only:
             </p>
+            <ul className="list-disc space-y-2 pl-5">
+              <li>
+                <code className="rounded bg-mist px-1.5 py-0.5 text-[13px] text-ink">
+                  https://www.googleapis.com/auth/calendar.events.readonly
+                </code>{" "}
+                — read event details (title, times, location, notes)
+              </li>
+              <li>
+                <code className="rounded bg-mist px-1.5 py-0.5 text-[13px] text-ink">
+                  https://www.googleapis.com/auth/calendar.calendarlist.readonly
+                </code>{" "}
+                — list the calendars available on your account
+              </li>
+            </ul>
+            <p>With that access, the app may:</p>
             <ul className="list-disc space-y-2 pl-5">
               <li>List your calendars and read events (title, times, location, notes)</li>
               <li>Show those events on your dashboard so you can navigate to them</li>
-              <li>Create, update, or delete events when you do so in the app</li>
               <li>Keep a short-lived sync token on device so refreshes stay efficient</li>
             </ul>
+            <p>
+              NavigateMyDay does{" "}
+              <strong className="text-ink">not</strong> request write access and
+              does not create, update, or delete Google Calendar events.
+            </p>
             <p>
               Google OAuth tokens are stored in the iOS Keychain on your device
               so the app can stay signed in. NavigateMyDay does{" "}
