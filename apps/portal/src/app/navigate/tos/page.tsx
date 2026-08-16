@@ -19,7 +19,7 @@ export default function NavigateTosPage() {
           Terms of Service
         </h1>
         <p className="mt-3 text-sm text-ink-soft">
-          Last updated: August 5, 2026 · Applies only to the{" "}
+          Last updated: August 16, 2026 · Applies only to the{" "}
           <strong className="text-ink">NavigateMyDay</strong> iOS app.
         </p>
 
@@ -50,14 +50,22 @@ export default function NavigateTosPage() {
             <ul className="list-disc space-y-2 pl-5">
               <li>
                 A dashboard of calendar events (Apple Calendar and/or Google
-                Calendar) and saved places
+                Calendar) that include locations, plus places you save on device
               </li>
               <li>One-tap access to directions in your chosen maps app</li>
-              <li>Optional tools such as leave-by suggestions and location groups</li>
+              <li>
+                Optional leave-by suggestions when you allow device location
+              </li>
+              <li>
+                Optional location groups for shared places, day sheets, and
+                check-ins with people you invite
+              </li>
             </ul>
             <p>
-              It is not a full calendar replacement, navigation engine, or
-              medical / emergency service.
+              When Google Calendar is connected, the app may list your
+              calendars, read events, and create, update, or delete events when
+              you do so in the app. It is not a full calendar replacement,
+              turn-by-turn navigation engine, or medical / emergency service.
             </p>
           </section>
 
@@ -73,11 +81,13 @@ export default function NavigateTosPage() {
               </li>
               <li>
                 Keep your device and Google / Apple accounts secure; you are
-                responsible for activity under your accounts
+                responsible for activity under your accounts, including calendar
+                changes you make through the app
               </li>
               <li>
-                Only connect calendars and share places you are authorized to
-                use
+                Only connect calendars and share places or day sheets you are
+                authorized to use; do not invite others to groups without their
+                consent
               </li>
               <li>
                 Do not reverse engineer, abuse, or disrupt the app or related
@@ -91,11 +101,19 @@ export default function NavigateTosPage() {
               Third-party services
             </h2>
             <p>
-              The app may rely on Apple, Google (including Google Sign-In and
-              Google Calendar), maps providers, and fenna.tech hosting for
-              optional features. Their terms and privacy policies apply to their
-              services. fenna.tech is not responsible for third-party outages or
-              changes.
+              The app may rely on Apple (including EventKit / Apple Calendar),
+              Google (Google Sign-In and the Google Calendar API with the{" "}
+              <code className="rounded bg-mist px-1.5 py-0.5 text-[13px] text-ink">
+                calendar.events
+              </code>{" "}
+              and{" "}
+              <code className="rounded bg-mist px-1.5 py-0.5 text-[13px] text-ink">
+                calendar.calendarlist.readonly
+              </code>{" "}
+              scopes), maps providers, and fenna.tech hosting for optional
+              location-group features. Their terms and privacy policies apply to
+              their services. fenna.tech is not responsible for third-party
+              outages or changes.
             </p>
           </section>
 
