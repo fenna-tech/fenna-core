@@ -88,3 +88,84 @@ body {
   background: var(--glow);
   color: var(--forest);
 }
+
+.dda-prose h2 {
+  margin-top: 2rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.dda-prose h3 {
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dda-prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dda-prose a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dda-prose ol,
+.dda-prose ul {
+  padding-left: 1.25rem;
+}
+
+.dda-prose ol {
+  list-style: decimal;
+}
+
+.dda-prose ul {
+  list-style: disc;
+}
+
+.dda-prose li + li {
+  margin-top: 0.35rem;
+}
+
+.dda-prose code {
+  border-radius: 0.35rem;
+  background: var(--mist);
+  padding: 0.1rem 0.35rem;
+  font-size: 0.9em;
+  color: var(--ink);
+}
+
+.dda-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.dda-prose th,
+.dda-prose td {
+  border-bottom: 1px solid color-mix(in oklab, var(--forest) 12%, transparent);
+  padding: 0.55rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dda-prose th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dda-prose pre {
+  overflow-x: auto;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in oklab, var(--forest) 12%, transparent);
+  background: var(--card);
+  padding: 1rem 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink);
+}

@@ -1,88 +1,47 @@
-# API reference
+# API patterns
 
-All API routes under `app/api/**` use `dynamic = "force-dynamic"`. Auth is enforced inside handlers.
+Exact routes are customized per deployment. This page describes the **kinds of APIs** a secure upload portal usually exposes so your team can plan integrations and security reviews.
 
 ## Upload APIs
 
-### `POST /api/upload`
+| Capability | Typical behavior |
+| --- | --- |
+| Simple upload | `POST` multipart body with the file and required metadata; used for smaller files |
+| Session upload | `POST` to create a cloud upload session, then chunked `PUT`s to the provider URL |
+| Complete upload | `POST` to finalize, consume the link, and optionally send email |
+| Upload context | `GET` metadata the upload UI needs (subject labels, availability windows) |
 
-Auth: portal access (`canAccessUploadPortal`) — valid portal cookie with usable link, or valid admin cookie.
-
-Body: `multipart/form-data`
-
-- `file` — video file
-- `dateRecorded` — `YYYY-MM-DD`
-
-Use when file size ≤ `maxSimpleFileSizeBytes` (default 4 MB).
-
-Success `200`: `{ id, name, webUrl, size }`
-
-### `POST /api/upload/session`
-
-Auth: same portal access gate.
-
-Body (JSON): `{ filename, fileSize, dateRecorded }`
-
-Creates a Graph upload session. Client then uploads chunks with `PUT` directly to Microsoft `uploadUrl` using `Content-Range` headers (default chunk 10 MB).
-
-Use when file is larger than the simple-upload threshold (up to `maxFileSizeBytes`, default 4 GB).
-
-### `POST /api/upload/complete`
-
-Auth: same portal access gate.
-
-Body (JSON): `{ webUrl?, name? }`
-
-Server steps:
-
-1. If portal token + `webUrl` present → send notification email
-2. Consume link (`usedAt`)
-3. Clear portal `upload_access` cookie
-
-Email failures are logged and do **not** fail the response.
-
-### `GET /api/upload/context`
-
-Returns `{ childName, edc, availableAt, expiresAt, fromLink }` for the upload UI.
-
-## End-to-end client upload sequence
-
-1. Parent selects video + date recorded
-2. If size ≤ simple limit → `POST /api/upload`  
-   Else → `POST /api/upload/session`, then chunked `PUT`s to Microsoft
-3. `POST /api/upload/complete` with `{ webUrl, name }`
-4. UI shows success; link is single-use thereafter
-
-Mobile Safari notes: use a native full-size transparent `<input type="file">`. Empty MIME types are accepted when the file looks like video. Do not clear `input.value` in the same turn as reading the `File`.
+Upload endpoints are gated by a valid upload session (from the private link) or an admin session.
 
 ## Config and link management
 
-| Method | Path | Auth | Notes |
-| --- | --- | --- | --- |
-| `GET` | `/api/config` | None (public) | Full merged `AppConfig` |
-| `PUT` | `/api/config` | Admin | Partial config patch |
-| `DELETE` | `/api/config` | Admin | Clears Redis overrides |
-| `POST` | `/api/generate-link` | Admin | Body `{ childName, edc }` |
-| `GET` | `/api/links` | ⚠️ currently unauthenticated | Hardening candidate |
-| `DELETE` | `/api/links` | ⚠️ currently unauthenticated | Body `{ token }` |
+| Capability | Typical auth |
+| --- | --- |
+| Read merged configuration | Often public or lightly protected — review what you expose |
+| Update / reset configuration | Admin only |
+| Create a link | Admin only |
+| List / dismiss links | Should be admin only in production |
 
-## OneDrive browse (admin)
+## Storage and auth helpers
 
-- `GET /api/onedrive/browse` — folders & workbooks
-- `GET /api/onedrive/child-names` — children from reference Excel
+| Capability | Purpose |
+| --- | --- |
+| Browse folders / workbooks | Help admins pick destinations and reference data |
+| Admin login / callbacks | Microsoft Entra OAuth for the console |
+| Connect storage callbacks | OAuth for the receiving cloud account |
+| Storage status | Show whether a destination account is connected |
 
-## Authentication APIs
+## Azure and Redis touchpoints
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/auth/admin/login` | Start admin Microsoft login |
-| `GET` | `/api/auth/upload-access/login` | Start upload-access OAuth |
-| `GET` | `/api/auth/upload-access/callback` | OAuth callback |
-| `GET` | `/api/auth/onedrive/login` | Connect/replace receiving OneDrive |
-| `GET` | `/api/auth/onedrive/callback` | OAuth callback for setup flow |
-| `GET` | `/api/auth/onedrive/status` | Connection status |
-| `DELETE` | `/api/auth/onedrive/status` | Disconnect receiving OneDrive |
+- **Redis** — link TTL, used-state, and config overrides
+- **Microsoft Graph** — upload sessions and file metadata in OneDrive (or similar)
+- **Entra ID** — staff identity and allowlisting
+- **Azure Communication Services** — optional notification email
 
-## Non-API route
+## Security review checklist
 
-`GET /portalaccess/[token]` activates a parent session when the link is usable, sets the signed portal cookie, and redirects to `/`.
+- Require admin auth on any link listing or deletion APIs before wide deployment
+- Treat public config endpoints carefully if they expose allowlists or limits
+- Use a dedicated cookie signing secret in production
+- Keep cloud tokens in a durable server-side cache, never in the browser
+- Rotate Azure client secrets and email keys if they are ever exposed

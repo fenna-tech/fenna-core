@@ -1,68 +1,57 @@
-# Architecture
+# Architecture concepts
+
+This page describes a common architecture for a secure upload portal. Your deployment may differ in naming, paths, and providers.
 
 ```text
-┌─────────────┐   portal link    ┌──────────────────┐
-│   Parent    │ ───────────────► │ /portalaccess/…  │
-└─────────────┘                  └────────┬─────────┘
-                                          │ sets upload_access cookie
-                                          ▼
-                                 ┌──────────────────┐
-                                 │ Upload page /    │
-                                 │ /api/upload*     │
-                                 └────────┬─────────┘
-                                          │ Graph upload
-                                          ▼
-┌─────────────┐  admin OAuth     ┌──────────────────┐
-│ Admin       │ ───────────────► │ /setup + Redis   │
-│ (/setup)    │                  │ config + links   │
-└─────────────┘                  └────────┬─────────┘
-                                          │
-                 ┌────────────────────────┼────────────────────────┐
-                 ▼                        ▼                        ▼
-           Upstash Redis            OneDrive (Graph)          Azure Email
-           links + config           uploaded video            notification
+┌─────────────┐   private link    ┌──────────────────┐
+│   Sender    │ ────────────────► │ Access / session │
+└─────────────┘                   └────────┬─────────┘
+                                           │ short-lived cookie
+                                           ▼
+                                  ┌──────────────────┐
+                                  │ Upload page +    │
+                                  │ upload APIs      │
+                                  └────────┬─────────┘
+                                           │ cloud upload
+                                           ▼
+┌─────────────┐  staff OAuth      ┌──────────────────┐
+│ Admin       │ ────────────────► │ Admin console +  │
+│ console     │                   │ config / links   │
+└─────────────┘                   └────────┬─────────┘
+                                           │
+                  ┌────────────────────────┼────────────────────────┐
+                  ▼                        ▼                        ▼
+            Redis store              Your cloud storage        Email provider
+            links + settings         (e.g. OneDrive/Graph)     (e.g. Azure ACS)
 ```
 
 ## Temporary links and Redis
 
-| Redis key | Contents | TTL |
-| --- | --- | --- |
-| `link:{uuid}` | `createdAt`, `childName`, `edc`, `expiresAt`, optional `usedAt` | Set to link expiry at creation; kept until dismissed after consume |
-| `app:config` | Partial config overrides | None |
+Redis is a natural fit for short-lived link state:
 
-### Parent-facing checks (`/portalaccess/[token]`)
-
-| Result | Behavior |
+| Kind of key | Typical contents |
 | --- | --- |
-| Missing / expired / used | Redirect to `/link-expired` |
-| Still in buffer | Redirect to pending countdown with `availableAt` |
-| Active | Set portal cookie and redirect to `/` |
+| Link record | Created time, subject identifiers, expiry, optional used time |
+| App config | Overrides for folders, timing, allowlists, upload limits |
 
-Important: opening the link does **not** consume it. Consumption happens only after a successful upload finalize.
+Opening a link usually **does not** consume it. Consumption happens after a successful upload finalize (for single-use deployments).
 
-## Filename derivation
+## Uploads to your storage
 
-At upload time the server builds:
+Large files are often uploaded with a **session** pattern:
 
-```text
-GMA Video {Child Name} {DD.MM.YYYY}_{ageWeeks}{extension}
-```
+1. The portal asks your storage provider for an upload session URL
+2. The browser sends chunks directly to that URL
+3. The portal finalizes the transfer and updates link state
 
-Age (weeks) = whole weeks from EDC → date recorded (`lib/age.ts`). Calculation is server-side; the parent UI does not preview age.
+Smaller files can use a simpler multipart upload through the application server.
 
-## Authentication cookies
+## Authentication
 
-| Cookie | Purpose | Notes |
-| --- | --- | --- |
-| `onedrive_pkce` | PKCE code verifier | HttpOnly, short-lived (~10 min) |
-| `onedrive_auth_flow` | `setup` \| `admin` \| `upload-access` | HttpOnly, short-lived |
-| `upload_access` | Signed portal or admin session | HttpOnly; Secure in production; ~14 days |
+Staff typically sign in with your Microsoft (Entra) tenant. Senders typically do **not** create accounts; they receive a private link that establishes a short-lived upload session.
 
-Cookie HMAC secret resolution: `UPLOAD_ACCESS_SECRET` → else `UPSTASH_REDIS_REST_TOKEN` → else a dev-only fallback (do not rely on fallback in production).
+Cookies used for sessions should be HttpOnly (and Secure in production), with a dedicated signing secret in production environments.
 
-### Portal vs admin payload
+## Notifications
 
-- Portal: `{ type: "portal", token, exp }`
-- Admin: `{ type: "admin", username, exp }` — username must remain allowlisted
-
-There is no Next.js `middleware.ts`; auth is enforced inside route handlers.
+After a successful upload, the portal can email staff through Azure Communication Services or another provider. Email is usually best-effort: a failed notification should not undo a completed upload.
