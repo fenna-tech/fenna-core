@@ -1,10 +1,9 @@
-import { Footer, Navbar } from "nextra-theme-docs";
+import { Footer, Layout, Navbar } from "nextra-theme-docs";
 import { Head } from "nextra/components";
 import { getPageMap } from "nextra/page-map";
 import "nextra-theme-docs/style.css";
 import Link from "next/link";
 import { LogoMark } from "@/components/logo";
-import { DdaDocsShell } from "@/components/dda-docs-shell";
 
 export const metadata = {
   title: {
@@ -12,7 +11,7 @@ export const metadata = {
     template: "%s · Upload Portal Docs",
   },
   description:
-    "Friendly documentation for the secure upload portal — for clinic staff, parents, organizations, and maintainers.",
+    "Documentation for fenna.tech’s secure upload portal — for organizations evaluating or adopting the service.",
 };
 
 const navbar = (
@@ -49,12 +48,9 @@ const footer = (
 );
 
 export default async function DocsLayout({ children }) {
-  const pageMap = await getPageMap("/secure-upload-portal/docs");
-
   return (
     <>
       <Head
-        // Lifted lightness in dark mode keeps links legible on the dark background.
         color={{
           hue: 145,
           saturation: { light: 35, dark: 40 },
@@ -62,9 +58,18 @@ export default async function DocsLayout({ children }) {
         }}
         backgroundColor={{ light: "#F4F1EA", dark: "#0F1A13" }}
       />
-      <DdaDocsShell pageMap={pageMap} navbar={navbar} footer={footer}>
+      <Layout
+        navbar={navbar}
+        pageMap={await getPageMap("/secure-upload-portal/docs")}
+        docsRepositoryBase="https://github.com/mfan88/fenna-tech/tree/main/apps/portal"
+        footer={footer}
+        editLink={null}
+        feedback={{ content: null }}
+        sidebar={{ defaultMenuCollapseLevel: 2, toggleButton: true }}
+        toc={{ title: "On this page" }}
+      >
         {children}
-      </DdaDocsShell>
+      </Layout>
     </>
   );
 }
