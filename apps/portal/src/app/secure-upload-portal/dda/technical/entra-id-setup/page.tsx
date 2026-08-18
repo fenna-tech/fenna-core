@@ -148,21 +148,27 @@ export default function EntraIdSetupPage() {
           src="/secure-upload-portal/dda/guide/entra-17.png"
           alt="Step 6b: Add Microsoft Graph application permission Sites.Selected"
         />
+        <p>
+          Add a second application permission the same way:{" "}
+          <code>Sites.FullControl.All</code> (Have full control of all site
+          collections). Admin consent is required.
+        </p>
 
         <h2>Step 7 — Grant admin consent</h2>
         <p>
           On <strong>API permissions</strong>, click{" "}
           <strong>Grant admin consent for &lt;your org&gt;</strong> and confirm.
-          Status for <code>Sites.Selected</code> (and <code>User.Read</code>)
-          should show granted for the organization.
+          Status for <code>Sites.Selected</code>,{" "}
+          <code>Sites.FullControl.All</code>, and <code>User.Read</code> should
+          show granted for the organization.
         </p>
         <GuideImage
           src="/secure-upload-portal/dda/guide/entra-18.png"
-          alt="Step 7a: Sites.Selected not yet granted — click Grant admin consent"
+          alt="Step 7a: Application permissions not yet granted — click Grant admin consent"
         />
         <GuideImage
-          src="/secure-upload-portal/dda/guide/entra-19.png"
-          alt="Step 7b: Admin consent granted for Sites.Selected and User.Read"
+          src="/secure-upload-portal/dda/guide/entra-17b.png"
+          alt="Step 7b: Admin consent granted for Sites.FullControl.All, Sites.Selected, and User.Read"
         />
 
         <h2>Step 8 — Create a client secret</h2>
@@ -194,12 +200,21 @@ export default function EntraIdSetupPage() {
             <code>NEXT_PUBLIC_AZURE_CLIENT_ID</code>
           </li>
           <li>
+            <strong>Directory (tenant) ID</strong> →{" "}
+            <code>AZURE_TENANT_ID</code> (when your host requires it)
+          </li>
+          <li>
             Client secret value → <code>AZURE_CLIENT_SECRET</code>
           </li>
         </ul>
         <p>
           Set <code>APP_URL</code> / <code>NEXT_PUBLIC_APP_URL</code> to the same
-          origin used in redirect URIs (no trailing slash). Full list:{" "}
+          origin used in redirect URIs (no trailing slash). On Cloudways Velocity,
+          add these under Deployment Management → Settings — see{" "}
+          <Link href="/secure-upload-portal/dda/technical/cloudways-deploy">
+            Cloudways deploy
+          </Link>
+          . Full variable list:{" "}
           <Link href="/secure-upload-portal/dda/technical/environment-variables">
             Environment variables
           </Link>
