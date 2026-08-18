@@ -13,7 +13,8 @@ Monorepo for the fenna.tech company site and apps portal.
 | --- | --- |
 | `/` | Catalog of fenna software |
 | `/secure-upload-portal` | Plain-language landing page for the secure upload portal |
-| `/secure-upload-portal/docs` | Full documentation (Nextra + search) |
+| `/secure-upload-portal/docs` | Public product docs (customer-facing) |
+| `/secure-upload-portal/dda` | Unlisted DDA clinic + technical docs |
 | `/navigate` | Plain-language landing page for NavigateMyDay (WIP) |
 | `/api/navigate/*` | Location-group API used by the NavigateMyDay iOS app |
 

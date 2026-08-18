@@ -225,18 +225,18 @@ export default function DdaLandingPage() {
               </h2>
               <div className="mt-6 space-y-4">
                 <AudienceCard
-                  title="Clinic administrators"
-                  body="Generate links, connect OneDrive, manage settings, and stay notified when videos arrive."
-                  href="/secure-upload-portal/docs/for-clinic-staff"
+                  title="Organization leaders"
+                  body="See whether a private-link upload portal fits how your team collects files today."
+                  href="/secure-upload-portal/docs/for-organizations"
                 />
                 <AudienceCard
-                  title="Parents & caregivers"
-                  body="Open a link, pick a video, upload. That’s the whole job — designed for phones first."
-                  href="/secure-upload-portal/docs/for-parents"
+                  title="Operations & program staff"
+                  body="Learn the flow in plain language — create a link, someone uploads, the file lands in your storage."
+                  href="/secure-upload-portal/docs/how-it-works"
                 />
                 <AudienceCard
-                  title="Technical maintainers"
-                  body="Architecture, APIs, environment variables, and troubleshooting live in the docs too."
+                  title="Technical buyers"
+                  body="Architecture concepts, API patterns, Azure, Redis, and what to plan for in a deployment."
                   href="/secure-upload-portal/docs/technical"
                 />
               </div>

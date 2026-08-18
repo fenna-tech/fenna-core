@@ -1,36 +1,66 @@
 # Technical overview
 
-These pages are for developers and maintainers. Day-to-day clinic users can ignore this section.
+This section is for technical buyers and partners who want to understand how a secure upload portal is typically built and operated. It describes the usual stack and integration surfaces in general terms — not a specific customer’s production settings.
 
-## Stack
+## Typical stack
 
-| Layer | Technology |
+| Layer | Common choices |
 | --- | --- |
-| App | Next.js (App Router) + TypeScript + React + ShadCN UI |
-| Link & settings storage | Upstash Redis |
-| File destination | Microsoft Graph / OneDrive |
-| Auth | Microsoft Entra ID (MSAL) with PKCE; signed HttpOnly cookies |
-| Email | Azure Communication Services |
-| Optional on Vercel | Vercel Blob for durable OneDrive token cache |
+| Application | Next.js (App Router), TypeScript, React |
+| Link & settings store | Redis (for example Upstash) for temporary links and config overrides |
+| File destination | Microsoft Graph / OneDrive, or another cloud store you control |
+| Staff authentication | Microsoft Entra ID (Azure AD) with OAuth / PKCE and signed session cookies |
+| Notifications | Email via Azure Communication Services, or another provider you prefer |
 
-## Surfaces
+## Surfaces you usually get
 
-| Surface | URL | Users |
-| --- | --- | --- |
-| Parent upload portal | `/` via `/portalaccess/{token}` | Parents / caregivers |
-| Admin console | `/setup` | Allowlisted Microsoft accounts |
-| Public info | `/info`, `/privacy`, `/tos` | Anyone |
-
-## Key modules in the application repo
-
-| Path | Responsibility |
+| Surface | Who uses it |
 | --- | --- |
-| `lib/server.ts` | Redis, config, links, MSAL/token cache, cookies, Graph helpers |
-| `lib/upload.ts` | Browser upload orchestration |
-| `lib/email.ts` | ACS send helper |
-| `lib/appConfig.ts` | Shared types and defaults |
-| `lib/uploadFilename.ts` / `lib/age.ts` | Naming and age math |
-| `components/uploadArea.tsx` | File picker / upload controls |
-| `app/setup/page.tsx` | Admin console |
+| Private upload link / upload page | People outside your organization |
+| Admin console | Allowlisted staff who create links and manage settings |
+| Public info pages | Privacy, terms, and product information |
 
-Continue with [Architecture](/secure-upload-portal/docs/technical/architecture) or [API reference](/secure-upload-portal/docs/technical/api-reference).
+## How the pieces fit together
+
+```text
+Sender opens a private link
+        ↓
+Upload page (authenticated by a short-lived session)
+        ↓
+File streamed to your cloud storage (for example OneDrive via Graph)
+        ↓
+Link marked used · optional email to staff
+```
+
+Redis commonly holds:
+
+- temporary link records (who the link is for, expiry, used state)
+- configuration overrides (folder names, timing, allowlists)
+
+Azure / Microsoft services commonly provide:
+
+- staff sign-in (Entra ID)
+- file storage (OneDrive through Microsoft Graph)
+- outbound email (Azure Communication Services)
+
+## APIs at a glance
+
+A deployment typically exposes HTTP APIs for:
+
+- **Uploads** — simple multipart upload for smaller files; resumable / chunked sessions for larger files
+- **Upload completion** — finalize the transfer, consume the link, trigger notifications
+- **Config & links** — admin-only create/list/dismiss links and update settings
+- **Storage browse** — admin helpers to pick destination folders or reference workbooks
+- **Auth callbacks** — OAuth redirects for admin login and storage connection
+
+Exact paths and payloads are customized per deployment. For a deep dive on one live implementation’s routes and Redis keys, use that deployment’s internal technical notes (not published on this public docs site).
+
+## What to expect from a fenna.tech build
+
+- Auth enforced in route handlers for upload and admin actions
+- Files written to **your** tenant / account, not a long-term fenna.tech vault
+- Configurable link buffer and expiry
+- Optional email notifications after a successful upload
+- Documentation and handoff for your administrators
+
+Continue with [Architecture concepts](/secure-upload-portal/docs/technical/architecture) or [API patterns](/secure-upload-portal/docs/technical/api-reference).

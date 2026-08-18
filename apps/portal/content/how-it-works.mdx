@@ -1,37 +1,39 @@
-# How it works (simple)
+# How it works
 
-You can skip this page if you only need day-to-day instructions. This is a friendly map of the system.
+A secure upload portal is a small bridge between someone outside your organization and cloud storage you already trust.
 
 ```text
-Parent  ──opens link──►  Portal access page
-                              │
-                              ▼
-                         Upload page
-                              │
-                              ▼
-                         Clinic OneDrive
-                              │
-                              ▼
-                         Email to staff
+Outside sender  ──opens private link──►  Upload page
+                                              │
+                                              ▼
+                                       Your cloud storage
+                                              │
+                                              ▼
+                                       Notification to staff
 ```
 
-## The pieces (no heavy jargon)
+## The pieces (plain language)
 
-| Piece | Plain meaning |
+| Piece | What it means |
 | --- | --- |
-| Parent link | A temporary web address tied to one child |
-| Portal cookie | A short “pass” saved in the browser after the link is opened |
-| Admin console | The staff area at [upload.develop.bc.ca/setup](https://upload.develop.bc.ca/setup) |
-| OneDrive | Where the clinic stores the finished video |
-| Redis | A small database that remembers links and settings |
-| Email service | Sends the “video arrived” message |
+| Private link | A temporary web address tied to one person or case |
+| Upload page | Where the sender chooses a file and any details you ask for |
+| Admin console | Where your staff create links, review status, and adjust settings |
+| Cloud storage | Where finished files land — for example OneDrive via Microsoft Graph |
+| Session store | A short-lived store (commonly Redis) that remembers links and settings |
+| Email service | Optional notifications when a file arrives (for example Azure Communication Services) |
 
-## Link states
+## Typical link lifecycle
 
 | State | Meaning |
 | --- | --- |
-| Provisioning | Brand new — waiting out the short buffer (shown on Active Links) |
-| Pending | Ready for the parent to upload |
-| Used | A video was successfully finished |
+| Provisioning | Brand new — may wait a short buffer before it accepts uploads |
+| Pending / active | Ready for the sender to upload |
+| Used | A file was successfully finished |
+| Expired | The configured lifetime ended before a successful upload |
 
-Opening a link does **not** mark it used. Finishing an upload does.
+Opening a link does **not** use it up. Finishing an upload does (for single-use deployments).
+
+## What you can tailor
+
+Every deployment can change branding, the fields you collect, naming rules, who may administer the console, how long links last, where files are stored, and who gets notified. See [Bring this to your team](/secure-upload-portal/docs/for-organizations) for how fenna.tech typically delivers that.

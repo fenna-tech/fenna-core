@@ -1,30 +1,29 @@
 # Troubleshooting
 
+Common symptoms and what they usually mean in a portal like this:
+
 | Symptom | Likely cause |
 | --- | --- |
-| Upload button stays disabled | Missing date recorded, or `/api/upload/context` missing name/EDC (open via portal link) |
-| Works in desktop DevTools, fails on iPhone | Use real device testing; ensure mobile file input path; empty MIME handling |
-| Graph / SPO license errors | Receiving account lacks OneDrive/SharePoint capability |
-| `DomainNotLinked` email error | Sender domain not connected to the ACS resource used by the connection string |
-| OneDrive reconnect keeps old account | Clear token cache path / Blob; use Change receiving OneDrive flow |
-| HMR blocked from phone IP | Add host to `allowedDevOrigins` in `next.config.ts` |
+| Upload control stays disabled | Required metadata missing, or the page wasn’t opened through a valid private link |
+| Works on desktop, fails on phone | Mobile file-picker / MIME quirks — test on a real device |
+| Storage / license errors | Receiving account lacks the needed cloud capability |
+| Email never arrives | Provider misconfiguration (for Azure ACS, often domain linking); check the storage folder first — the upload may still have succeeded |
+| Reconnecting storage keeps an old account | Clear the server-side token cache and run the “change receiving account” flow again |
 
-## Smoke-test checklist (production)
+## Smoke-test checklist
 
-- [ ] Admin can sign in at `/setup`
-- [ ] Receiving OneDrive shows connected
-- [ ] Child names load from Excel
-- [ ] Generate link → open on phone Safari → upload small video
-- [ ] File appears in OneDrive with expected name
-- [ ] Notification email arrives with working link
-- [ ] Same link cannot upload again
+- [ ] Admin can sign in to the console
+- [ ] Receiving storage shows connected
+- [ ] Subject / reference list loads if you use one
+- [ ] Generate a link → open on a phone → upload a small file
+- [ ] File appears in the destination with the expected name
+- [ ] Notification email arrives (if enabled)
+- [ ] The same link cannot upload again (for single-use deployments)
 
-## Known hardening notes
+## Hardening notes for production
 
-1. `GET` / `DELETE /api/links` — consider requiring admin auth before wide public deployment.
-2. `GET /api/config` — public; exposes limits and allowlisted admin emails.
-3. `lib/server.ts` size — split Graph, Redis links, and OAuth when making large changes.
-4. Default admin email in code defaults — prefer env/Settings as source of truth.
-5. Portal required for naming — uploads without a portal link token cannot resolve the GMA filename.
-6. Email is best-effort — monitor server logs for ACS errors.
-7. Secrets — never commit `.env.local`; rotate ACS keys and Azure client secrets if exposed.
+1. Require admin auth on link listing and deletion APIs
+2. Review anything exposed by public config endpoints
+3. Prefer environment / Settings allowlists as the source of truth
+4. Treat email as best-effort and monitor provider logs
+5. Never commit secrets; rotate them if exposed
