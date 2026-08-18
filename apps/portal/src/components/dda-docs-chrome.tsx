@@ -18,6 +18,10 @@ const nav = [
     heading: "Technical",
     items: [
       { href: "/secure-upload-portal/dda/technical", label: "Overview" },
+      {
+        href: "/secure-upload-portal/dda/technical/entra-id-setup",
+        label: "Entra ID setup",
+      },
       { href: "/secure-upload-portal/dda/technical/architecture", label: "Architecture" },
       { href: "/secure-upload-portal/dda/technical/api-reference", label: "API reference" },
       { href: "/secure-upload-portal/dda/technical/configuration", label: "Configuration" },
