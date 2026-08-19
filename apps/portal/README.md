@@ -12,6 +12,7 @@ Monorepo for the fenna.tech company site and apps portal.
 | Path | Purpose |
 | --- | --- |
 | `/` | Catalog of fenna software |
+| `/install` | Download / beta cards for apps you can install |
 | `/secure-upload-portal` | Plain-language landing page for the secure upload portal |
 | `/secure-upload-portal/docs` | Public product docs (customer-facing) |
 | `/secure-upload-portal/dda` | Unlisted DDA clinic + technical docs |
