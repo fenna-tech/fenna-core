@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LogoTile } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-export function SiteHeader({ active }: { active?: "apps" }) {
+export function SiteHeader({ active }: { active?: "apps" | "install" }) {
   return (
     <header className="border-b border-forest/10 bg-cream/90 backdrop-blur">
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-4 md:px-10">
@@ -26,6 +26,16 @@ export function SiteHeader({ active }: { active?: "apps" }) {
             }`}
           >
             All apps
+          </Link>
+          <Link
+            href="/install"
+            className={`rounded-full px-3 py-1.5 transition ${
+              active === "install"
+                ? "bg-mist font-medium text-forest"
+                : "text-ink-soft hover:bg-mist/70 hover:text-forest"
+            }`}
+          >
+            Install
           </Link>
           <a
             href="https://fenna.tech"
