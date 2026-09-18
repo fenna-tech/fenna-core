@@ -129,7 +129,10 @@ export default function HomePage() {
 
       <footer className="relative z-10 border-t border-forest/10 bg-cream/80 px-6 py-8 md:px-10">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} fenna.tech</p>
+          <p>
+            © 2026 fenna.tech, registered as a trade name of M2 Investments
+            Corporation.
+          </p>
           <p className="max-w-md sm:text-right">
             Inquiries:{" "}
             <a

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/logo";
+import { SiteFooter } from "@/components/site-footer";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const nav = [
@@ -128,6 +129,7 @@ export function DdaDocsChrome({
 
         <main className="min-w-0 pb-16">{children}</main>
       </div>
+      <SiteFooter />
     </div>
   );
 }

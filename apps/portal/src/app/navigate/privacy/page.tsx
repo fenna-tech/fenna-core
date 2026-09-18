@@ -39,6 +39,10 @@ export default function NavigatePrivacyPage() {
               </a>
               .
             </p>
+            <p>
+              © 2026 fenna.tech, registered as a trade name of M2 Investments
+              Corporation.
+            </p>
           </section>
 
           <section className="space-y-3">
