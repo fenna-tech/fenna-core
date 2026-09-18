@@ -42,8 +42,8 @@ const navbar = (
 
 const footer = (
   <Footer>
-    © {new Date().getFullYear()} fenna.tech ·{" "}
-    <a href="mailto:support@fenna.tech">support@fenna.tech</a>
+    © 2026 fenna.tech, registered as a trade name of M2 Investments
+    Corporation. · <a href="mailto:support@fenna.tech">support@fenna.tech</a>
   </Footer>
 );
 
