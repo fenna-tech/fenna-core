@@ -64,3 +64,28 @@ Writes accept `Idempotency-Key` (safe retries for 24h). Errors look like `{ "err
   window is milliseconds. If it ever matters, switch the cursor to `pg_snapshot_xmin`.
 
 Full contract: `NavigateMyDay/docs/groups-sync-api.md`.
+
+## One-time move from the old portal
+
+`scripts/migrate-from-portal.ts` copies groups, memberships, places, events and day sheets from
+the old portal's Postgres into `nmd`. It never writes to the old database, which is opened read-only.
+
+```bash
+export OLD_DATABASE_URL=...   # old apps.fenna.tech portal DB
+export DATABASE_URL=...       # new api.fenna.tech DB
+
+npm run migrate:portal -- --inspect          # 1. list the old tables and columns
+# 2. if the names differ, edit SOURCE in src/migrations/portal.ts
+npm run migrate:portal                       # 3. dry run: counts and skipped rows, nothing written
+npm run migrate:portal -- --apply --geocode  # 4. copy (--geocode fills lat/lng; needs GOOGLE_GEOCODING_KEY)
+```
+
+- Everything is copied in one SQL statement, so it fully succeeds or writes nothing.
+  Re-running skips rows that already exist.
+- IDs and join codes are kept. Join codes are uppercased.
+- Day sheets are rebuilt from each old event's `day_sheet_date`.
+- Check-ins and soft-deleted rows aren't copied, and neither are rows whose group wasn't copied
+  (those are listed as skipped).
+- Old member tokens aren't copied. Each device's first request returns `401`, then the app calls
+  `/nmd/groups/restore` with its device id and gets new tokens, so nobody has to re-join.
+- Old writes made after the copy are lost, so stop or switch over the old portal first.
