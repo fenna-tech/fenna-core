@@ -10,7 +10,8 @@
     "start": "tsx src/server.ts",
     "migrate": "tsx scripts/migrate.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "migrate:portal": "tsx scripts/migrate-from-portal.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.5",

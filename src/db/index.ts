@@ -20,6 +20,7 @@ export function getDb(): Db {
     max: Number(process.env.DB_POOL_MAX ?? 5),
     idle_timeout: 20,
     prepare: false, // works behind transaction-mode poolers (Neon/Supabase pgbouncer)
+    onnotice: () => {}, // "already exists, skipping" notices from idempotent migrations
   });
   shared = {
     query: async (text, params = []) => (await sql.unsafe(text, params as never[])) as never,
