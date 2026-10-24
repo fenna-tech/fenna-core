@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -22,8 +22,7 @@
     "@electric-sql/pglite": "^0.5.11",
     "@types/node": "^26.6.5",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vercel": "^65.2.0",
+    "typescript": "^5.9.3",
     "vitest": "^5.0.5"
   }
 }
