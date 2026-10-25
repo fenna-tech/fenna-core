@@ -3,7 +3,8 @@ import { z } from "zod";
 import type { Geocoder } from "./geocode.js";
 import { requireDevice, requireMember, type NmdEnv, type Role } from "./auth.js";
 import { idempotency } from "./idempotency.js";
-import { daySheetOut, eventOut, groupOut, placeOut } from "./serialize.js";
+import { daySheetOut, eventOut, groupOut, memberOut, placeOut } from "./serialize.js";
+import { identityFields, resolveIdentity, type Identity, type TokenVerifier } from "./identity.js";
 import { runSync } from "./sync.js";
 import { fail, hashToken, newId, newJoinCode, newToken, normalizeCode } from "./util.js";
 
@@ -20,8 +21,10 @@ const name = z.string().trim().min(1).max(120);
 const address = z.string().trim().min(1).max(400);
 const isoDate = z.iso.datetime({ offset: true });
 
+const identityParams = (who: Identity) => [who.deviceName, who.provider, who.subject, who.email];
+
 /** NavigateMyDay routes, mounted at /nmd. */
-export function nmdRoutes(geocode: Geocoder) {
+export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier) {
   const app = new Hono<NmdEnv>();
   app.use("*", requireDevice, idempotency);
 
@@ -38,16 +41,18 @@ export function nmdRoutes(geocode: Geocoder) {
   // ---- Groups --------------------------------------------------------------
 
   app.post("/groups", async (c) => {
-    const b = await body(c.req.raw, z.object({ name }));
+    const b = await body(c.req.raw, z.object({ name, ...identityFields }));
+    const who = await resolveIdentity(b, verify);
     const token = newToken();
     for (let attempt = 0; attempt < 5; attempt++) {
       try {
         const [g] = await c.var.db.query<Row>(
           `WITH g AS (INSERT INTO nmd.groups (id, name, join_code) VALUES ($1, $2, $3) RETURNING *),
-                m AS (INSERT INTO nmd.memberships (group_id, device_id, role, token_hash)
-                      SELECT id, $4, 'owner', $5 FROM g RETURNING change_seq)
+                m AS (INSERT INTO nmd.memberships (group_id, device_id, role, token_hash, member_id,
+                                                   device_name, account_provider, account_subject, account_email)
+                      SELECT id, $4, 'owner', $5, $6, $7, $8, $9, $10 FROM g RETURNING change_seq)
            SELECT g.*, m.change_seq::text AS seq FROM g, m`,
-          [newId(), b.name, newJoinCode(), c.var.deviceId, hashToken(token)],
+          [newId(), b.name, newJoinCode(), c.var.deviceId, hashToken(token), newId(), ...identityParams(who)],
         );
         return c.json({ group: groupOut(g!, "owner"), token, changeSeq: g!.seq }, 201);
       } catch (e: any) {
@@ -58,20 +63,31 @@ export function nmdRoutes(geocode: Geocoder) {
   });
 
   app.post("/groups/join", async (c) => {
-    const b = await body(c.req.raw, z.object({ code: z.string().min(4).max(20), asViewer: z.boolean().optional() }));
+    const b = await body(c.req.raw, z.object({ code: z.string().min(4).max(20), asViewer: z.boolean().optional(), ...identityFields }));
     const db = c.var.db;
     const [g] = await db.query<Row>("SELECT * FROM nmd.groups WHERE join_code = $1 AND deleted_at IS NULL", [normalizeCode(b.code)]);
     if (!g) fail(404, "not_found", "No group matches that code.");
+    const who = await resolveIdentity(b, verify);
+    // A revoked device, or a revoked account on another device, can't come back in with the code.
+    const [blocked] = await db.query(
+      `SELECT 1 FROM nmd.memberships WHERE group_id = $1 AND revoked_at IS NOT NULL
+         AND (device_id = $2 OR (account_subject IS NOT NULL AND account_provider = $3 AND account_subject = $4))`,
+      [g.id, c.var.deviceId, who.provider, who.subject]);
+    if (blocked) fail(403, "forbidden", "The owner removed this device from the group.");
     const token = newToken();
     // Re-joining keeps an existing active role (so an owner never demotes themself).
     const [m] = await db.query<{ role: Role; seq: string }>(
-      `INSERT INTO nmd.memberships (group_id, device_id, role, token_hash) VALUES ($1, $2, $3, $4)
+      `INSERT INTO nmd.memberships (group_id, device_id, role, token_hash, member_id,
+                                    device_name, account_provider, account_subject, account_email)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
        ON CONFLICT (group_id, device_id) DO UPDATE SET
          token_hash = EXCLUDED.token_hash,
          role = CASE WHEN nmd.memberships.deleted_at IS NULL THEN nmd.memberships.role ELSE EXCLUDED.role END,
+         device_name = EXCLUDED.device_name, account_provider = EXCLUDED.account_provider,
+         account_subject = EXCLUDED.account_subject, account_email = EXCLUDED.account_email,
          deleted_at = NULL
        RETURNING role, change_seq::text AS seq`,
-      [g.id, c.var.deviceId, b.asViewer ? "viewer" : "editor", hashToken(token)],
+      [g.id, c.var.deviceId, b.asViewer ? "viewer" : "editor", hashToken(token), newId(), ...identityParams(who)],
     );
     return c.json({ group: groupOut(g, m!.role), token, changeSeq: m!.seq });
   });
@@ -115,6 +131,41 @@ export function nmdRoutes(geocode: Geocoder) {
     const [m] = await c.var.db.query<Row>(
       "UPDATE nmd.memberships SET deleted_at = now() WHERE group_id = $1 AND device_id = $2 RETURNING change_seq::text AS seq",
       [c.req.param("id"), c.var.deviceId]);
+    return c.json({ ok: true, changeSeq: m!.seq });
+  });
+
+  // ---- Members -------------------------------------------------------------
+
+  /** Owner view of who's in the group. */
+  app.get("/groups/:id/members", requireMember("owner"), async (c) => {
+    const rows = await c.var.db.query<Row>(
+      `SELECT * FROM nmd.memberships WHERE group_id = $1 AND deleted_at IS NULL
+        ORDER BY (role = 'owner') DESC, created_at`, [c.req.param("id")]);
+    return c.json({ members: rows.map((r) => memberOut(r, c.var.deviceId)) });
+  });
+
+  /** Lets a member add a device name or attach a verified account after joining. */
+  app.patch("/groups/:id/members/me", requireMember(), async (c) => {
+    const b = await body(c.req.raw, z.object(identityFields));
+    const who = await resolveIdentity(b, verify);
+    const [m] = await c.var.db.query<Row>(
+      `UPDATE nmd.memberships SET device_name = $3, account_provider = $4, account_subject = $5, account_email = $6
+        WHERE group_id = $1 AND device_id = $2 RETURNING *`,
+      [c.req.param("id"), c.var.deviceId, ...identityParams(who)]);
+    return c.json({ member: memberOut(m!, c.var.deviceId) });
+  });
+
+  /** Owner removes one device. Its token stops working and it can't rejoin with the code. */
+  app.delete("/groups/:id/members/:memberId", requireMember("owner"), async (c) => {
+    const [target] = await c.var.db.query<Row>(
+      "SELECT device_id, role FROM nmd.memberships WHERE group_id = $1 AND member_id = $2 AND deleted_at IS NULL",
+      [c.req.param("id"), c.req.param("memberId")]);
+    if (!target) fail(404, "not_found", "That member isn't in this group.");
+    if (target.device_id === c.var.deviceId) fail(409, "conflict", "You can't remove your own device. Delete the group instead.");
+    const [m] = await c.var.db.query<Row>(
+      `UPDATE nmd.memberships SET deleted_at = now(), revoked_at = now()
+        WHERE group_id = $1 AND member_id = $2 RETURNING change_seq::text AS seq`,
+      [c.req.param("id"), c.req.param("memberId")]);
     return c.json({ ok: true, changeSeq: m!.seq });
   });
 

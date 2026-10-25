@@ -38,18 +38,29 @@ Writes accept `Idempotency-Key` (safe retries for 24h). Errors look like `{ "err
 | Method | Path | Who | Purpose |
 |---|---|---|---|
 | POST | `/nmd/sync` | any | Delta sync for all groups: `{ cursor, tokens: { groupId: token } }` |
-| POST | `/nmd/groups` | any | Create group: `{ name }` → `{ group, token }` |
-| POST | `/nmd/groups/join` | any | `{ code, asViewer? }` → `{ group, token }` |
+| POST | `/nmd/groups` | any | Create group: `{ name, deviceName? \| provider + idToken }` → `{ group, token }` |
+| POST | `/nmd/groups/join` | any | `{ code, asViewer?, deviceName? \| provider + idToken }` → `{ group, token }` |
 | POST | `/nmd/groups/restore` | any | Fresh tokens for every group this device is in |
 | PATCH | `/nmd/groups/:id` | owner | `{ name?, rotateCode? }` |
 | DELETE | `/nmd/groups/:id` | owner | Delete group (soft delete) |
 | DELETE | `/nmd/groups/:id/members/me` | editor, viewer | Leave group |
+| PATCH | `/nmd/groups/:id/members/me` | any member | Set device name or attach a verified account |
+| GET | `/nmd/groups/:id/members` | owner | Members: name, verified account, role, joined |
+| DELETE | `/nmd/groups/:id/members/:memberId` | owner | Revoke a device (it can't rejoin by device or account) |
 | POST | `/nmd/groups/:id/places` | editor+ | `{ id?, name, address }` (geocoded on the server) |
 | PATCH/DELETE | `/nmd/groups/:id/places/:placeId` | editor+ | |
 | POST | `/nmd/groups/:id/events` | editor+ | `{ id?, title, address, startsAt, endsAt }` |
 | PATCH/DELETE | `/nmd/groups/:id/events/:eventId` | editor+ | |
 | PUT | `/nmd/groups/:id/daysheet/:date` | editor+ | `{ eventIds }` for `YYYY-MM-DD` |
 | GET | `/health` | | DB check |
+
+### Member identity
+
+Creating or joining needs **either** a verified account (`provider: "google" | "microsoft"` plus that
+provider's `idToken`) **or** a `deviceName`. ID tokens are checked against Google's and Microsoft's
+signing keys, audience (the app's client ids; override with `GOOGLE_CLIENT_IDS` / `MICROSOFT_CLIENT_IDS`)
+and issuer. Members are listed by `memberId`, and device ids are never exposed. A revoked device or
+account gets `403` when it tries to rejoin. Rotating the code doesn't lift that block.
 
 ### How sync works
 
