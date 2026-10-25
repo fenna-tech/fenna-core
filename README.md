@@ -38,18 +38,29 @@ Writes accept `Idempotency-Key` (safe retries for 24h). Errors look like `{ "err
 | Method | Path | Who | Purpose |
 |---|---|---|---|
 | POST | `/nmd/sync` | any | Delta sync for all groups: `{ cursor, tokens: { groupId: token } }` |
-| POST | `/nmd/groups` | any | Create group: `{ name }` → `{ group, token }` |
-| POST | `/nmd/groups/join` | any | `{ code, asViewer? }` → `{ group, token }` |
+| POST | `/nmd/groups` | any | Create group: `{ name, deviceName? \| provider + idToken }` → `{ group, token }` |
+| POST | `/nmd/groups/join` | any | `{ code, asViewer?, deviceName? \| provider + idToken }` → `{ group, token }` |
 | POST | `/nmd/groups/restore` | any | Fresh tokens for every group this device is in |
 | PATCH | `/nmd/groups/:id` | owner | `{ name?, rotateCode? }` |
 | DELETE | `/nmd/groups/:id` | owner | Delete group (soft delete) |
 | DELETE | `/nmd/groups/:id/members/me` | editor, viewer | Leave group |
+| PATCH | `/nmd/groups/:id/members/me` | any member | Set device name or attach a verified account |
+| GET | `/nmd/groups/:id/members` | owner | Members: name, verified account, role, joined |
+| DELETE | `/nmd/groups/:id/members/:memberId` | owner | Revoke a device (it can't rejoin by device or account) |
 | POST | `/nmd/groups/:id/places` | editor+ | `{ id?, name, address }` (geocoded on the server) |
 | PATCH/DELETE | `/nmd/groups/:id/places/:placeId` | editor+ | |
 | POST | `/nmd/groups/:id/events` | editor+ | `{ id?, title, address, startsAt, endsAt }` |
 | PATCH/DELETE | `/nmd/groups/:id/events/:eventId` | editor+ | |
 | PUT | `/nmd/groups/:id/daysheet/:date` | editor+ | `{ eventIds }` for `YYYY-MM-DD` |
 | GET | `/health` | | DB check |
+
+### Member identity
+
+Creating or joining needs **either** a verified account (`provider: "google" | "microsoft"` plus that
+provider's `idToken`) **or** a `deviceName`. ID tokens are checked against Google's and Microsoft's
+signing keys, audience (the app's client ids; override with `GOOGLE_CLIENT_IDS` / `MICROSOFT_CLIENT_IDS`)
+and issuer. Members are listed by `memberId`, and device ids are never exposed. A revoked device or
+account gets `403` when it tries to rejoin. Rotating the code doesn't lift that block.
 
 ### How sync works
 
@@ -64,3 +75,28 @@ Writes accept `Idempotency-Key` (safe retries for 24h). Errors look like `{ "err
   window is milliseconds. If it ever matters, switch the cursor to `pg_snapshot_xmin`.
 
 Full contract: `NavigateMyDay/docs/groups-sync-api.md`.
+
+## One-time move from the old portal
+
+`scripts/migrate-from-portal.ts` copies groups, memberships, places, events and day sheets from
+the old portal's Postgres into `nmd`. It never writes to the old database, which is opened read-only.
+
+```bash
+export OLD_DATABASE_URL=...   # old apps.fenna.tech portal DB
+export DATABASE_URL=...       # new api.fenna.tech DB
+
+npm run migrate:portal -- --inspect          # 1. list the old tables and columns
+# 2. if the names differ, edit SOURCE in src/migrations/portal.ts
+npm run migrate:portal                       # 3. dry run: counts and skipped rows, nothing written
+npm run migrate:portal -- --apply --geocode  # 4. copy (--geocode fills lat/lng; needs GOOGLE_GEOCODING_KEY)
+```
+
+- Everything is copied in one SQL statement, so it fully succeeds or writes nothing.
+  Re-running skips rows that already exist.
+- IDs and join codes are kept. Join codes are uppercased.
+- Day sheets are rebuilt from each old event's `day_sheet_date`.
+- Check-ins and soft-deleted rows aren't copied, and neither are rows whose group wasn't copied
+  (those are listed as skipped).
+- Old member tokens aren't copied. Each device's first request returns `401`, then the app calls
+  `/nmd/groups/restore` with its device id and gets new tokens, so nobody has to re-join.
+- Old writes made after the copy are lost, so stop or switch over the old portal first.

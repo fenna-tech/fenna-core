@@ -5,8 +5,9 @@ import { HTTPException } from "hono/http-exception";
 import { getDb, type Db } from "./db/index.js";
 import { googleGeocoder, type Geocoder } from "./nmd/geocode.js";
 import { nmdRoutes } from "./nmd/routes.js";
+import { verifyIdToken, type TokenVerifier } from "./nmd/identity.js";
 
-export interface AppDeps { db?: () => Db; geocode?: Geocoder }
+export interface AppDeps { db?: () => Db; geocode?: Geocoder; verifyToken?: TokenVerifier }
 
 /**
  * api.fenna.tech. Each product lives under its own prefix:
@@ -26,7 +27,7 @@ export function createApp(deps: AppDeps = {}) {
     return c.json({ ok: true });
   });
 
-  app.route("/nmd", nmdRoutes(deps.geocode ?? googleGeocoder) as never);
+  app.route("/nmd", nmdRoutes(deps.geocode ?? googleGeocoder, deps.verifyToken ?? verifyIdToken) as never);
 
   app.notFound((c) => c.json({ error: "Not found.", code: "not_found" }, 404));
   app.onError((err, c) => {
