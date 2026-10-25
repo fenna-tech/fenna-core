@@ -39,3 +39,12 @@ export const daySheetOut = (r: Row) => ({
   eventIds: r.event_ids ?? [],
   updatedAt: iso(r.updated_at),
 });
+
+export const memberOut = (r: Row, you: string) => ({
+  memberId: r.member_id,
+  role: r.role,
+  name: r.device_name ?? null,
+  account: r.account_provider ? { provider: r.account_provider, email: r.account_email ?? null } : null,
+  joinedAt: iso(r.created_at),
+  isYou: r.device_id === you,
+});

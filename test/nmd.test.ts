@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { createApp } from "../src/app.js";
 import { migrate, type Db } from "../src/db/index.js";
+import { fail } from "../src/nmd/util.js";
 
 let db: Db;
 let app: ReturnType<typeof createApp>;
@@ -13,7 +14,15 @@ beforeEach(async () => {
     exec: async (t) => { await pg.exec(t); },
   };
   await migrate(db);
-  app = createApp({ db: () => db, geocode: async () => ({ lat: 1, lng: 2 }) });
+  app = createApp({
+    db: () => db, geocode: async () => ({ lat: 1, lng: 2 }),
+    // Test tokens look like "google:<sub>:<email>"; anything else fails verification.
+    verifyToken: async (provider, token) => {
+      const [p, sub, email] = token.split(":");
+      if (p !== provider || !sub) fail(401, "unauthorized", "Couldn't verify your account.");
+      return { subject: sub, email: email ?? null };
+    },
+  });
 });
 
 const OWNER = "device-owner-0001";
@@ -28,16 +37,16 @@ async function call(method: string, path: string, opts: { device?: string; token
 }
 
 async function setup() {
-  const created = await call("POST", "/groups", { body: { name: "Mom's care" } });
+  const created = await call("POST", "/groups", { body: { name: "Mom's care", deviceName: "Owner iPhone" } });
   const g = created.body.group;
   const ownerToken = created.body.token as string;
-  const joined = await call("POST", "/groups/join", { device: OTHER, body: { code: g.joinCode, asViewer: true } });
+  const joined = await call("POST", "/groups/join", { device: OTHER, body: { code: g.joinCode, asViewer: true, deviceName: "Mom's iPad" } });
   return { g, ownerToken, viewerToken: joined.body.token as string };
 }
 
 describe("groups", () => {
   it("creates a group with an owner token and a readable join code", async () => {
-    const r = await call("POST", "/groups", { body: { name: "Mom's care" } });
+    const r = await call("POST", "/groups", { body: { name: "Mom's care", deviceName: "Owner iPhone" } });
     expect(r.status).toBe(201);
     expect(r.body.group.role).toBe("owner");
     expect(r.body.group.joinCode).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
@@ -46,7 +55,7 @@ describe("groups", () => {
 
   it("joins by code (any case/spacing) and hides the code from non-owners", async () => {
     const { g } = await setup();
-    const r = await call("POST", "/groups/join", { device: "device-third-0003", body: { code: ` ${g.joinCode.toLowerCase().slice(0, 3)} ${g.joinCode.toLowerCase().slice(3)}` } });
+    const r = await call("POST", "/groups/join", { device: "device-third-0003", body: { code: ` ${g.joinCode.toLowerCase().slice(0, 3)} ${g.joinCode.toLowerCase().slice(3)}`, deviceName: "Third" } });
     expect(r.status).toBe(200);
     expect(r.body.group.role).toBe("editor");
     expect(r.body.group.joinCode).toBeUndefined();
@@ -125,7 +134,7 @@ describe("sync", () => {
 
   it("a token only works for the group it was issued for", async () => {
     const a = await setup();
-    const b = await call("POST", "/groups", { body: { name: "Other" } });
+    const b = await call("POST", "/groups", { body: { name: "Other", deviceName: "Owner iPhone" } });
     const s = await call("POST", "/sync", { body: { tokens: { [b.body.group.id]: a.ownerToken } } });
     expect(s.body.revoked).toEqual([b.body.group.id]);
     expect(s.body.groups).toHaveLength(0);
@@ -162,5 +171,75 @@ describe("idempotency", () => {
     expect(b.body.place.id).toBe(a.body.place.id);
     const [{ n }] = await db.query<{ n: number }>("SELECT count(*)::int AS n FROM nmd.places");
     expect(n).toBe(1);
+  });
+});
+
+describe("members", () => {
+  it("requires a device name or a verified account to create or join", async () => {
+    expect((await call("POST", "/groups", { body: { name: "No identity" } })).status).toBe(400);
+    const { g } = await setup();
+    expect((await call("POST", "/groups/join", { device: "device-x-000009", body: { code: g.joinCode } })).status).toBe(400);
+    const viaAccount = await call("POST", "/groups/join", { device: "device-x-000009",
+      body: { code: g.joinCode, provider: "google", idToken: "google:sub-123:sam@gmail.com" } });
+    expect(viaAccount.status).toBe(200);
+  });
+
+  it("owner lists members with names and verified accounts", async () => {
+    const { g, ownerToken } = await setup();
+    await call("POST", "/groups/join", { device: "device-acct-0003",
+      body: { code: g.joinCode, provider: "microsoft", idToken: "microsoft:tid:oid:ann@contoso.com" } });
+    const r = await call("GET", `/groups/${g.id}/members`, { token: ownerToken });
+    expect(r.status).toBe(200);
+    expect(r.body.members.map((m: any) => m.role)).toEqual(["owner", "viewer", "editor"]);
+    expect(r.body.members[0]).toMatchObject({ name: "Owner iPhone", isYou: true, account: null });
+    expect(r.body.members[1]).toMatchObject({ name: "Mom's iPad", isYou: false });
+    expect(r.body.members[2].account).toMatchObject({ provider: "microsoft" });
+    expect(r.body.members[0].memberId).toBeTruthy();
+    expect(JSON.stringify(r.body)).not.toContain("device-acct-0003"); // device ids stay private
+  });
+
+  it("only the owner can list or revoke", async () => {
+    const { g, viewerToken } = await setup();
+    expect((await call("GET", `/groups/${g.id}/members`, { device: OTHER, token: viewerToken })).status).toBe(403);
+    expect((await call("DELETE", `/groups/${g.id}/members/anything`, { device: OTHER, token: viewerToken })).status).toBe(403);
+  });
+
+  it("revoking a device cuts its access and blocks rejoining by device or account", async () => {
+    const { g, ownerToken, viewerToken } = await setup();
+    const acct = await call("POST", "/groups/join", { device: "device-acct-0004",
+      body: { code: g.joinCode, provider: "google", idToken: "google:sub-9:kim@gmail.com" } });
+    const list = (await call("GET", `/groups/${g.id}/members`, { token: ownerToken })).body.members;
+    const mom = list.find((m: any) => m.name === "Mom's iPad");
+    const kim = list.find((m: any) => m.account?.email === "kim@gmail.com");
+
+    expect((await call("DELETE", `/groups/${g.id}/members/${mom.memberId}`, { token: ownerToken })).status).toBe(200);
+    await call("DELETE", `/groups/${g.id}/members/${kim.memberId}`, { token: ownerToken });
+
+    const s = await call("POST", "/sync", { device: OTHER, body: { tokens: { [g.id]: viewerToken } } });
+    expect(s.body.revoked).toEqual([g.id]);
+    expect((await call("POST", "/groups/restore", { device: OTHER })).body.memberships).toHaveLength(0);
+    expect((await call("POST", "/groups/join", { device: OTHER, body: { code: g.joinCode, deviceName: "Again" } })).status).toBe(403);
+    // Same account on a brand-new device is still blocked.
+    expect((await call("POST", "/groups/join", { device: "device-new-00005",
+      body: { code: g.joinCode, provider: "google", idToken: "google:sub-9:kim@gmail.com" } })).status).toBe(403);
+    expect(acct.status).toBe(200);
+  });
+
+  it("owner can't revoke themself; members can rename or attach an account later", async () => {
+    const { g, ownerToken, viewerToken } = await setup();
+    const me = (await call("GET", `/groups/${g.id}/members`, { token: ownerToken })).body.members[0];
+    expect((await call("DELETE", `/groups/${g.id}/members/${me.memberId}`, { token: ownerToken })).status).toBe(409);
+    const upd = await call("PATCH", `/groups/${g.id}/members/me`, { device: OTHER, token: viewerToken, body: { deviceName: "Kitchen iPad" } });
+    expect(upd.body.member).toMatchObject({ name: "Kitchen iPad", isYou: true });
+    const bad = await call("PATCH", `/groups/${g.id}/members/me`, { device: OTHER, token: viewerToken, body: { provider: "google", idToken: "microsoft:nope:x@y.z" } });
+    expect(bad.status).toBe(401);
+  });
+});
+
+describe("real token verifier", () => {
+  it("rejects malformed tokens with 401 (no network needed)", async () => {
+    const { verifyIdToken } = await import("../src/nmd/identity.js");
+    await expect(verifyIdToken("google", "not-a-real-jwt-token-value")).rejects.toMatchObject({ status: 401 });
+    await expect(verifyIdToken("microsoft", "not-a-real-jwt-token-value")).rejects.toMatchObject({ status: 401 });
   });
 });
