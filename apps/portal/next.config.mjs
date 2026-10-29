@@ -12,6 +12,16 @@ export default withNextra({
   async redirects() {
     return [
       {
+        source: "/navigate/privacy",
+        destination: "/navigatemyday/privacy",
+        permanent: true,
+      },
+      {
+        source: "/navigate/tos",
+        destination: "/navigatemyday/terms",
+        permanent: true,
+      },
+      {
         source: "/dda",
         destination: "/secure-upload-portal",
         permanent: true,

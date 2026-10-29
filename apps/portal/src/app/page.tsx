@@ -24,7 +24,7 @@ const apps = [
       "Your calendar stops and go-to places, ready for one-tap directions. The iOS app that turns a busy day into a clear next destination.",
     status: "Coming soon",
     href: "/navigate/docs",
-    docsHref: "/navigate/privacy",
+    docsHref: "/navigatemyday/privacy",
     docsLabel: "Privacy",
     icon: Navigation,
   },
