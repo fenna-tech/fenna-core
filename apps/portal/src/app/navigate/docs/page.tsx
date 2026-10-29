@@ -67,13 +67,13 @@ export default function NavigateDocsPage() {
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
-              href="/navigate/privacy"
+              href="/navigatemyday/privacy"
               className="inline-flex items-center rounded-full border border-forest/20 bg-card px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-mist/60"
             >
               Privacy Policy
             </Link>
             <Link
-              href="/navigate/tos"
+              href="/navigatemyday/terms"
               className="inline-flex items-center rounded-full border border-forest/20 bg-card px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-mist/60"
             >
               Terms of Service

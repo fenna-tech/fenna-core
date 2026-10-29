@@ -23,10 +23,10 @@ export function NavigateChrome({
           <span className="px-1 text-ink-soft/40" aria-hidden>
             ·
           </span>
-          <NavLink href="/navigate/privacy" active={active === "privacy"}>
+          <NavLink href="/navigatemyday/privacy" active={active === "privacy"}>
             Privacy
           </NavLink>
-          <NavLink href="/navigate/tos" active={active === "tos"}>
+          <NavLink href="/navigatemyday/terms" active={active === "tos"}>
             Terms
           </NavLink>
         </div>
