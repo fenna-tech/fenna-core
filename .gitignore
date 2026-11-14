@@ -10,3 +10,4 @@ apps/*/public/_pagefind
 .turbo
 dist
 *.tsbuildinfo
+.vercel
