@@ -4,63 +4,251 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --cream: #f4f1ea;
-  --cream-deep: #e8e2d6;
-  --ink: #14261c;
-  --ink-soft: #3d5346;
-  --moss: #5f8f6b;
-  --leaf: #7fb08a;
-  --forest: #1f3d2b;
-  --mist: #dce8df;
-  --glow: #c5e0c9;
-  --card: #ffffff;
+  /* ==========================================================================
+     TIER 1 PRIMITIVES (OKLCH Nature-Tone System)
+     ========================================================================== */
 
-  /* Tints for the soft background blooms behind the hero. */
-  --bloom-leaf: rgba(127, 176, 138, 0.35);
-  --bloom-moss: rgba(95, 143, 107, 0.22);
-  --bloom-mist: rgba(220, 232, 223, 0.9);
+  /* Neutral Stone Ramp (warm alabaster to deep forest-humus) */
+  --stone-25: #fcfaf6;  /* oklch(98.6% 0.006 92) - Light elevated card surface */
+  --stone-50: #f5f2eb;  /* oklch(96.2% 0.010 90) - Light page bg / Dark primary ink */
+  --stone-100: #eae6dc; /* oklch(92.4% 0.014 88) - Light subtle section / sunken well */
+  --stone-200: #d7d7cb; /* oklch(87.5% 0.016 105) - Light subtle border / Dark secondary body */
+  --stone-300: #b6bdb2; /* oklch(79.0% 0.018 135) - Light control border / Dark muted text */
+  --stone-400: #8a968b; /* oklch(66.0% 0.022 148) - Disabled / placeholder text */
+  --stone-500: #647367; /* oklch(54.0% 0.026 152) - Light muted text (4.81:1 on stone-25) */
+  --stone-600: #45564a; /* oklch(43.5% 0.030 154) - Light secondary body text (7.51:1 AAA on stone-25) */
+  --stone-700: #2c3c32; /* oklch(34.0% 0.028 155) - Dark control border */
+  --stone-800: #1e2b22; /* oklch(27.5% 0.025 155) - Dark raised hover surface / subtle border */
+  --stone-850: #16211a; /* oklch(23.5% 0.022 155) - Dark elevated card surface (ΔL = +0.060 above 950) */
+  --stone-900: #101a13; /* oklch(20.5% 0.019 155) - Dark subtle section / sunken well */
+  --stone-950: #0b130d; /* oklch(17.5% 0.016 155) - Light primary ink / Dark page bg */
+
+  /* Botanical Fern Accent Ramp (constant hue 153°, cusp at 500) */
+  --fern-50: #e8f4ea;   /* oklch(95.5% 0.018 153) - Subtle botanical wash */
+  --fern-100: #d4ead9;  /* oklch(91.5% 0.032 153) - Light accent pill & active nav bg */
+  --fern-200: #baddc3;  /* oklch(86.5% 0.052 153) - Light accent border / Dark primary CTA solid */
+  --fern-300: #90c9a0;  /* oklch(78.5% 0.082 153) - Dark accent text, links & focus ring */
+  --fern-400: #66b07e;  /* oklch(69.5% 0.105 153) - Decorative botanical graphic stroke */
+  --fern-500: #43915f;  /* oklch(59.5% 0.110 153) - Mid-ramp chroma cusp */
+  --fern-600: #2d7246;  /* oklch(49.5% 0.098 153) - Light accent text, overlines & links (5.21:1 AA) */
+  --fern-700: #205734;  /* oklch(41.0% 0.082 153) - Light primary CTA hover fill */
+  --fern-800: #184026;  /* oklch(33.5% 0.064 153) - Light primary CTA solid fill (Fenna Forest anchor) */
+  --fern-900: #112c1a;  /* oklch(26.5% 0.046 153) - Dark canopy spotlight surface */
+  --fern-950: #0b1b10;  /* oklch(20.5% 0.032 153) - Deepest botanical shadow */
+
+  /* Status / Secondary Ramps (Hue separated >= 15° from 153°) */
+  /* Warm Ochre (Hue 72°-78° - warnings & beta badges) */
+  --ochre-100: #faebd3; /* oklch(94.5% 0.035 78) - Light warning/beta subtle background */
+  --ochre-300: #e8bc7d; /* oklch(82.0% 0.095 76) - Dark warning/beta text */
+  --ochre-700: #744703; /* oklch(44.0% 0.095 68) - Light warning/beta text (6.76:1 AA on ochre-100) */
+  --ochre-900: #32220c; /* oklch(26.5% 0.042 72) - Dark warning/beta subtle background */
+
+  /* Terracotta Clay (Hue 28° - danger & destructive states) */
+  --clay-100: #ffe6e2;  /* oklch(94.5% 0.030 28) - Light danger subtle background */
+  --clay-300: #f8aa9f;  /* oklch(81.0% 0.095 28) - Dark danger text & solid */
+  --clay-600: #9d352d;  /* oklch(48.0% 0.140 28) - Light danger solid fill */
+  --clay-700: #862721;  /* oklch(42.0% 0.130 28) - Light danger text (7.60:1 AAA on clay-100) */
+  --clay-900: #381c19;  /* oklch(26.5% 0.045 28) - Dark danger subtle background */
+
+  /* ==========================================================================
+     TIER 2 SEMANTIC ROLE TOKENS (Light Mode)
+     ========================================================================== */
+  --color-bg-page: var(--stone-50);
+  --color-bg-subtle: var(--stone-100);
+  --color-bg-surface: var(--stone-25);
+  --color-bg-surface-hover: var(--stone-100);
+  --color-bg-sunken: var(--stone-100);
+  --color-bg-spotlight: var(--fern-900);
+
+  --color-text-primary: var(--stone-950);
+  --color-text-secondary: var(--stone-600);
+  --color-text-muted: var(--stone-500);
+  --color-text-on-accent: var(--stone-25);
+  --color-text-on-spotlight: var(--stone-50);
+
+  --color-border-subtle: var(--stone-200);
+  --color-border: var(--stone-200);
+  --color-border-strong: var(--stone-300);
+  --color-border-focus: var(--fern-600);
+  --color-separator: var(--stone-200);
+
+  --color-accent-subtle: var(--fern-100);
+  --color-accent-border: var(--fern-200);
+  --color-accent-solid: var(--fern-800);
+  --color-accent-solid-hover: var(--fern-700);
+  --color-accent-text: var(--fern-600);
+
+  --color-warning-subtle: var(--ochre-100);
+  --color-warning-text: var(--ochre-700);
+
+  --color-danger-subtle: var(--clay-100);
+  --color-danger-solid: var(--clay-600);
+  --color-danger-text: var(--clay-700);
+
+  /* ==========================================================================
+     BACKWARD-COMPATIBLE LEGACY ALIASES (Light Mode)
+     ========================================================================== */
+  --cream: var(--stone-50);
+  --cream-deep: var(--stone-100);
+  --ink: var(--stone-950);
+  --ink-soft: var(--stone-600);
+  --moss: var(--fern-600); /* Maps to fern-600 (#2d7246) so legacy text-moss passes 5.21:1 AA */
+  --leaf: var(--fern-500);
+  --forest: var(--fern-800);
+  --mist: var(--stone-200);
+  --glow: var(--fern-200);
+  --card: var(--stone-25);
+
+  /* Tints for the soft background blooms behind the hero */
+  --bloom-leaf: rgba(67, 145, 95, 0.25);
+  --bloom-moss: rgba(45, 114, 70, 0.18);
+  --bloom-mist: rgba(215, 215, 203, 0.8);
 
   --hero-glow: radial-gradient(
       circle at 85% 10%,
-      rgba(127, 176, 138, 0.28),
+      rgba(102, 176, 126, 0.22),
       transparent 45%
     ),
-    radial-gradient(circle at 10% 80%, rgba(220, 232, 223, 0.9), transparent 40%);
+    radial-gradient(circle at 10% 80%, rgba(212, 234, 217, 0.7), transparent 40%);
 }
 
-/*
- * Dark mode re-points the same palette tokens rather than adding `dark:`
- * variants per element, so anything built from these tokens inverts with it.
- * The light/dark roles are deliberately mirrored: `forest` is the strongest
- * accent in both themes, it just swaps from near-black green to pale green.
- */
 .dark {
-  --cream: #0f1a13;
-  --cream-deep: #16241b;
-  --ink: #e9efe9;
-  --ink-soft: #a4b9aa;
-  --moss: #8cc79a;
-  --leaf: #a3d9ae;
-  --forest: #bfe0c8;
-  --mist: #22362a;
-  --glow: #2e5039;
-  --card: #17251c;
+  /* ==========================================================================
+     TIER 2 SEMANTIC ROLE TOKENS (Dark Mode)
+     ========================================================================== */
+  --color-bg-page: var(--stone-950);
+  --color-bg-subtle: var(--stone-900);
+  --color-bg-surface: var(--stone-850);
+  --color-bg-surface-hover: var(--stone-800);
+  --color-bg-sunken: var(--stone-900);
+  --color-bg-spotlight: var(--fern-950);
 
-  --bloom-leaf: rgba(110, 168, 124, 0.2);
-  --bloom-moss: rgba(80, 130, 95, 0.16);
-  --bloom-mist: rgba(34, 54, 42, 0.85);
+  --color-text-primary: var(--stone-50);
+  --color-text-secondary: var(--stone-200);
+  --color-text-muted: var(--stone-300);
+  --color-text-on-accent: var(--stone-950);
+  --color-text-on-spotlight: var(--stone-50);
+
+  --color-border-subtle: var(--stone-800);
+  --color-border: var(--stone-700);
+  --color-border-strong: var(--stone-600);
+  --color-border-focus: var(--fern-300);
+  --color-separator: var(--stone-800);
+
+  --color-accent-subtle: var(--fern-900);
+  --color-accent-border: var(--fern-700);
+  --color-accent-solid: var(--fern-200);
+  --color-accent-solid-hover: var(--fern-300);
+  --color-accent-text: var(--fern-300);
+
+  --color-warning-subtle: var(--ochre-900);
+  --color-warning-text: var(--ochre-300);
+
+  --color-danger-subtle: var(--clay-900);
+  --color-danger-solid: var(--clay-300);
+  --color-danger-text: var(--clay-300);
+
+  /* ==========================================================================
+     BACKWARD-COMPATIBLE LEGACY ALIASES (Dark Mode)
+     ========================================================================== */
+  --cream: var(--stone-950);
+  --cream-deep: var(--stone-900);
+  --ink: var(--stone-50);
+  --ink-soft: var(--stone-200);
+  --moss: var(--fern-300);
+  --leaf: var(--fern-400);
+  --forest: var(--fern-200);
+  --mist: var(--stone-800);
+  --glow: var(--fern-800);
+  --card: var(--stone-850);
+
+  --bloom-leaf: rgba(102, 176, 126, 0.16);
+  --bloom-moss: rgba(67, 145, 95, 0.12);
+  --bloom-mist: rgba(22, 33, 26, 0.85);
 
   --hero-glow: radial-gradient(
       circle at 85% 10%,
-      rgba(103, 158, 116, 0.22),
+      rgba(102, 176, 126, 0.16),
       transparent 45%
     ),
-    radial-gradient(circle at 10% 80%, rgba(34, 54, 42, 0.85), transparent 40%);
+    radial-gradient(circle at 10% 80%, rgba(17, 44, 26, 0.85), transparent 40%);
 
   color-scheme: dark;
 }
 
 @theme inline {
+  /* Tier 1 Primitive Ramps */
+  --color-stone-25: var(--stone-25);
+  --color-stone-50: var(--stone-50);
+  --color-stone-100: var(--stone-100);
+  --color-stone-200: var(--stone-200);
+  --color-stone-300: var(--stone-300);
+  --color-stone-400: var(--stone-400);
+  --color-stone-500: var(--stone-500);
+  --color-stone-600: var(--stone-600);
+  --color-stone-700: var(--stone-700);
+  --color-stone-800: var(--stone-800);
+  --color-stone-850: var(--stone-850);
+  --color-stone-900: var(--stone-900);
+  --color-stone-950: var(--stone-950);
+
+  --color-fern-50: var(--fern-50);
+  --color-fern-100: var(--fern-100);
+  --color-fern-200: var(--fern-200);
+  --color-fern-300: var(--fern-300);
+  --color-fern-400: var(--fern-400);
+  --color-fern-500: var(--fern-500);
+  --color-fern-600: var(--fern-600);
+  --color-fern-700: var(--fern-700);
+  --color-fern-800: var(--fern-800);
+  --color-fern-900: var(--fern-900);
+  --color-fern-950: var(--fern-950);
+
+  --color-ochre-100: var(--ochre-100);
+  --color-ochre-300: var(--ochre-300);
+  --color-ochre-700: var(--ochre-700);
+  --color-ochre-900: var(--ochre-900);
+
+  --color-clay-100: var(--clay-100);
+  --color-clay-300: var(--clay-300);
+  --color-clay-600: var(--clay-600);
+  --color-clay-700: var(--clay-700);
+  --color-clay-900: var(--clay-900);
+
+  /* Tier 2 Semantic Role Tokens */
+  --color-bg-page: var(--color-bg-page);
+  --color-bg-subtle: var(--color-bg-subtle);
+  --color-bg-surface: var(--color-bg-surface);
+  --color-bg-surface-hover: var(--color-bg-surface-hover);
+  --color-bg-sunken: var(--color-bg-sunken);
+  --color-bg-spotlight: var(--color-bg-spotlight);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-on-accent: var(--color-text-on-accent);
+  --color-text-on-spotlight: var(--color-text-on-spotlight);
+
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-focus: var(--color-border-focus);
+  --color-separator: var(--color-separator);
+
+  --color-accent-subtle: var(--color-accent-subtle);
+  --color-accent-border: var(--color-accent-border);
+  --color-accent-solid: var(--color-accent-solid);
+  --color-accent-solid-hover: var(--color-accent-solid-hover);
+  --color-accent-text: var(--color-accent-text);
+
+  --color-warning-subtle: var(--color-warning-subtle);
+  --color-warning-text: var(--color-warning-text);
+
+  --color-danger-subtle: var(--color-danger-subtle);
+  --color-danger-solid: var(--color-danger-solid);
+  --color-danger-text: var(--color-danger-text);
+
+  /* Legacy Aliases */
   --color-cream: var(--cream);
   --color-cream-deep: var(--cream-deep);
   --color-ink: var(--ink);
@@ -71,6 +259,8 @@
   --color-mist: var(--mist);
   --color-glow: var(--glow);
   --color-card: var(--card);
+
+  /* Typography */
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
 }
@@ -78,14 +268,21 @@
 /*
  * Background lives on <html> so the Nextra docs theme can override it with its
  * own `--nextra-bg` rule. Setting it on <body> would paint over the docs chrome.
+ * scroll-padding-block-start accommodates the sticky SiteHeader.
  */
 html {
-  background: var(--cream);
-  scroll-behavior: smooth;
+  background: var(--color-bg-page);
+  scroll-padding-block-start: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  color: var(--ink);
+  color: var(--color-text-primary);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
@@ -94,8 +291,8 @@ body {
 }
 
 ::selection {
-  background: var(--glow);
-  color: var(--forest);
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-solid);
 }
 
 .dda-prose h2 {
@@ -103,23 +300,23 @@ body {
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.5rem;
   line-height: 1.25;
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 
 .dda-prose h3 {
   margin-top: 1.5rem;
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 
 .dda-prose strong {
-  color: var(--ink);
+  color: var(--color-text-primary);
   font-weight: 600;
 }
 
 .dda-prose a {
-  color: var(--forest);
+  color: var(--color-accent-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -143,10 +340,11 @@ body {
 
 .dda-prose code {
   border-radius: 0.35rem;
-  background: var(--mist);
+  background: var(--color-bg-subtle);
   padding: 0.1rem 0.35rem;
   font-size: 0.9em;
-  color: var(--ink);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .dda-prose table {
@@ -157,24 +355,24 @@ body {
 
 .dda-prose th,
 .dda-prose td {
-  border-bottom: 1px solid color-mix(in oklab, var(--forest) 12%, transparent);
+  border-bottom: 1px solid var(--color-border-subtle);
   padding: 0.55rem 0.4rem;
   text-align: left;
   vertical-align: top;
 }
 
 .dda-prose th {
-  color: var(--ink);
+  color: var(--color-text-primary);
   font-weight: 600;
 }
 
 .dda-prose pre {
   overflow-x: auto;
   border-radius: 1rem;
-  border: 1px solid color-mix(in oklab, var(--forest) 12%, transparent);
-  background: var(--card);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
   padding: 1rem 1.1rem;
   font-size: 0.85rem;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
