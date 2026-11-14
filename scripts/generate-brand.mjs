@@ -132,6 +132,7 @@ for (const app of APPS) {
     `${app.dir}/public/icon-512.png`,
     await toPng(tile(512, { inset: 0.7 }), 512),
   );
+  await write(`${app.dir}/public/logo.png`, await toPng(tile(), 1024));
   // Maskable icons get cropped to a circle, so keep the glyph well inside
   await write(
     `${app.dir}/public/icon-maskable-512.png`,

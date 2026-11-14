@@ -15,7 +15,7 @@ Monorepo for the fenna.tech company site and apps portal.
 | `/install` | Download / beta cards for apps you can install |
 | `/secure-upload-portal` | Plain-language landing page for the secure upload portal |
 | `/secure-upload-portal/docs` | Public product docs (customer-facing) |
-| `/secure-upload-portal/dda` | Unlisted DDA clinic + technical docs |
+| `/secure-upload-portal/dda` | Redirects to [upload.develop.bc.ca/docs](https://upload.develop.bc.ca/docs) (admin sign-in) |
 | `/navigate` | Plain-language landing page for NavigateMyDay (WIP) |
 | `/api/navigate/*` | Location-group API used by the NavigateMyDay iOS app |
 
