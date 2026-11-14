@@ -13,29 +13,29 @@ export function SiteFooter() {
 
         <nav
           aria-label="Footer navigation"
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm"
+          className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm"
         >
           <Link
             href="/apps"
-            className="rounded-sm transition-colors duration-150 hover:text-[var(--color-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+            className="inline-flex min-h-11 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
           >
             All apps
           </Link>
           <Link
             href="/apps/upload/docs"
-            className="rounded-sm transition-colors duration-150 hover:text-[var(--color-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+            className="inline-flex min-h-11 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
           >
             Upload docs
           </Link>
           <Link
             href="/apps/navigate/privacy"
-            className="rounded-sm transition-colors duration-150 hover:text-[var(--color-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+            className="inline-flex min-h-11 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
           >
             Privacy
           </Link>
           <a
             href="mailto:support@fenna.tech"
-            className="rounded-sm font-medium text-[var(--color-accent-text)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+            className="inline-flex min-h-11 items-center rounded-sm font-medium text-[var(--color-accent-text)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
           >
             support@fenna.tech
           </a>

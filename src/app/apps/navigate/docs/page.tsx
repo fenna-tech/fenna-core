@@ -72,13 +72,13 @@ export default function NavigateDocsPage() {
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href="/apps/navigate/privacy"
-              className="btn-press inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-primary)] shadow-2xs hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] transition-[background-color,border-color,transform] duration-150"
+              className="btn-press inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-primary)] shadow-2xs hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] transition-[background-color,border-color,transform] duration-150"
             >
               Privacy Policy
             </Link>
             <Link
               href="/apps/navigate/terms"
-              className="btn-press inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-primary)] shadow-2xs hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] transition-[background-color,border-color,transform] duration-150"
+              className="btn-press inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-primary)] shadow-2xs hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] transition-[background-color,border-color,transform] duration-150"
             >
               Terms of Service
             </Link>
