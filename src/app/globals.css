@@ -275,6 +275,11 @@ html {
   scroll-padding-block-start: 5rem;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

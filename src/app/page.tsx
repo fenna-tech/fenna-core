@@ -73,7 +73,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Key Proof Strip */}
-                <dl className="grid grid-cols-2 gap-4 border-t border-[var(--color-separator)] pt-6 sm:grid-cols-3">
+                <dl className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-4 border-t border-[var(--color-separator)] pt-6 sm:grid-cols-3">
                   <div>
                     <dt className="text-xs font-medium text-[var(--color-text-muted)]">
                       Live deployment
@@ -180,14 +180,14 @@ export default function HomePage() {
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-separator)] pt-4">
                     <Link
                       href="/apps/upload"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-solid)] px-4 py-2.5 text-xs font-semibold text-[var(--color-text-on-accent)] transition hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] sm:text-sm"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--color-accent-solid)] px-4 py-2.5 text-xs font-semibold text-[var(--color-text-on-accent)] transition hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] sm:text-sm"
                     >
                       Explore Upload Portal
                       <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                     </Link>
                     <Link
                       href="/apps/upload/docs"
-                      className="rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                      className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                     >
                       Read Upload documentation
                     </Link>
@@ -239,14 +239,14 @@ export default function HomePage() {
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-separator)] pt-4">
                     <Link
                       href="/apps/navigate/docs"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-sunken)] px-4 py-2.5 text-xs font-semibold text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-surface)] hover:border-[var(--color-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] sm:text-sm"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-sunken)] px-4 py-2.5 text-xs font-semibold text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-surface)] hover:border-[var(--color-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] sm:text-sm"
                     >
                       Explore NavigateMyDay
                       <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                     </Link>
                     <a
                       href="/apps/navigate/install"
-                      className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-[var(--color-accent-text)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-[var(--color-accent-text)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                     >
                       Install iOS Beta
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -322,13 +322,13 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-3 pt-6">
                   <a
                     href="mailto:support@fenna.tech"
-                    className="inline-flex items-center gap-2 rounded-full bg-fern-200 px-5 py-2.5 text-xs font-semibold text-stone-950 transition hover:bg-fern-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] sm:text-sm"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fern-200 px-5 py-2.5 text-xs font-semibold text-stone-950 transition hover:bg-fern-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] sm:text-sm"
                   >
                     Email support@fenna.tech
                   </a>
                   <Link
                     href="/apps/upload/docs/for-organizations"
-                    className="rounded-full px-3 py-2 text-xs font-medium text-fern-200 underline underline-offset-4 hover:text-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                    className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-xs font-medium text-fern-200 underline underline-offset-4 hover:text-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                   >
                     See organization guide
                   </Link>
@@ -387,7 +387,7 @@ function ProductWorkbench() {
   return (
     <div className="surface-raised card-outer-lg rounded-[28px] border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-4 shadow-[var(--shadow-raised)]">
       {/* Workbench Tab Switcher Header */}
-      <div className="mb-3 flex items-center justify-between gap-2 border-b border-[var(--color-separator)] pb-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-separator)] pb-3">
         <span className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
           Interactive Preview
         </span>
@@ -502,14 +502,14 @@ function ProductWorkbench() {
                 type="button"
                 onClick={runUploadSimulation}
                 disabled={isSimulating}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] disabled:opacity-50"
               >
                 <RotateCcw className={`h-3 w-3 ${isSimulating ? "animate-spin" : ""}`} aria-hidden="true" />
                 {isSimulating ? "Streaming..." : "Simulate parent upload"}
               </button>
               <Link
                 href="/apps/upload"
-                className="text-xs font-semibold text-[var(--color-accent-text)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                className="inline-flex min-h-11 items-center text-xs font-semibold text-[var(--color-accent-text)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
               >
                 Open full portal view →
               </Link>
