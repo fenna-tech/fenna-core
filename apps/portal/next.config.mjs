@@ -36,30 +36,40 @@ export default withNextra({
         destination: "/secure-upload-portal/docs/:path*",
         permanent: true,
       },
-      // Former public DDA clinic pages → unlisted internal docs
+      {
+        source: "/secure-upload-portal/dda",
+        destination: "https://upload.develop.bc.ca/docs",
+        permanent: false,
+      },
+      {
+        source: "/secure-upload-portal/dda/:path*",
+        destination: "https://upload.develop.bc.ca/docs/:path*",
+        permanent: false,
+      },
+      // Former public DDA clinic pages → live admin docs
       {
         source: "/secure-upload-portal/docs/what-is-dda",
-        destination: "/secure-upload-portal/dda",
+        destination: "https://upload.develop.bc.ca/docs",
         permanent: true,
       },
       {
         source: "/secure-upload-portal/docs/for-clinic-staff",
-        destination: "/secure-upload-portal/dda/login-and-setup",
+        destination: "https://upload.develop.bc.ca/docs/login-and-setup",
         permanent: true,
       },
       {
         source: "/secure-upload-portal/docs/creating-a-parent-link",
-        destination: "/secure-upload-portal/dda/generate-a-link",
+        destination: "https://upload.develop.bc.ca/docs/generate-a-link",
         permanent: true,
       },
       {
         source: "/secure-upload-portal/docs/for-parents",
-        destination: "/secure-upload-portal/dda/for-parents",
+        destination: "https://upload.develop.bc.ca/docs/for-parents",
         permanent: true,
       },
       {
         source: "/secure-upload-portal/docs/after-an-upload",
-        destination: "/secure-upload-portal/dda/after-an-upload",
+        destination: "https://upload.develop.bc.ca/docs/after-an-upload",
         permanent: true,
       },
     ];
