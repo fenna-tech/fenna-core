@@ -1,51 +1,148 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { LogoTile } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-export function SiteHeader({ active }: { active?: "apps" | "install" }) {
+export interface SiteHeaderProps {
+  active?: "home" | "apps" | "upload" | "navigate" | "install";
+}
+
+const NAV_ITEMS = [
+  { key: "home", label: "Overview", href: "/" },
+  { key: "apps", label: "All apps", href: "/apps" },
+  { key: "upload", label: "Upload Portal", href: "/apps/upload" },
+  { key: "navigate", label: "NavigateMyDay", href: "/apps/navigate/docs" },
+  { key: "install", label: "Install", href: "/apps/install" },
+] as const;
+
+export function SiteHeader({ active }: SiteHeaderProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Close mobile navigation on Escape key per WCAG 2.1 / ARIA pattern
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && mobileOpen) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
+
   return (
-    <header className="border-b border-forest/10 bg-cream/90 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-4 md:px-10">
-        <Link href="/apps" className="flex items-center gap-2.5">
+    <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-page)]/85 backdrop-blur-md">
+      {/* WCAG 2.4.1 Bypass Blocks: First focusable element in DOM */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--color-bg-surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--color-text-primary)] focus:shadow-md focus:outline-none focus:ring-2 focus:ring-[var(--color-border-focus)]"
+      >
+        Skip to content
+      </a>
+
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-3 md:px-10">
+        {/* Brand Lockup: ALWAYS links to / on every route and viewport */}
+        <Link
+          href="/"
+          className="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+          aria-label="fenna.tech home"
+        >
           <LogoTile />
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-forest">fenna.tech</p>
-            <p className="text-[11px] tracking-wide text-ink-soft uppercase">
-              Apps
+            <p className="text-sm font-semibold text-[var(--color-text-primary)]">
+              fenna.tech
+            </p>
+            <p className="text-[11px] font-medium tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+              Care software
             </p>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1 text-sm">
-          <Link
-            href="/apps"
-            className={`rounded-full px-3 py-1.5 transition ${
-              active === "apps"
-                ? "bg-mist font-medium text-forest"
-                : "text-ink-soft hover:bg-mist/70 hover:text-forest"
-            }`}
-          >
-            All apps
-          </Link>
-          <Link
-            href="/apps/install"
-            className={`rounded-full px-3 py-1.5 transition ${
-              active === "install"
-                ? "bg-mist font-medium text-forest"
-                : "text-ink-soft hover:bg-mist/70 hover:text-forest"
-            }`}
-          >
-            Install
-          </Link>
-          <Link
-            href="/"
-            className="ml-1 hidden rounded-full px-3 py-1.5 text-ink-soft transition hover:bg-mist/70 hover:text-forest sm:inline-flex"
-          >
-            Company
-          </Link>
-          <ThemeToggle />
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-1 text-sm md:flex"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = active === item.key;
+            return (
+              <Link
+                key={item.key}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`rounded-full px-3 py-1.5 transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] ${
+                  isActive
+                    ? "bg-[var(--color-accent-subtle)] font-medium text-[var(--color-accent-text)]"
+                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <div className="ml-1 pl-1 border-l border-[var(--color-border-subtle)]">
+            <ThemeToggle />
+          </div>
         </nav>
+
+        {/* Mobile Action Controls: ThemeToggle + Mobile Menu Button */}
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="inline-flex h-10 w-10 min-h-10 min-w-10 items-center justify-center rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] transition-[transform,background-color,color] duration-150 [-webkit-tap-highlight-color:transparent]"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-panel"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Navigation Panel (Reachable down to 320px) */}
+      {mobileOpen && (
+        <nav
+          id="mobile-nav-panel"
+          aria-label="Mobile primary navigation"
+          className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-page)]/95 px-6 py-4 backdrop-blur-md md:hidden"
+        >
+          <ul className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive = active === item.key;
+              return (
+                <li key={item.key}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-sm transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] ${
+                      isActive
+                        ? "bg-[var(--color-accent-subtle)] font-medium text-[var(--color-accent-text)]"
+                        : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-text)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
