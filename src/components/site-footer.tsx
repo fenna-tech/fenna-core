@@ -1,17 +1,45 @@
+import Link from "next/link";
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-forest/10 px-6 py-8 md:px-10">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © 2026 fenna.tech, registered as a trade name of M2 Investments
-          Corporation.
-        </p>
-        <a
-          href="mailto:support@fenna.tech"
-          className="font-medium text-forest underline-offset-2 hover:underline"
+    <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-6 py-10 md:px-10">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 text-sm text-[var(--color-text-secondary)] md:flex-row md:items-center md:justify-between">
+        <div className="space-y-1">
+          <p className="font-medium text-[var(--color-text-primary)]">fenna.tech</p>
+          <p className="text-xs text-[var(--color-text-muted)]">
+            © 2026 fenna.tech, registered trade name of M2 Investments Corporation.
+          </p>
+        </div>
+
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm"
         >
-          support@fenna.tech
-        </a>
+          <Link
+            href="/apps"
+            className="rounded-sm transition-colors duration-150 hover:text-[var(--color-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+          >
+            All apps
+          </Link>
+          <Link
+            href="/apps/upload/docs"
+            className="rounded-sm transition-colors duration-150 hover:text-[var(--color-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+          >
+            Upload docs
+          </Link>
+          <Link
+            href="/apps/navigate/privacy"
+            className="rounded-sm transition-colors duration-150 hover:text-[var(--color-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+          >
+            Privacy
+          </Link>
+          <a
+            href="mailto:support@fenna.tech"
+            className="rounded-sm font-medium text-[var(--color-accent-text)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+          >
+            support@fenna.tech
+          </a>
+        </nav>
       </div>
     </footer>
   );
