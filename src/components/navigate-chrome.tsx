@@ -10,17 +10,19 @@ export function NavigateChrome({
   active?: "docs" | "privacy" | "tos";
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-cream text-ink">
-      <SiteHeader />
+    <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
+      <SiteHeader active="navigate" />
+
+      {/* Secondary sub-navigation bar for NavigateMyDay suite */}
       <nav
-        aria-label="NavigateMyDay"
-        className="border-b border-forest/10 bg-cream-deep/30"
+        aria-label="NavigateMyDay sub-navigation"
+        className="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 backdrop-blur-sm"
       >
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-1 px-6 py-2.5 text-sm md:px-10">
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-1.5 px-6 py-2.5 text-xs sm:text-sm md:px-10">
           <NavLink href="/apps/navigate/docs" active={active === "docs"}>
             NavigateMyDay
           </NavLink>
-          <span className="px-1 text-ink-soft/40" aria-hidden>
+          <span className="px-1 text-[var(--color-text-muted)]" aria-hidden="true">
             ·
           </span>
           <NavLink href="/apps/navigate/privacy" active={active === "privacy"}>
@@ -31,7 +33,11 @@ export function NavigateChrome({
           </NavLink>
         </div>
       </nav>
-      <main className="flex-1">{children}</main>
+
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
+
       <SiteFooter />
     </div>
   );
@@ -49,10 +55,11 @@ function NavLink({
   return (
     <Link
       href={href}
-      className={`rounded-full px-3 py-1.5 transition ${
+      aria-current={active ? "page" : undefined}
+      className={`rounded-full px-3 py-1.5 font-medium transition-[background-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] ${
         active
-          ? "bg-mist font-medium text-forest"
-          : "text-ink-soft hover:bg-mist/70 hover:text-forest"
+          ? "bg-[var(--color-accent-subtle)] font-semibold text-[var(--color-accent-text)]"
+          : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-surface)] hover:text-[var(--color-text-primary)]"
       }`}
     >
       {children}
