@@ -7,10 +7,13 @@
   "scripts": {
     "dev:web": "npm run dev -w web",
     "dev:portal": "npm run dev -w portal",
+    "dev:api": "npm run dev -w fenna-api",
     "build": "npm run build -w web && npm run build -w portal",
     "build:web": "npm run build -w web",
     "build:portal": "npm run build -w portal",
-    "lint": "npm run lint -w web && npm run lint -w portal"
+    "lint": "npm run lint -w web && npm run lint -w portal",
+    "typecheck:api": "npm run typecheck -w fenna-api",
+    "test:api": "npm run test -w fenna-api"
   },
   "devDependencies": {
     "png-to-ico": "^3.0.2",

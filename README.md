@@ -1,11 +1,12 @@
 # fenna.tech
 
-Monorepo for the fenna.tech company site and apps portal.
+Monorepo for the fenna.tech company site, apps portal, and product APIs.
 
 | Domain | App | Local |
 | --- | --- | --- |
 | [fenna.tech](https://fenna.tech) | `apps/web` | http://localhost:3000 |
 | [apps.fenna.tech](https://apps.fenna.tech) | `apps/portal` | http://localhost:3001 |
+| [api.fenna.tech](https://api.fenna.tech) | `apps/api` | http://localhost:3002 |
 
 ## Routes on apps.fenna.tech
 
@@ -15,7 +16,7 @@ Monorepo for the fenna.tech company site and apps portal.
 | `/install` | Download / beta cards for apps you can install |
 | `/secure-upload-portal` | Plain-language landing page for the secure upload portal |
 | `/secure-upload-portal/docs` | Public product docs (customer-facing) |
-| `/secure-upload-portal/dda` | Unlisted DDA clinic + technical docs |
+| `/secure-upload-portal/dda` | Redirects to [upload.develop.bc.ca/docs](https://upload.develop.bc.ca/docs) (admin sign-in) |
 | `/navigate` | Plain-language landing page for NavigateMyDay (WIP) |
 | `/api/navigate/*` | Location-group API used by the NavigateMyDay iOS app |
 
@@ -50,23 +51,29 @@ npm run dev:web
 
 # apps portal + docs (separate terminal)
 npm run dev:portal
+
+# product API (separate terminal)
+npm run dev:api
 ```
 
-## Build
+## Build & Test
 
 ```bash
 npm run build:web
 npm run build:portal
+npm run typecheck:api
+npm run test:api
 ```
 
 Portal docs search is indexed with Pagefind via the `postbuild` script.
 
 ## Deploy / DNS
 
-Deploy **two** Vercel (or similar) projects from this repo:
+Deploy **three** Vercel (or similar) projects from this repo:
 
 1. **web** → root directory `apps/web` → attach `fenna.tech` (+ `www` if desired)
 2. **portal** → root directory `apps/portal` → attach `apps.fenna.tech`
+3. **api** → root directory `apps/api` → attach `api.fenna.tech` (see `apps/api/README.md` for env vars and migrations)
 
 Point DNS accordingly (A/CNAME records to each deployment). No middleware subdomain rewrite is required.
 
