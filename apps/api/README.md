@@ -15,7 +15,7 @@ code also runs on Node, Render, Fly or Railway.
 npm install
 cp .env.example .env          # set DATABASE_URL
 npm run migrate               # creates the nmd schema
-npm run dev                   # http://localhost:3001
+npm run dev                   # http://localhost:3002
 npm test                      # runs against in-process Postgres (PGlite), no DB needed
 ```
 
