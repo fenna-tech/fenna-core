@@ -158,7 +158,7 @@ export default function AppsCatalogPage() {
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Link
                       href={app.primaryAction.href}
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-on-accent)] transition hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-on-accent)] transition hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
                     >
                       {app.primaryAction.label}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -167,7 +167,7 @@ export default function AppsCatalogPage() {
                     {app.secondaryAction.isExternal ? (
                       <a
                         href={app.secondaryAction.href}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-subtle)] hover:border-[var(--color-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-subtle)] hover:border-[var(--color-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                         rel="noopener noreferrer"
                         target="_blank"
                       >
@@ -177,7 +177,7 @@ export default function AppsCatalogPage() {
                     ) : (
                       <Link
                         href={app.secondaryAction.href}
-                        className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-subtle)] hover:border-[var(--color-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+                        className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-subtle)] hover:border-[var(--color-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                       >
                         {app.secondaryAction.label}
                       </Link>
@@ -211,13 +211,13 @@ export default function AppsCatalogPage() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <a
                   href="mailto:support@fenna.tech"
-                  className="inline-flex items-center gap-2 rounded-full bg-fern-200 px-5 py-3 text-sm font-semibold text-stone-950 transition hover:bg-fern-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fern-200 px-5 py-3 text-sm font-semibold text-stone-950 transition hover:bg-fern-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
                 >
                   Email support@fenna.tech
                 </a>
                 <Link
                   href="/apps/upload/docs/for-organizations"
-                  className="inline-flex items-center rounded-full border border-fern-700/60 bg-fern-950/40 px-4 py-2.5 text-sm font-medium text-fern-200 transition hover:bg-fern-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+                  className="inline-flex min-h-11 items-center rounded-full border border-fern-700/60 bg-fern-950/40 px-4 py-2.5 text-sm font-medium text-fern-200 transition hover:bg-fern-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                 >
                   See organization guide
                 </Link>

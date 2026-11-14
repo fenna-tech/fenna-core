@@ -450,7 +450,7 @@ export function GmaWorkflowStepper() {
               setActiveStep((prev) => Math.max(0, prev - 1));
               setSimulatedProgress(null);
             }}
-            className="btn-press inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--color-text-primary)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
+            className="btn-press inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--color-text-primary)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Previous
@@ -467,7 +467,7 @@ export function GmaWorkflowStepper() {
               setActiveStep((prev) => Math.min(3, prev + 1));
               setSimulatedProgress(null);
             }}
-            className="btn-press inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-solid)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-on-accent)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
+            className="btn-press inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--color-accent-solid)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-on-accent)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
           >
             Next step
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

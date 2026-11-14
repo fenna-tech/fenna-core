@@ -5,7 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 const BUTTON_CLASS =
-  "inline-flex h-10 w-10 min-h-10 min-w-10 items-center justify-center rounded-full text-[var(--color-text-secondary)] " +
+  "inline-flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full text-[var(--color-text-secondary)] " +
   "hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)] " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-page)] " +
   "motion-safe:enabled:active:scale-[0.96] transition-[transform,background-color,color] duration-150 ease-out " +
@@ -26,7 +26,7 @@ export function ThemeToggle() {
   // The resolved theme is only known on the client, so reserve the space and
   // fill it in later to keep the server and client markup identical.
   if (!hydrated) {
-    return <span className="inline-block h-10 w-10 min-h-10 min-w-10" aria-hidden="true" />;
+    return <span className="inline-block h-11 w-11 min-h-11 min-w-11" aria-hidden="true" />;
   }
 
   const isDark = resolvedTheme === "dark";
