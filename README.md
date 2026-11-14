@@ -1,133 +1,108 @@
 # fenna.tech
 
-Monorepo for the fenna.tech company site, apps portal, and product APIs.
+Unified Next.js application for the [fenna.tech](https://fenna.tech) company site, apps catalog, product documentation, and product APIs.
 
-| Domain | App | Local |
-| --- | --- | --- |
-| [fenna.tech](https://fenna.tech) | `apps/web` | http://localhost:3000 |
-| [apps.fenna.tech](https://apps.fenna.tech) | `apps/portal` | http://localhost:3001 |
-| [api.fenna.tech](https://api.fenna.tech) | `apps/api` | http://localhost:3002 |
-
-## Routes on apps.fenna.tech
+## Routes on fenna.tech
 
 | Path | Purpose |
 | --- | --- |
-| `/` | Catalog of fenna software |
-| `/install` | Download / beta cards for apps you can install |
-| `/secure-upload-portal` | Plain-language landing page for the secure upload portal |
-| `/secure-upload-portal/docs` | Public product docs (customer-facing) |
-| `/secure-upload-portal/dda` | Redirects to [upload.develop.bc.ca/docs](https://upload.develop.bc.ca/docs) (admin sign-in) |
-| `/navigate` | Plain-language landing page for NavigateMyDay (WIP) |
-| `/api/navigate/*` | Location-group API used by the NavigateMyDay iOS app |
+| `/` | Company landing page |
+| `/apps` | Catalog of fenna software |
+| `/apps/install` | Download / beta cards for apps you can install |
+| `/apps/navigate` | Redirects to `/apps/navigate/docs` |
+| `/apps/navigate/docs` | Plain-language landing & Google OAuth brand identity page for NavigateMyDay |
+| `/apps/navigate/install` | Redirects to NavigateMyDay on TestFlight (aliased at `/apps/navigate/beta`) |
+| `/apps/navigate/privacy` | NavigateMyDay Privacy Policy |
+| `/apps/navigate/terms` | NavigateMyDay Terms of Use |
+| `/apps/upload` | Plain-language landing page for the Secure Upload Portal |
+| `/apps/upload/docs` | Public product docs (customer-facing) |
+| `/apps/upload/dda` | Redirects to [upload.develop.bc.ca/docs](https://upload.develop.bc.ca/docs) (admin sign-in) |
+| `/api/nmd/*` | NavigateMyDay location-groups + delta-sync API |
+| `/api/health` | Database health check |
 
-### NavigateMyDay location groups API
+Legacy paths (`/install`, `/navigate/*`, `/navigatemyday/*`, `/secure-upload-portal/*`, `/dda/*`) permanently redirect to their `/apps/*` counterparts, and `next.config.mjs` includes host-based rewrites so requests to `api.fenna.tech/*` or `apps.fenna.tech/` continue to work if attached to the same Vercel project.
 
-Persists to **Neon Postgres** when `DATABASE_URL` is set (preferred). Falls back to a local JSON file only if it is missing.
+## NavigateMyDay API (`/api/nmd`)
+
+Built with [Hono](https://hono.dev) on Postgres (`postgres.js`) and served via Next.js Route Handlers at `src/app/api/[[...route]]/route.ts`.
+
+Every request sends `X-Device-Id`. Group routes send `Authorization: Bearer <group token>`. Writes accept `Idempotency-Key` (safe retries for 24h). Errors look like `{ "error", "code" }`.
+
+| Method | Path | Who | Purpose |
+|---|---|---|---|
+| POST | `/api/nmd/sync` | any | Delta sync for all groups: `{ cursor, tokens: { groupId: token } }` |
+| POST | `/api/nmd/groups` | any | Create group: `{ name, deviceName? \| provider + idToken }` → `{ group, token }` |
+| POST | `/api/nmd/groups/join` | any | `{ code, asViewer?, deviceName? \| provider + idToken }` → `{ group, token }` |
+| POST | `/api/nmd/groups/restore` | any | Fresh tokens for every group this device is in |
+| PATCH | `/api/nmd/groups/:id` | owner | `{ name?, rotateCode? }` |
+| DELETE | `/api/nmd/groups/:id` | owner | Delete group (soft delete) |
+| DELETE | `/api/nmd/groups/:id/members/me` | editor, viewer | Leave group |
+| PATCH | `/api/nmd/groups/:id/members/me` | any member | Set device name or attach a verified account |
+| GET | `/api/nmd/groups/:id/members` | owner | Members: name, verified account, role, joined |
+| DELETE | `/api/nmd/groups/:id/members/:memberId` | owner | Revoke a device (it can't rejoin by device or account) |
+| POST | `/api/nmd/groups/:id/places` | editor+ | `{ id?, name, address }` (geocoded on the server) |
+| PATCH/DELETE | `/api/nmd/groups/:id/places/:placeId` | editor+ | |
+| POST | `/api/nmd/groups/:id/events` | editor+ | `{ id?, title, address, startsAt, endsAt }` |
+| PATCH/DELETE | `/api/nmd/groups/:id/events/:eventId` | editor+ | |
+| PUT | `/api/nmd/groups/:id/daysheet/:date` | editor+ | `{ eventIds }` for `YYYY-MM-DD` |
+| GET | `/api/health` | | DB check |
+
+## Local development
 
 ```bash
-# apps/portal/.env.local
-DATABASE_URL=postgresql://...
-
-# create tables (once)
-cd apps/portal && npx tsx src/lib/navigate/migrate.ts
-
-npm run dev:portal
-```
-
-The iOS app talks to `https://apps.fenna.tech/api/navigate` by default. To point it at
-this local server instead, set its `NavigateAPIBaseURL` Info.plist key to
-`http://127.0.0.1:3001/api/navigate`.
-
-Also add `DATABASE_URL` to the **Vercel portal** project env (Production + Preview), then redeploy `apps.fenna.tech`.
-
-## Develop
-
-```bash
-# from repo root
 npm install
-
-# company landing
-npm run dev:web
-
-# apps portal + docs (separate terminal)
-npm run dev:portal
-
-# product API (separate terminal)
-npm run dev:api
+cp .env.example .env.local    # set DATABASE_URL (and optionally GOOGLE_GEOCODING_KEY)
+npm run migrate               # creates the nmd schema in Postgres
+npm run dev                   # http://localhost:3000
+npm test                      # runs API tests against in-process Postgres (PGlite), no DB needed
 ```
 
-## Build & Test
+## Build & Verify
 
 ```bash
-npm run build:web
-npm run build:portal
-npm run typecheck:api
-npm run test:api
+npm run build
+npm run typecheck
+npm run lint
+npm test
 ```
 
-Portal docs search is indexed with Pagefind via the `postbuild` script.
+Docs search is indexed with Pagefind via the `postbuild` script.
 
-## Deploy / DNS
+## Deploy (Single Vercel Project)
 
-Deploy **three** Vercel (or similar) projects from this repo:
+Deploy **one** Vercel project from the repository root (`/`):
 
-1. **web** → root directory `apps/web` → attach `fenna.tech` (+ `www` if desired)
-2. **portal** → root directory `apps/portal` → attach `apps.fenna.tech`
-3. **api** → root directory `apps/api` → attach `api.fenna.tech` (see `apps/api/README.md` for env vars and migrations)
+1. Set **Root Directory** to `.` (default) in Vercel Project Settings.
+2. Add environment variables in Vercel: `DATABASE_URL` and optionally `GOOGLE_GEOCODING_KEY`, `GOOGLE_CLIENT_IDS`, `MICROSOFT_CLIENT_IDS`.
+3. Attach `fenna.tech` (and optionally `apps.fenna.tech` / `api.fenna.tech` for backward-compatible redirects/rewrites) under **Project → Domains**.
 
-Point DNS accordingly (A/CNAME records to each deployment). No middleware subdomain rewrite is required.
+### One-time move from the old portal DB
 
-### Lockfile note
-
-Only the **root** `package-lock.json` should exist — no per-app lockfiles. Tailwind 4 pulls native binaries (`lightningcss`, `@tailwindcss/oxide`), and the lockfile must record every platform variant or Linux CI builds fail with `Cannot find module '../lightningcss.linux-x64-gnu.node'`.
-
-If that happens, regenerate from a clean slate rather than hand-editing:
+`scripts/migrate-from-portal.ts` copies groups, memberships, places, events, and day sheets from the old portal's Postgres into the `nmd` schema (read-only on the source DB):
 
 ```bash
-rm -rf node_modules apps/*/node_modules package-lock.json
-npm install
-rg -o '"node_modules/lightningcss-linux-x64-gnu"' package-lock.json  # must match
+export OLD_DATABASE_URL=...
+export DATABASE_URL=...
+
+npm run migrate:portal -- --inspect
+npm run migrate:portal
+npm run migrate:portal -- --apply --geocode
 ```
 
 ## Stack
 
 - Next.js 16 (App Router) + TypeScript
+- Hono + Postgres (`postgres.js`) for `/api/*`
 - Tailwind CSS 4
 - Framer Motion + Lucide icons
-- Nextra 4.5 docs theme + Pagefind search (`apps/portal`)
+- Nextra 4.5 docs theme + Pagefind search (`/apps/upload/docs`)
 
-> Nextra is **exact-pinned to 4.5.1** (not `^4.5.1`). Version 4.6.x breaks docs prerender under Zod 4.4 (`Layout` children validation). A root `overrides` entry keeps installs honest on Vercel. Bump when a fixed Nextra release ships.
-
-## Content
-
-Friendly upload portal docs live in `apps/portal/content/`. Edit the MDX files and the sidebar order in `_meta.js`.
+> Nextra is **exact-pinned to 4.5.1** (not `^4.5.1`). Version 4.6.x breaks docs prerender under Zod 4.4 (`Layout` children validation). A root `overrides` entry keeps installs honest on Vercel.
 
 ## Brand
 
-The mark is a lowercase **f** whose terminal unfurls like a fern fiddlehead — a nod to *fenna* and the green fauna palette. It's monoline, so it stays legible down to 16px.
-
-| Colour | Hex |
-| --- | --- |
-| Forest | `#1F3D2B` |
-| Moss | `#5F8F6B` |
-| Cream | `#F4F1EA` |
-
-Master vectors live in `brand/`. Every derived asset is generated from one path definition:
+The mark is a lowercase **f** whose terminal unfurls like a fern fiddlehead — a nod to *fenna* and the green fauna palette. Master vectors live in `brand/`. Regenerate derived assets with:
 
 ```bash
 node scripts/generate-brand.mjs
 ```
-
-That writes, for each app:
-
-| Asset | Location |
-| --- | --- |
-| `favicon.ico` (16/32/48) | `src/app/` |
-| `icon.svg` | `src/app/` |
-| `apple-icon.png` (180) | `src/app/` |
-| `opengraph-image.png` (1200×630) | `src/app/` |
-| PWA + maskable icons | `public/` |
-
-Next.js picks these up automatically via file conventions; `app/manifest.ts` wires the PWA icons. In React, use `<LogoMark />` / `<LogoTile />` from `src/components/logo.tsx` — it inherits `currentColor`.
-
-If you change the mark, update both `scripts/generate-brand.mjs` and the two `logo.tsx` components, then re-run the generator.

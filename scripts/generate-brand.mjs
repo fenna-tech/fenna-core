@@ -75,23 +75,12 @@ function ogSvg({ title, tagline }) {
 
 const APPS = [
   {
-    dir: "apps/web",
+    dir: ".",
     name: "fenna.tech",
     shortName: "fenna",
     description:
       "Thoughtful software for people who care for people. Built with calm design and practical purpose.",
     og: { title: "fenna.tech", tagline: "Quiet tools for real-world care." },
-  },
-  {
-    dir: "apps/portal",
-    name: "fenna.tech apps",
-    shortName: "fenna apps",
-    description:
-      "Software from fenna.tech — practical tools for clinics, caregivers, and the people they support.",
-    og: {
-      title: "apps.fenna.tech",
-      tagline: "Software we've grown — starting with DDAGMA.",
-    },
   },
 ];
 

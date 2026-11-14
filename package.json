@@ -1,23 +1,50 @@
 {
   "name": "fenna-tech",
+  "version": "0.1.0",
   "private": true,
-  "workspaces": [
-    "apps/*"
-  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev:web": "npm run dev -w web",
-    "dev:portal": "npm run dev -w portal",
-    "dev:api": "npm run dev -w fenna-api",
-    "build": "npm run build -w web && npm run build -w portal",
-    "build:web": "npm run build -w web",
-    "build:portal": "npm run build -w portal",
-    "lint": "npm run lint -w web && npm run lint -w portal",
-    "typecheck:api": "npm run typecheck -w fenna-api",
-    "test:api": "npm run test -w fenna-api"
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "pagefind --site .next/server/app --output-path public/_pagefind",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "migrate": "tsx scripts/migrate.ts",
+    "migrate:portal": "tsx scripts/migrate-from-portal.ts"
+  },
+  "dependencies": {
+    "framer-motion": "^12.43.0",
+    "hono": "^4.13.13",
+    "jose": "^6.2.13",
+    "lucide-react": "^1.28.0",
+    "next": "16.3.0",
+    "next-themes": "^0.4.6",
+    "nextra": "4.5.1",
+    "nextra-theme-docs": "4.5.1",
+    "postgres": "^3.4.9",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.5.11",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.0",
+    "pagefind": "^1.5.2",
     "png-to-ico": "^3.0.2",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.0.5"
   },
   "overrides": {
     "nextra": "4.5.1",
