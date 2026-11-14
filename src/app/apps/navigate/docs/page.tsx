@@ -5,11 +5,11 @@ import { NavigateAppLogo } from "@/components/navigate-logo";
 import { NavigateChrome } from "@/components/navigate-chrome";
 
 export const metadata: Metadata = {
-  title: "NavigateMyDay",
+  title: "NavigateMyDay · fenna.tech",
   description:
     "NavigateMyDay is an iOS app that turns calendar events and saved places into one-tap directions. Connect Apple Calendar or Google Calendar, pin your go-to places, and leave when it’s time.",
   openGraph: {
-    title: "NavigateMyDay",
+    title: "NavigateMyDay · fenna.tech",
     description:
       "Your calendar stops and go-to places, ready for one-tap directions.",
     url: "https://fenna.tech/apps/navigate/docs",
@@ -20,36 +20,40 @@ export const metadata: Metadata = {
 export default function NavigateDocsPage() {
   return (
     <NavigateChrome active="docs">
-      {/* Brand identity — kept plain for Google OAuth brand verification */}
-      <section className="mx-auto w-full max-w-3xl px-6 py-14 md:px-10 md:py-16">
+      {/* Brand identity — strictly preserved for Google OAuth brand verification */}
+      <section className="mx-auto w-full max-w-3xl px-6 py-12 sm:py-16 md:px-10">
         <div className="flex flex-col items-start gap-6">
           <NavigateAppLogo />
 
-          <div>
-            <h1 className="font-[family-name:var(--font-display)] text-4xl leading-tight text-ink md:text-5xl">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]" aria-hidden="true" />
+              iOS Public Beta · TestFlight
+            </div>
+            <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
               NavigateMyDay
             </h1>
-            <p className="mt-2 text-sm text-ink-soft">
+            <p className="text-sm text-[var(--color-text-secondary)]">
               Published by{" "}
               <Link
                 href="/"
-                className="font-medium text-forest underline-offset-2 hover:underline"
+                className="font-medium text-[var(--color-accent-text)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-xs"
               >
                 fenna.tech
               </Link>
               {" · "}
               <a
                 href="mailto:support@fenna.tech"
-                className="font-medium text-forest underline-offset-2 hover:underline"
+                className="font-medium text-[var(--color-accent-text)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-xs"
               >
                 support@fenna.tech
               </a>
             </p>
           </div>
 
-          <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-ink-soft">
+          <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
             <p>
-              <strong className="text-ink">NavigateMyDay</strong> is an iOS app
+              <strong className="text-[var(--color-text-primary)]">NavigateMyDay</strong> is an iOS app
               that helps you get to your next stop without hunting for
               addresses. It shows today’s calendar events that have locations,
               lets you save and pin the places you visit often, and opens
@@ -57,8 +61,8 @@ export default function NavigateDocsPage() {
             </p>
             <p>
               You can connect{" "}
-              <strong className="text-ink">Apple Calendar</strong> or{" "}
-              <strong className="text-ink">Google Calendar</strong> so upcoming
+              <strong className="text-[var(--color-text-primary)]">Apple Calendar</strong> or{" "}
+              <strong className="text-[var(--color-text-primary)]">Google Calendar</strong> so upcoming
               appointments appear on your dashboard. Saved places live on your
               device. When it’s time to leave, tap an event or a place to
               navigate.
@@ -68,58 +72,59 @@ export default function NavigateDocsPage() {
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href="/apps/navigate/privacy"
-              className="inline-flex items-center rounded-full border border-forest/20 bg-card px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-mist/60"
+              className="btn-press inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-primary)] shadow-2xs hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] transition-[background-color,border-color,transform] duration-150"
             >
               Privacy Policy
             </Link>
             <Link
               href="/apps/navigate/terms"
-              className="inline-flex items-center rounded-full border border-forest/20 bg-card px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-mist/60"
+              className="btn-press inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-primary)] shadow-2xs hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] transition-[background-color,border-color,transform] duration-150"
             >
               Terms of Service
             </Link>
           </div>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
+          <div className="max-w-2xl rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] p-4 text-xs leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
+            <strong className="font-semibold text-[var(--color-text-primary)]">Google API Disclosure: </strong>
             NavigateMyDay&apos;s use of information received from Google APIs
             will adhere to the{" "}
             <a
               href="https://developers.google.com/terms/api-services-user-data-policy"
-              className="font-medium text-forest underline-offset-2 hover:underline"
+              className="font-medium text-[var(--color-accent-text)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-xs"
               rel="noopener noreferrer"
               target="_blank"
             >
               Google API Services User Data Policy
             </a>
             , including the Limited Use requirements.
-          </p>
+          </div>
         </div>
       </section>
 
-      {/* Product advertising — below the branding / legal identity block */}
-      <section className="border-t border-forest/10 bg-cream-deep/40">
+      {/* Product features & Beta download section */}
+      <section className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/40">
         <div className="mx-auto w-full max-w-3xl px-6 py-14 md:px-10 md:py-16">
-          <p className="text-xs font-semibold tracking-[0.2em] text-moss uppercase">
+          <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
             Beta on iOS
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-ink md:text-3xl">
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-3xl [text-wrap:balance]">
             Your day. One tap from directions.
           </h2>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft">
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
             Calendars tell you when. Maps tell you how. NavigateMyDay bridges
-            the two — so your next stop is already waiting on a calm dashboard.
+            the two—so your next stop is already waiting on a calm dashboard.
           </p>
 
-          <ul className="mt-8 space-y-3 text-sm leading-relaxed text-ink-soft">
+          <ul className="mt-8 space-y-3 text-sm leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
             {[
               "See today’s events with locations, ready to navigate",
               "Pin home, work, school, and other places you revisit",
               "Open turn-by-turn directions without copying addresses",
               "Works with Apple Calendar and Google Calendar",
             ].map((line) => (
-              <li key={line} className="flex gap-3">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-moss" />
-                {line}
+              <li key={line} className="flex items-start gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent-text)]" aria-hidden="true" />
+                <span>{line}</span>
               </li>
             ))}
           </ul>
@@ -127,16 +132,16 @@ export default function NavigateDocsPage() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/apps/navigate/install"
-              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-ink"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-3 text-sm font-semibold text-[var(--color-text-on-accent)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
             >
-              View beta
-              <ArrowRight className="h-4 w-4" />
+              Join iOS TestFlight Beta
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/apps"
-              className="inline-flex items-center rounded-full border border-forest/15 px-5 py-3 text-sm font-medium text-forest transition hover:bg-mist/60"
+              className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
             >
-              Browse other fenna apps
+              Browse all fenna apps
             </Link>
           </div>
         </div>

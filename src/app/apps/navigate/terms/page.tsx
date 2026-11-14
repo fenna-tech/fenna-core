@@ -90,7 +90,7 @@ export default function NavigateMyDayTermsPage() {
       <Section id="safety" title="4. Safety and driving">
         <List>
           <li>
-            <strong className="text-ink">Don’t interact with the app while driving.</strong>{" "}
+            <strong className="text-[var(--color-text-primary)]">Don’t interact with the app while driving.</strong>{" "}
             Set up your trip before you start moving, or ask a passenger.
           </li>
           <li>Always obey traffic laws, road signs, and road conditions.</li>
@@ -128,7 +128,7 @@ export default function NavigateMyDayTermsPage() {
 
       <Section id="assisted-care" title="7. Assisted Care and location groups">
         <p>
-          <strong className="text-ink">Not an emergency or safety service.</strong>{" "}
+          <strong className="text-[var(--color-text-primary)]">Not an emergency or safety service.</strong>{" "}
           The app, including Assisted Care mode, is not a medical, emergency,
           monitoring, location-tracking, or safety service. Don’t rely on it in
           an emergency — call your local emergency services.
@@ -317,21 +317,21 @@ export default function NavigateMyDayTermsPage() {
       <Section id="general" title="18. General terms">
         <List>
           <li>
-            <strong className="text-ink">Severability.</strong> If any part of
+            <strong className="text-[var(--color-text-primary)]">Severability.</strong> If any part of
             these terms is found unenforceable, the rest stays in effect.
           </li>
           <li>
-            <strong className="text-ink">Entire agreement.</strong> These terms
+            <strong className="text-[var(--color-text-primary)]">Entire agreement.</strong> These terms
             and our Privacy Policy are the entire agreement between you and us
             about the app.
           </li>
           <li>
-            <strong className="text-ink">No waiver.</strong> If we don’t
+            <strong className="text-[var(--color-text-primary)]">No waiver.</strong> If we don’t
             enforce a term, that doesn’t mean we give up the right to enforce
             it later.
           </li>
           <li>
-            <strong className="text-ink">Assignment.</strong> You may not
+            <strong className="text-[var(--color-text-primary)]">Assignment.</strong> You may not
             transfer these terms. We may transfer them as part of a merger,
             acquisition, or sale of assets.
           </li>
