@@ -28,7 +28,7 @@ export function SiteFooter() {
         {/* Link Columns */}
         <nav
           aria-label="Footer navigation"
-          className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:col-span-7"
+          className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4 md:col-span-7"
         >
           <div className="space-y-2.5">
             <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
@@ -53,7 +53,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/apps/navigate/docs"
+                  href="/apps/navigate"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
                   NavigateMyDay
@@ -104,7 +104,7 @@ export function SiteFooter() {
 
           <div className="space-y-2.5">
             <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
-              Company
+              Legal
             </p>
             <ul className="space-y-1 text-[var(--color-text-secondary)]">
               <li>
@@ -112,9 +112,33 @@ export function SiteFooter() {
                   href="/apps/navigate/privacy"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
-                  Privacy policy
+                  NavigateMyDay Privacy
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/apps/navigate/terms"
+                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                >
+                  NavigateMyDay Terms
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/apps/upload/docs/for-organizations"
+                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                >
+                  Custody &amp; Security
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+              Company
+            </p>
+            <ul className="space-y-1 text-[var(--color-text-secondary)]">
               <li>
                 <a
                   href="mailto:support@fenna.tech"

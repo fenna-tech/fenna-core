@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavigateIcon } from "@/components/navigate-logo";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -7,7 +8,7 @@ export function NavigateChrome({
   active,
 }: {
   children: React.ReactNode;
-  active?: "docs" | "privacy" | "tos";
+  active?: "overview" | "docs" | "privacy" | "tos";
 }) {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
@@ -19,12 +20,22 @@ export function NavigateChrome({
         className="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 backdrop-blur-sm"
       >
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-1.5 px-6 py-2.5 text-xs sm:text-sm md:px-10">
-          <NavLink href="/apps/navigate/docs" active={active === "docs"}>
-            NavigateMyDay
-          </NavLink>
-          <span className="px-1 text-[var(--color-text-muted)]" aria-hidden="true">
+          <Link
+            href="/apps/navigate"
+            className="mr-1 inline-flex min-h-11 items-center gap-2 rounded-full pr-2 font-semibold tracking-tight text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+          >
+            <NavigateIcon size={22} />
+            <span>NavigateMyDay</span>
+          </Link>
+          <span className="px-0.5 text-[var(--color-text-muted)]" aria-hidden="true">
             ·
           </span>
+          <NavLink href="/apps/navigate" active={active === "overview"}>
+            Overview
+          </NavLink>
+          <NavLink href="/apps/navigate/docs" active={active === "docs"}>
+            Guide
+          </NavLink>
           <NavLink href="/apps/navigate/privacy" active={active === "privacy"}>
             Privacy
           </NavLink>

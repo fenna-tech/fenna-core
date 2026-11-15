@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Navigation, UploadCloud, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, UploadCloud, Check } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { NavigateIcon } from "@/components/navigate-logo";
 
 export const metadata: Metadata = {
   title: "Software Suite & Catalog",
@@ -50,19 +51,23 @@ const apps = [
     isBeta: true,
     primaryAction: {
       label: "Explore NavigateMyDay",
-      href: "/apps/navigate/docs",
+      href: "/apps/navigate",
     },
     secondaryAction: {
       label: "Join iOS TestFlight Beta",
       href: "/apps/navigate/install",
       isExternal: true,
     },
+    guideAction: {
+      label: "Read NavigateMyDay guide",
+      href: "/apps/navigate/docs",
+    },
     highlights: [
       "Instant turn-by-turn routing with Apple Maps and Google Maps handoff",
       "Delta-synced place groups with role-based member permissions",
       "Strict data privacy: no background tracking or persistent location surveillance",
     ],
-    icon: Navigation,
+    icon: null,
   },
 ];
 
@@ -100,9 +105,13 @@ export default function AppsCatalogPage() {
                   {/* Top Bar: Icon + Title + Status Badge */}
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] text-[var(--color-text-primary)]">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
-                      </div>
+                      {app.slug === "navigate" ? (
+                        <NavigateIcon size={48} className="shrink-0" />
+                      ) : (
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] text-[var(--color-text-primary)]">
+                          {Icon && <Icon className="h-6 w-6" aria-hidden="true" />}
+                        </div>
+                      )}
                       <div className="space-y-0.5">
                         <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--color-text-primary)] md:text-3xl">
                           {app.name}
@@ -180,6 +189,15 @@ export default function AppsCatalogPage() {
                         className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-subtle)] hover:border-[var(--color-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                       >
                         {app.secondaryAction.label}
+                      </Link>
+                    )}
+
+                    {"guideAction" in app && app.guideAction && (
+                      <Link
+                        href={app.guideAction.href}
+                        className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                      >
+                        {app.guideAction.label}
                       </Link>
                     )}
                   </div>
