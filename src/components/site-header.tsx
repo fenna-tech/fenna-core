@@ -12,7 +12,7 @@ export interface SiteHeaderProps {
 
 const NAV_ITEMS = [
   { key: "home", label: "Overview", href: "/" },
-  { key: "apps", label: "All apps", href: "/apps" },
+  { key: "apps", label: "Products", href: "/apps" },
   { key: "upload", label: "Upload Portal", href: "/apps/upload" },
   { key: "navigate", label: "NavigateMyDay", href: "/apps/navigate/docs" },
   { key: "install", label: "Install", href: "/apps/install" },
@@ -33,7 +33,7 @@ export function SiteHeader({ active }: SiteHeaderProps) {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-page)]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-page)]/90 backdrop-blur-md">
       {/* WCAG 2.4.1 Bypass Blocks: First focusable element in DOM */}
       <a
         href="#main-content"
@@ -42,7 +42,7 @@ export function SiteHeader({ active }: SiteHeaderProps) {
         Skip to content
       </a>
 
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-3 md:px-10">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-3 md:px-10">
         {/* Brand Lockup: ALWAYS links to / on every route and viewport */}
         <Link
           href="/"
@@ -50,14 +50,9 @@ export function SiteHeader({ active }: SiteHeaderProps) {
           aria-label="fenna.tech home"
         >
           <LogoTile />
-          <div className="leading-tight">
-            <p className="text-sm font-semibold text-[var(--color-text-primary)]">
-              fenna.tech
-            </p>
-            <p className="text-[11px] font-medium tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
-              Care software
-            </p>
-          </div>
+          <span className="text-sm font-semibold tracking-tight text-[var(--color-text-primary)]">
+            fenna.tech
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -72,20 +67,28 @@ export function SiteHeader({ active }: SiteHeaderProps) {
                 key={item.key}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-full px-3 py-1.5 transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] ${
+                className={`rounded-full px-3.5 py-1.5 transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] ${
                   isActive
-                    ? "bg-[var(--color-accent-subtle)] font-medium text-[var(--color-accent-text)]"
-                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)]"
+                    ? "bg-[var(--color-bg-subtle)] font-medium text-[var(--color-text-primary)]"
+                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]/70 hover:text-[var(--color-text-primary)]"
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
-          <div className="ml-1 pl-1 border-l border-[var(--color-border-subtle)]">
-            <ThemeToggle />
-          </div>
         </nav>
+
+        {/* Desktop Right Action Cluster */}
+        <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
+          <Link
+            href="/apps"
+            className="inline-flex min-h-9 items-center rounded-full bg-[var(--color-cta-primary-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--color-cta-primary-text)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-cta-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+          >
+            Explore suite
+          </Link>
+        </div>
 
         {/* Mobile Action Controls: ThemeToggle + Mobile Menu Button */}
         <div className="flex items-center gap-1 md:hidden">
@@ -125,14 +128,14 @@ export function SiteHeader({ active }: SiteHeaderProps) {
                     aria-current={isActive ? "page" : undefined}
                     className={`flex min-h-11 items-center justify-between rounded-xl px-4 py-2.5 text-sm transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] ${
                       isActive
-                        ? "bg-[var(--color-accent-subtle)] font-medium text-[var(--color-accent-text)]"
+                        ? "bg-[var(--color-bg-subtle)] font-medium text-[var(--color-text-primary)]"
                         : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)]"
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
                       <span
-                        className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-text)]"
+                        className="h-1.5 w-1.5 rounded-full bg-[var(--color-text-primary)]"
                         aria-hidden="true"
                       />
                     )}

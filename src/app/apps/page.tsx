@@ -71,10 +71,10 @@ export default function AppsCatalogPage() {
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
       <SiteHeader active="apps" />
 
-      <main id="main-content" className="mx-auto w-full max-w-5xl flex-1 px-6 py-12 md:px-10 md:py-16">
+      <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 md:px-10 md:py-16">
         {/* Catalog Header */}
         <div className="max-w-2xl">
-          <p className="mb-2 text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
+          <p className="mb-2 text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
             fenna.tech / software catalog
           </p>
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
@@ -100,7 +100,7 @@ export default function AppsCatalogPage() {
                   {/* Top Bar: Icon + Title + Status Badge */}
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)]">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] text-[var(--color-text-primary)]">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </div>
                       <div className="space-y-0.5">
@@ -158,7 +158,7 @@ export default function AppsCatalogPage() {
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Link
                       href={app.primaryAction.href}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-on-accent)] transition hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-cta-primary-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--color-cta-primary-text)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-cta-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
                     >
                       {app.primaryAction.label}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -192,17 +192,17 @@ export default function AppsCatalogPage() {
             );
           })}
 
-          {/* Permanent Dark-Canopy Organization Spotlight Card */}
-          <div className="rounded-[28px] border border-fern-800 bg-[var(--color-bg-spotlight)] p-6 text-[var(--color-text-on-spotlight)] shadow-[var(--shadow-raised)] sm:p-8 dark:border-stone-800">
+          {/* Neutral Obsidian Organization Spotlight Card */}
+          <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-spotlight)] p-6 text-[var(--color-text-on-spotlight)] shadow-[var(--shadow-raised)] sm:p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl space-y-2">
-                <span className="text-xs font-semibold tracking-[0.05em] uppercase text-fern-300">
+                <span className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--stone-300)]">
                   Tailored deployments
                 </span>
                 <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium sm:text-3xl [text-wrap:balance]">
                   Need a tailored portal or routing workflow for your organization?
                 </h2>
-                <p className="text-sm leading-[1.6] text-stone-200 sm:text-base [text-wrap:pretty]">
+                <p className="text-sm leading-[1.6] text-[var(--stone-200)] sm:text-base [text-wrap:pretty]">
                   We adapt our proven clinical intake and mobile routing engines to your storage
                   infrastructure, branding, naming conventions, and staff authentication requirements.
                 </p>
@@ -211,13 +211,13 @@ export default function AppsCatalogPage() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <a
                   href="mailto:support@fenna.tech"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fern-200 px-5 py-3 text-sm font-semibold text-stone-950 transition hover:bg-fern-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--stone-50)] px-5 py-3 text-sm font-semibold text-[var(--stone-950)] transition-[background-color,transform] duration-150 hover:bg-[var(--stone-200)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
                 >
                   Email support@fenna.tech
                 </a>
                 <Link
                   href="/apps/upload/docs/for-organizations"
-                  className="inline-flex min-h-11 items-center rounded-full border border-fern-700/60 bg-fern-950/40 px-4 py-2.5 text-sm font-medium text-fern-200 transition hover:bg-fern-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+                  className="inline-flex min-h-11 items-center rounded-full border border-[var(--stone-700)] bg-[var(--stone-900)] px-4 py-2.5 text-sm font-medium text-[var(--stone-200)] transition-[background-color,color,transform] duration-150 hover:bg-[var(--stone-800)] hover:text-[var(--stone-50)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                 >
                   See organization guide
                 </Link>

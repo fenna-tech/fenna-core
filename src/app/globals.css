@@ -5,36 +5,43 @@
 
 :root {
   /* ==========================================================================
-     TIER 1 PRIMITIVES (OKLCH Nature-Tone System)
+     TIER 1 PRIMITIVES (v3 Warm Neutral Stone + Restrained Botanical Fern)
      ========================================================================== */
 
-  /* Neutral Stone Ramp (warm alabaster to deep forest-humus) */
-  --stone-25: #fcfaf6;  /* oklch(98.6% 0.006 92) - Light elevated card surface */
-  --stone-50: #f5f2eb;  /* oklch(96.2% 0.010 90) - Light page bg / Dark primary ink */
-  --stone-100: #eae6dc; /* oklch(92.4% 0.014 88) - Light subtle section / sunken well */
-  --stone-200: #d7d7cb; /* oklch(87.5% 0.016 105) - Light subtle border / Dark secondary body */
-  --stone-300: #b6bdb2; /* oklch(79.0% 0.018 135) - Light control border / Dark muted text */
-  --stone-400: #8a968b; /* oklch(66.0% 0.022 148) - Disabled / placeholder text */
-  --stone-500: #647367; /* oklch(54.0% 0.026 152) - Light muted text (4.81:1 on stone-25) */
-  --stone-600: #45564a; /* oklch(43.5% 0.030 154) - Light secondary body text (7.51:1 AAA on stone-25) */
-  --stone-700: #2c3c32; /* oklch(34.0% 0.028 155) - Dark control border */
-  --stone-800: #1e2b22; /* oklch(27.5% 0.025 155) - Dark raised hover surface / subtle border */
-  --stone-850: #16211a; /* oklch(23.5% 0.022 155) - Dark elevated card surface (ΔL = +0.060 above 950) */
-  --stone-900: #101a13; /* oklch(20.5% 0.019 155) - Dark subtle section / sunken well */
-  --stone-950: #0b130d; /* oklch(17.5% 0.016 155) - Light primary ink / Dark page bg */
+  /* Neutral Warm Stone Ramp (Claude/Cursor-inspired warm paper -> obsidian, no green wash) */
+  --stone-25: #fefdfc;  /* oklch(99.4% 0.002 90) - Light elevated card surface */
+  --stone-50: #faf8f5;  /* oklch(98.0% 0.005 92) - Light page bg / Dark primary ink */
+  --stone-100: #efeee9; /* oklch(94.8% 0.007 90) - Light subtle section / sunken well */
+  --stone-200: #e0ddd7; /* oklch(89.8% 0.009 88) - Light subtle border / Dark secondary body */
+  --stone-300: #c2bfb8; /* oklch(80.5% 0.010 86) - Light control border / Dark muted text */
+  --stone-400: #96938e; /* oklch(66.5% 0.009 85) - Disabled / placeholder text */
+  --stone-500: #6e6b66; /* oklch(53.0% 0.009 85) - Light muted text (5.22:1 AA on stone-25) */
+  --stone-600: #524f4b; /* oklch(43.0% 0.008 85) - Light secondary body text (7.68:1 AAA on stone-50) */
+  --stone-700: #3d3c38; /* oklch(35.5% 0.007 85) - Dark control border */
+  --stone-800: #2b2a27; /* oklch(28.5% 0.005 85) - Dark raised hover surface / subtle border */
+  --stone-850: #21201e; /* oklch(24.5% 0.004 85) - Dark elevated card surface */
+  --stone-900: #1a1917; /* oklch(21.2% 0.004 85) - Dark subtle section / sunken well */
+  --stone-950: #131311; /* oklch(18.5% 0.003 85) - Light primary ink / Dark page bg */
 
-  /* Botanical Fern Accent Ramp (constant hue 153°, cusp at 500) */
-  --fern-50: #e8f4ea;   /* oklch(95.5% 0.018 153) - Subtle botanical wash */
-  --fern-100: #d4ead9;  /* oklch(91.5% 0.032 153) - Light accent pill & active nav bg */
-  --fern-200: #baddc3;  /* oklch(86.5% 0.052 153) - Light accent border / Dark primary CTA solid */
-  --fern-300: #90c9a0;  /* oklch(78.5% 0.082 153) - Dark accent text, links & focus ring */
-  --fern-400: #66b07e;  /* oklch(69.5% 0.105 153) - Decorative botanical graphic stroke */
-  --fern-500: #43915f;  /* oklch(59.5% 0.110 153) - Mid-ramp chroma cusp */
-  --fern-600: #2d7246;  /* oklch(49.5% 0.098 153) - Light accent text, overlines & links (5.21:1 AA) */
-  --fern-700: #205734;  /* oklch(41.0% 0.082 153) - Light primary CTA hover fill */
-  --fern-800: #184026;  /* oklch(33.5% 0.064 153) - Light primary CTA solid fill (Fenna Forest anchor) */
-  --fern-900: #112c1a;  /* oklch(26.5% 0.046 153) - Dark canopy spotlight surface */
-  --fern-950: #0b1b10;  /* oklch(20.5% 0.032 153) - Deepest botanical shadow */
+  /* Restrained Botanical Fern Accent Ramp (constant hue 153°, toned-down chroma) */
+  --fern-50: #edf5ef;   /* oklch(96.2% 0.012 153) - Subtle botanical wash */
+  --fern-100: #dcebdf;  /* oklch(92.5% 0.022 153) - Light accent pill bg */
+  --fern-200: #c3dcc9;  /* oklch(87.0% 0.036 153) - Light accent border */
+  --fern-300: #9ec8aa;  /* oklch(79.5% 0.062 153) - Dark accent text, links & focus ring */
+  --fern-400: #7aac88;  /* oklch(70.0% 0.075 153) - Decorative botanical graphic stroke */
+  --fern-500: #598e69;  /* oklch(60.0% 0.080 153) - Mid-ramp chroma cusp */
+  --fern-600: #3c6f4c;  /* oklch(49.5% 0.078 153) - Light accent text & links (5.55:1 AA) */
+  --fern-700: #2c5539;  /* oklch(41.0% 0.065 153) - Light accent solid fill (6.89:1 on fern-100) */
+  --fern-800: #213e2a;  /* oklch(33.5% 0.050 153) - Deep botanical anchor */
+  --fern-900: #172a1d;  /* oklch(26.5% 0.035 153) - Dark subtle accent surface */
+  --fern-950: #0e1a12;  /* oklch(20.5% 0.024 153) - Deepest botanical shadow */
+
+  /* Secondary Warm Terracotta Accent (Hue 40°-44° - >110° from fern, >12° from clay) */
+  --terra-100: #fce8e0; /* oklch(94.5% 0.025 44) - Light warm accent pill */
+  --terra-300: #f3aa8d; /* oklch(80.0% 0.095 42) - Dark warm accent text */
+  --terra-600: #ad5434; /* oklch(55.0% 0.125 40) - Mid warm accent */
+  --terra-700: #8c3d22; /* oklch(46.0% 0.115 39) - Light warm accent text (7.06:1 AAA on stone-50) */
+  --terra-900: #361e14; /* oklch(26.5% 0.042 42) - Dark warm accent subtle bg */
 
   /* Status / Secondary Ramps (Hue separated >= 15° from 153°) */
   /* Warm Ochre (Hue 72°-78° - warnings & beta badges) */
@@ -58,7 +65,7 @@
   --color-bg-surface: var(--stone-25);
   --color-bg-surface-hover: var(--stone-100);
   --color-bg-sunken: var(--stone-100);
-  --color-bg-spotlight: var(--fern-900);
+  --color-bg-spotlight: var(--stone-950);
 
   --color-text-primary: var(--stone-950);
   --color-text-secondary: var(--stone-600);
@@ -72,11 +79,21 @@
   --color-border-focus: var(--fern-600);
   --color-separator: var(--stone-200);
 
+  /* Primary CTA: Neutral high-contrast ink (Claude / Cohere / Programa pattern) */
+  --color-cta-primary-bg: var(--stone-950);
+  --color-cta-primary-hover: var(--stone-800);
+  --color-cta-primary-text: var(--stone-25);
+
+  /* Restrained Botanical Brand Accent (10% surgical emphasis) */
   --color-accent-subtle: var(--fern-100);
   --color-accent-border: var(--fern-200);
-  --color-accent-solid: var(--fern-800);
-  --color-accent-solid-hover: var(--fern-700);
+  --color-accent-solid: var(--fern-700);
+  --color-accent-solid-hover: var(--fern-800);
   --color-accent-text: var(--fern-600);
+
+  /* Secondary Warm Terracotta Accent */
+  --color-terra-subtle: var(--terra-100);
+  --color-terra-text: var(--terra-700);
 
   --color-warning-subtle: var(--ochre-100);
   --color-warning-text: var(--ochre-700);
@@ -85,6 +102,10 @@
   --color-danger-solid: var(--clay-600);
   --color-danger-text: var(--clay-700);
 
+  /* Neutral Layered Elevation Shadows */
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.04), 0 4px 12px oklch(0 0 0 / 0.03);
+  --shadow-raised: 0 2px 6px oklch(0 0 0 / 0.05), 0 12px 28px oklch(0 0 0 / 0.06);
+
   /* ==========================================================================
      BACKWARD-COMPATIBLE LEGACY ALIASES (Light Mode)
      ========================================================================== */
@@ -92,24 +113,18 @@
   --cream-deep: var(--stone-100);
   --ink: var(--stone-950);
   --ink-soft: var(--stone-600);
-  --moss: var(--fern-600); /* Maps to fern-600 (#2d7246) so legacy text-moss passes 5.21:1 AA */
+  --moss: var(--fern-600);
   --leaf: var(--fern-500);
   --forest: var(--fern-800);
   --mist: var(--stone-200);
   --glow: var(--fern-200);
   --card: var(--stone-25);
 
-  /* Tints for the soft background blooms behind the hero */
-  --bloom-leaf: rgba(67, 145, 95, 0.25);
-  --bloom-moss: rgba(45, 114, 70, 0.18);
-  --bloom-mist: rgba(215, 215, 203, 0.8);
+  --bloom-leaf: rgba(89, 142, 105, 0.08);
+  --bloom-moss: rgba(60, 111, 76, 0.06);
+  --bloom-mist: rgba(224, 221, 215, 0.4);
 
-  --hero-glow: radial-gradient(
-      circle at 85% 10%,
-      rgba(102, 176, 126, 0.22),
-      transparent 45%
-    ),
-    radial-gradient(circle at 10% 80%, rgba(212, 234, 217, 0.7), transparent 40%);
+  --hero-glow: none;
 }
 
 .dark {
@@ -121,7 +136,7 @@
   --color-bg-surface: var(--stone-850);
   --color-bg-surface-hover: var(--stone-800);
   --color-bg-sunken: var(--stone-900);
-  --color-bg-spotlight: var(--fern-950);
+  --color-bg-spotlight: var(--stone-850);
 
   --color-text-primary: var(--stone-50);
   --color-text-secondary: var(--stone-200);
@@ -135,11 +150,21 @@
   --color-border-focus: var(--fern-300);
   --color-separator: var(--stone-800);
 
+  /* Primary CTA: Crisp light alabaster on obsidian */
+  --color-cta-primary-bg: var(--stone-50);
+  --color-cta-primary-hover: var(--stone-200);
+  --color-cta-primary-text: var(--stone-950);
+
+  /* Restrained Botanical Brand Accent */
   --color-accent-subtle: var(--fern-900);
   --color-accent-border: var(--fern-700);
-  --color-accent-solid: var(--fern-200);
-  --color-accent-solid-hover: var(--fern-300);
+  --color-accent-solid: var(--fern-300);
+  --color-accent-solid-hover: var(--fern-200);
   --color-accent-text: var(--fern-300);
+
+  /* Secondary Warm Terracotta Accent */
+  --color-terra-subtle: var(--terra-900);
+  --color-terra-text: var(--terra-300);
 
   --color-warning-subtle: var(--ochre-900);
   --color-warning-text: var(--ochre-300);
@@ -147,6 +172,9 @@
   --color-danger-subtle: var(--clay-900);
   --color-danger-solid: var(--clay-300);
   --color-danger-text: var(--clay-300);
+
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.25), 0 4px 12px oklch(0 0 0 / 0.18);
+  --shadow-raised: 0 4px 10px oklch(0 0 0 / 0.30), 0 16px 32px oklch(0 0 0 / 0.25);
 
   /* ==========================================================================
      BACKWARD-COMPATIBLE LEGACY ALIASES (Dark Mode)
@@ -162,16 +190,11 @@
   --glow: var(--fern-800);
   --card: var(--stone-850);
 
-  --bloom-leaf: rgba(102, 176, 126, 0.16);
-  --bloom-moss: rgba(67, 145, 95, 0.12);
-  --bloom-mist: rgba(22, 33, 26, 0.85);
+  --bloom-leaf: rgba(158, 200, 170, 0.06);
+  --bloom-moss: rgba(89, 142, 105, 0.05);
+  --bloom-mist: rgba(33, 32, 30, 0.5);
 
-  --hero-glow: radial-gradient(
-      circle at 85% 10%,
-      rgba(102, 176, 126, 0.16),
-      transparent 45%
-    ),
-    radial-gradient(circle at 10% 80%, rgba(17, 44, 26, 0.85), transparent 40%);
+  --hero-glow: none;
 
   color-scheme: dark;
 }
@@ -240,6 +263,13 @@
   --color-accent-solid: var(--color-accent-solid);
   --color-accent-solid-hover: var(--color-accent-solid-hover);
   --color-accent-text: var(--color-accent-text);
+
+  --color-cta-primary-bg: var(--color-cta-primary-bg);
+  --color-cta-primary-hover: var(--color-cta-primary-hover);
+  --color-cta-primary-text: var(--color-cta-primary-text);
+
+  --color-terra-subtle: var(--color-terra-subtle);
+  --color-terra-text: var(--color-terra-text);
 
   --color-warning-subtle: var(--color-warning-subtle);
   --color-warning-text: var(--color-warning-text);

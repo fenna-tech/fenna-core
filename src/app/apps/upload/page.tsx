@@ -306,10 +306,8 @@ export default function DdaLandingPage() {
               </div>
             </div>
 
-            {/* Right Column: Permanent Dark-Canopy Spotlight Card (5 cols) */}
-            {/* FIXES v1 BUG: In v1, bg-forest text-cream inverted in dark mode to pale mint (#bfe0c8). */}
-            {/* In UI v2, uses --color-bg-spotlight (--fern-900) so it stays rich canopy green in BOTH Light & Dark mode! */}
-            <div className="lg:col-span-5 rounded-[28px] border border-[var(--fern-800)] bg-[var(--color-bg-spotlight)] p-7 sm:p-8 text-[var(--color-text-on-spotlight)] shadow-sm flex flex-col justify-between">
+            {/* Right Column: Neutral Obsidian Spotlight Card (5 cols) */}
+            <div className="lg:col-span-5 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-spotlight)] p-7 sm:p-8 text-[var(--color-text-on-spotlight)] shadow-[var(--shadow-raised)] flex flex-col justify-between">
               <div>
                 <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[var(--stone-50)] [text-wrap:balance]">
                   Why teams like it
@@ -340,7 +338,7 @@ export default function DdaLandingPage() {
               <div className="pt-8">
                 <Link
                   href="/apps/upload/docs"
-                  className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--fern-200)] px-5 py-3 text-sm font-semibold text-[var(--stone-950)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--stone-50)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+                  className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--stone-50)] px-5 py-3 text-sm font-semibold text-[var(--stone-950)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--stone-200)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                 >
                   Open documentation
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
