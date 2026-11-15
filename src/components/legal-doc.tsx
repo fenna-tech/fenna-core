@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NavigateChrome } from "@/components/navigate-chrome";
+import { UploadChrome } from "@/components/upload-chrome";
 
 export type TocItem = { id: string; title: string };
 
@@ -77,6 +78,7 @@ export function List({ children }: { children: React.ReactNode }) {
 }
 
 export function LegalDoc({
+  product = "navigate",
   active,
   title,
   effectiveDate,
@@ -85,6 +87,7 @@ export function LegalDoc({
   otherDoc,
   children,
 }: {
+  product?: "navigate" | "upload";
   active: "privacy" | "tos";
   title: string;
   effectiveDate: React.ReactNode;
@@ -93,11 +96,15 @@ export function LegalDoc({
   otherDoc: { href: string; title: string };
   children: React.ReactNode;
 }) {
+  const Chrome = product === "upload" ? UploadChrome : NavigateChrome;
+  const productLabel =
+    product === "upload" ? "Secure Upload Portal" : "NavigateMyDay";
+
   return (
-    <NavigateChrome active={active}>
+    <Chrome active={active}>
       <article className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 md:px-10 md:py-16">
         <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
-          NavigateMyDay
+          {productLabel}
         </p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
           {title}
@@ -134,6 +141,6 @@ export function LegalDoc({
           {children}
         </div>
       </article>
-    </NavigateChrome>
+    </Chrome>
   );
 }

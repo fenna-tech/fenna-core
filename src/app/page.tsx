@@ -177,10 +177,10 @@ export default function HomePage() {
                       <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                     </Link>
                     <Link
-                      href="/apps/upload/docs"
+                      href="/apps/upload/privacy"
                       className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                     >
-                      Read Upload documentation
+                      Privacy Policy
                     </Link>
                   </div>
                 </article>
@@ -313,10 +313,10 @@ export default function HomePage() {
                     Email support@fenna.tech
                   </a>
                   <Link
-                    href="/apps/upload/docs/for-organizations"
+                    href="/apps/upload/privacy"
                     className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-xs font-medium text-[var(--stone-200)] underline underline-offset-4 hover:text-[var(--stone-50)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                   >
-                    See organization guide
+                    Privacy Policy
                   </Link>
                 </div>
               </div>

@@ -117,18 +117,18 @@ export default function DdaLandingPage() {
               </p>
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href="/apps/upload/docs"
+                <a
+                  href="mailto:support@fenna.tech"
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-3 text-sm font-semibold text-[var(--color-text-on-accent)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                 >
-                  Read the guide
+                  Build one for your team
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                </a>
                 <Link
-                  href="/apps/upload/docs/for-organizations"
+                  href="/apps/upload/privacy"
                   className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                 >
-                  Build one for your team
+                  Privacy Policy
                 </Link>
               </div>
             </div>
@@ -277,7 +277,7 @@ export default function DdaLandingPage() {
             <div className="lg:col-span-7 space-y-4">
               <div className="space-y-1">
                 <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
-                  Documentation By Role
+                  Built For Care Teams
                 </p>
                 <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-3xl [text-wrap:balance]">
                   Who is this for?
@@ -288,20 +288,14 @@ export default function DdaLandingPage() {
                 <AudienceCard
                   title="Organization leaders"
                   body="See whether a private-link upload portal fits how your team collects files today."
-                  destinationCue="Read leadership overview"
-                  href="/apps/upload/docs/for-organizations"
                 />
                 <AudienceCard
                   title="Operations & program staff"
                   body="Learn the flow in plain language—create a link, someone uploads, the file lands in your storage."
-                  destinationCue="Read staff workflow guide"
-                  href="/apps/upload/docs/how-it-works"
                 />
                 <AudienceCard
                   title="Technical buyers"
                   body="Architecture concepts, API patterns, Azure, Redis, and what to plan for in a deployment."
-                  destinationCue="Read technical architecture"
-                  href="/apps/upload/docs/technical"
                 />
               </div>
             </div>
@@ -337,10 +331,10 @@ export default function DdaLandingPage() {
 
               <div className="pt-8">
                 <Link
-                  href="/apps/upload/docs"
+                  href="/apps/upload/privacy"
                   className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--stone-50)] px-5 py-3 text-sm font-semibold text-[var(--stone-950)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--stone-200)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                 >
-                  Open documentation
+                  Privacy &amp; data handling
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -367,19 +361,19 @@ export default function DdaLandingPage() {
                 tailored to your workflow, branding, and storage.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  href="/apps/upload/docs/for-organizations"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-3 text-sm font-semibold text-[var(--color-text-on-accent)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-                >
-                  How it works for teams
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
                 <a
                   href="mailto:support@fenna.tech"
-                  className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-3 text-sm font-semibold text-[var(--color-text-on-accent)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                 >
                   Email support@fenna.tech
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
+                <Link
+                  href="/apps/upload/privacy"
+                  className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+                >
+                  Privacy Policy
+                </Link>
               </div>
             </div>
           </div>
@@ -400,13 +394,13 @@ export default function DdaLandingPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Link
-                href="/apps/upload/docs/privacy"
+                href="/apps/upload/privacy"
                 className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
               >
                 Privacy
               </Link>
               <Link
-                href="/apps/upload/docs/tos"
+                href="/apps/upload/terms"
                 className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
               >
                 Terms of service
@@ -424,30 +418,18 @@ export default function DdaLandingPage() {
 function AudienceCard({
   title,
   body,
-  destinationCue,
-  href,
 }: {
   title: string;
   body: string;
-  destinationCue: string;
-  href: string;
 }) {
   return (
-    <Link
-      href={href}
-      className="surface-card group block rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 shadow-2xs transition-[border-color,box-shadow,transform] duration-150 hover:border-[var(--color-border)] hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.98]"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-text)] transition-colors">
-          {title}
-        </h3>
-        <span className="text-xs font-semibold text-[var(--color-accent-text)] shrink-0 pt-0.5">
-          {destinationCue} →
-        </span>
-      </div>
+    <div className="surface-card rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 shadow-2xs">
+      <h3 className="font-semibold text-[var(--color-text-primary)]">
+        {title}
+      </h3>
       <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
         {body}
       </p>
-    </Link>
+    </div>
   );
 }

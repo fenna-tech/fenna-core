@@ -68,8 +68,8 @@ export default function ForParentsPage() {
           Questions: ask the clinic that sent your link, or email{" "}
           <a href="mailto:support@fenna.tech">support@fenna.tech</a>. Product
           privacy and terms:{" "}
-          <Link href="/apps/upload/docs/privacy">Privacy</Link> ·{" "}
-          <Link href="/apps/upload/docs/tos">Terms of service</Link>.
+          <Link href="/apps/upload/privacy">Privacy</Link> ·{" "}
+          <Link href="/apps/upload/terms">Terms of service</Link>.
         </p>
       </DdaDocArticle>
     </DdaDocsChrome>
