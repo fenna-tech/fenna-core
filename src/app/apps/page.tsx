@@ -31,8 +31,8 @@ const apps = [
       href: "/apps/upload",
     },
     secondaryAction: {
-      label: "Read Upload documentation",
-      href: "/apps/upload/docs",
+      label: "Privacy & Terms",
+      href: "/apps/upload/privacy",
     },
     highlights: [
       "Currently live at the Developmental Disabilities Association (GMA Portal)",
@@ -234,10 +234,10 @@ export default function AppsCatalogPage() {
                   Email support@fenna.tech
                 </a>
                 <Link
-                  href="/apps/upload/docs/for-organizations"
+                  href="/apps/upload"
                   className="inline-flex min-h-11 items-center rounded-full border border-[var(--stone-700)] bg-[var(--stone-900)] px-4 py-2.5 text-sm font-medium text-[var(--stone-200)] transition-[background-color,color,transform] duration-150 hover:bg-[var(--stone-800)] hover:text-[var(--stone-50)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                 >
-                  See organization guide
+                  Explore Upload Portal
                 </Link>
               </div>
             </div>

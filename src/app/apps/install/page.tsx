@@ -129,7 +129,7 @@ export default function InstallPage() {
                       Secure Upload Portal
                     </h2>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--color-accent-text)]">
-                      Web app · No install required
+                      Private · No public use
                     </span>
                   </div>
                   <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
@@ -150,10 +150,10 @@ export default function InstallPage() {
                 <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
               </Link>
               <Link
-                href="/apps/upload/docs/for-organizations"
+                href="/apps/upload/privacy"
                 className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] sm:text-sm"
               >
-                Organization guide
+                Privacy Policy
               </Link>
             </div>
           </article>

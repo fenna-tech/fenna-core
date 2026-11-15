@@ -16,11 +16,6 @@ const MOBILE_NAV_ITEMS = [
   { key: "apps", label: "All Products", href: "/apps" },
   { key: "upload", label: "Secure Upload Portal", href: "/apps/upload" },
   { key: "navigate", label: "NavigateMyDay", href: "/apps/navigate" },
-  {
-    key: "organizations",
-    label: "For Clinics",
-    href: "/apps/upload/docs/for-organizations",
-  },
   { key: "install", label: "Install", href: "/apps/install" },
 ] as const;
 
@@ -194,18 +189,6 @@ export function SiteHeader({ active }: SiteHeaderProps) {
               </div>
             )}
           </div>
-
-          <Link
-            href="/apps/upload/docs/for-organizations"
-            aria-current={active === "organizations" ? "page" : undefined}
-            className={`rounded-full px-3.5 py-1.5 transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] ${
-              active === "organizations"
-                ? "bg-[var(--color-bg-subtle)] font-medium text-[var(--color-text-primary)]"
-                : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]/70 hover:text-[var(--color-text-primary)]"
-            }`}
-          >
-            For Clinics
-          </Link>
 
           <Link
             href="/apps/install"

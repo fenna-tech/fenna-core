@@ -77,26 +77,26 @@ export function SiteFooter() {
             <ul className="space-y-1 text-[var(--color-text-secondary)]">
               <li>
                 <Link
-                  href="/apps/upload/docs"
+                  href="/apps/navigate"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
-                  Upload Portal docs
+                  NavigateMyDay Overview
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/apps/upload/docs/for-organizations"
+                  href="/apps/upload"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
-                  Organization guide
+                  Upload Portal Overview
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/apps/navigate/docs"
+                  href="/apps/install"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
-                  NavigateMyDay guide
+                  Install Hub
                 </Link>
               </li>
             </ul>
@@ -125,10 +125,18 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/apps/upload/docs/for-organizations"
+                  href="/apps/upload/privacy"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
-                  Custody &amp; Security
+                  Upload Portal Privacy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/apps/upload/terms"
+                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                >
+                  Upload Portal Terms
                 </Link>
               </li>
             </ul>

@@ -33,9 +33,6 @@ export function NavigateChrome({
           <NavLink href="/apps/navigate" active={active === "overview"}>
             Overview
           </NavLink>
-          <NavLink href="/apps/navigate/docs" active={active === "docs"}>
-            Guide
-          </NavLink>
           <NavLink href="/apps/navigate/privacy" active={active === "privacy"}>
             Privacy
           </NavLink>
