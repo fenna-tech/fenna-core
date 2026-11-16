@@ -4,11 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, UploadCloud, X } from "lucide-react";
 import { LogoTile } from "@/components/logo";
+import { KineoIcon } from "@/components/kineo-logo";
 import { NavigateIcon } from "@/components/navigate-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export interface SiteHeaderProps {
-  active?: "home" | "apps" | "upload" | "navigate" | "organizations" | "install";
+  active?:
+    | "home"
+    | "apps"
+    | "upload"
+    | "navigate"
+    | "kineo"
+    | "organizations"
+    | "install";
 }
 
 const MOBILE_NAV_ITEMS = [
@@ -16,6 +24,7 @@ const MOBILE_NAV_ITEMS = [
   { key: "apps", label: "All Products", href: "/apps" },
   { key: "upload", label: "Secure Upload Portal", href: "/apps/upload" },
   { key: "navigate", label: "NavigateMyDay", href: "/apps/navigate" },
+  { key: "kineo", label: "Kineō", href: "/apps/kineo" },
   { key: "install", label: "Install", href: "/apps/install" },
 ] as const;
 
@@ -32,6 +41,12 @@ const PRODUCT_MENU_ITEMS = [
     summary: "One-tap calendar routing for mobile care teams",
     href: "/apps/navigate",
   },
+  {
+    key: "kineo",
+    title: "Kineō",
+    summary: "Simple notes and invoicing for physiotherapists",
+    href: "/apps/kineo",
+  },
 ] as const;
 
 export function SiteHeader({ active }: SiteHeaderProps) {
@@ -41,7 +56,10 @@ export function SiteHeader({ active }: SiteHeaderProps) {
   const productsButtonRef = useRef<HTMLButtonElement>(null);
 
   const isProductsActive =
-    active === "apps" || active === "upload" || active === "navigate";
+    active === "apps" ||
+    active === "upload" ||
+    active === "navigate" ||
+    active === "kineo";
 
   // Close menus on Escape key per WCAG 2.1 / ARIA pattern
   useEffect(() => {
@@ -161,6 +179,8 @@ export function SiteHeader({ active }: SiteHeaderProps) {
                           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[22%] bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)] shadow-xs outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
                             <UploadCloud className="h-4.5 w-4.5" aria-hidden="true" />
                           </span>
+                        ) : item.key === "kineo" ? (
+                          <KineoIcon size={36} />
                         ) : (
                           <NavigateIcon size={36} />
                         )}

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { KineoIcon } from "@/components/kineo-logo";
 import { NavigateIcon } from "@/components/navigate-logo";
 
 export default function HomePage() {
@@ -42,9 +43,10 @@ export default function HomePage() {
                 </h1>
 
                 <p className="max-w-[58ch] text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
-                  fenna.tech builds focused tools for clinics, caregivers, and
-                  field staff—turning fragile email attachments and scattered
-                  daily schedules into reliable one-step routines.
+                  fenna.tech builds focused tools for clinics, caregivers,
+                  field staff, and independent practitioners—turning fragile
+                  email attachments and scattered daily schedules into reliable
+                  one-step routines.
                 </p>
 
                 {/* Primary Neutral Ink CTA + Secondary Bordered Control */}
@@ -116,7 +118,7 @@ export default function HomePage() {
                     Software suite
                   </p>
                   <h2 className="mt-1.5 font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
-                    Two focused products. Zero bloat.
+                    Three focused products. Zero bloat.
                   </h2>
                 </div>
                 <p className="max-w-[46ch] text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
@@ -125,8 +127,8 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* 2-Column Product Bento Grid */}
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {/* Product Bento Grid: 1 / 2 / 3 columns */}
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {/* Product 1: Secure Upload Portal */}
                 <article className="flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border-strong)] sm:p-8">
                   <div className="space-y-5">
@@ -235,6 +237,61 @@ export default function HomePage() {
                       className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                     >
                       Install iOS Beta
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+
+                {/* Product 3: Kineō (spans both columns at md so the 2-col grid has no orphan) */}
+                <article className="flex flex-col md:col-span-2 lg:col-span-1 justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border-strong)] sm:p-8">
+                  <div className="space-y-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <KineoIcon size={44} className="shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
+                        <span
+                          className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
+                          aria-hidden="true"
+                        />
+                        Beta
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[var(--color-text-primary)]">
+                        Kineō
+                      </h3>
+                      <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
+                        Simple notes and invoicing for physiotherapists. Write
+                        visit notes, invoice from your own price list, and keep
+                        working offline on your computer and phone.
+                      </p>
+                    </div>
+
+                    <ul className="space-y-2 border-t border-[var(--color-separator)] pt-4 text-xs text-[var(--color-text-secondary)]">
+                      <li className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-accent-text)]" aria-hidden="true" />
+                        <span>Visit notes and invoices, nothing else in the way</span>
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-accent-text)]" aria-hidden="true" />
+                        <span>Mac, Windows, iPhone and Android, coming soon</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-separator)] pt-5">
+                    <Link
+                      href="/apps/kineo"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] sm:text-sm"
+                    >
+                      Explore Kineō
+                      <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                    </Link>
+                    <a
+                      href="mailto:support@fenna.tech?subject=Kine%C5%8D%20beta"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                    >
+                      Join the beta
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
