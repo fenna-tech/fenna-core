@@ -17,12 +17,12 @@ import { KineoIcon } from "@/components/kineo-logo";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Kineō · fenna.tech",
+    absolute: "kineō · fenna.tech",
   },
   description:
-    "Simple notes and invoicing for physiotherapists. Kineō keeps visit notes and invoices on your computer and phone, works offline and syncs between your devices.",
+    "Simple notes and invoicing for physiotherapists. kineō keeps visit notes and invoices on your computer and phone, works offline and syncs between your devices.",
   openGraph: {
-    title: "Kineō · fenna.tech",
+    title: "kineō · fenna.tech",
     description: "Simple notes and invoicing for physiotherapists.",
     url: "https://fenna.tech/apps/kineo",
     images: [{ url: "/kineo/og.png", width: 1200, height: 630 }],
@@ -45,15 +45,15 @@ const capabilities = [
   {
     icon: WifiOff,
     title: "Works offline",
-    body: "Kineō keeps your notes and invoices on your computer and phone, so it works without a connection and syncs between your devices when you’re back online.",
+    body: "kineō keeps your notes and invoices on your computer and phone, so it works without a connection and syncs between your devices when you’re back online.",
   },
 ];
 
 const privacyPoints = [
   "Your notes and invoices are stored on your own devices first, and sync over an encrypted connection.",
-  "Every record is locked to your account. No one else using Kineō can see or change your patients’ information.",
+  "Every record is locked to your account. No one else using kineō can see or change your patients’ information.",
   "Sign-in is handled by Clerk, which holds your login details only. Patient information never goes to Clerk.",
-  "Kineō never submits insurance claims or sends patient records anywhere on your behalf.",
+  "kineō never submits insurance claims or sends patient records anywhere on your behalf.",
 ];
 
 const platforms = [
@@ -63,7 +63,7 @@ const platforms = [
   { icon: Monitor, name: "Windows", note: "Desktop app for Windows." },
 ];
 
-/** Static, decorative note + invoice mock. Kineō sky is scoped to this visual only. */
+/** Static, decorative note + invoice mock. kineō sky is scoped to this visual only. */
 function KineoPreview() {
   return (
     <div
@@ -220,14 +220,14 @@ export default function KineoOverviewPage() {
           </h2>
           <div className="space-y-4 text-base leading-[1.6] text-[var(--color-text-secondary)] lg:col-span-7 [text-wrap:pretty]">
             <p>
-              Kineō is made for physiotherapists in British Columbia who run
+              kineō is made for physiotherapists in British Columbia who run
               their own practice. It does two things, notes and invoices, and
               keeps everything else out of the way.
             </p>
             <p>
               Home shows who you’re seeing and what needs doing: visits ready to
               invoice, invoices not sent yet and invoices waiting on payment.
-              Your patients handle their own payment and insurance claims; Kineō
+              Your patients handle their own payment and insurance claims; kineō
               keeps a record of what’s been paid for your taxes.
             </p>
             <p>
@@ -288,7 +288,7 @@ export default function KineoOverviewPage() {
               id="kineo-download-heading"
               className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]"
             >
-              Download Kineō
+              Download kineō
             </h2>
             <p className="text-base leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
               Use it on your computer and your phone. Your notes and invoices
@@ -337,7 +337,7 @@ export default function KineoOverviewPage() {
               Join the beta
             </h2>
             <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-              Kineō isn’t in the app stores yet. If you’d like to try it early,
+              kineō isn’t in the app stores yet. If you’d like to try it early,
               email{" "}
               <a
                 href="mailto:support@fenna.tech"

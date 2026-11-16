@@ -77,7 +77,7 @@ export default withNextra({
         destination: "/apps/navigate/terms",
         permanent: true,
       },
-      // Kineō
+      // kineō
       {
         source: "/apps/kineo/tos",
         destination: "/apps/kineo/terms",

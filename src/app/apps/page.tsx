@@ -74,14 +74,14 @@ const apps = [
   },
   {
     slug: "kineo",
-    name: "Kineō",
+    name: "kineō",
     subtitle: "Notes & Invoicing for Solo Physiotherapists",
     description:
       "Simple notes and invoicing for physiotherapists in British Columbia who run their own practice. Write visit notes by typing or dictating, invoice from your own price list, and keep working offline. Everything syncs between your devices.",
     statusBadge: "Beta · Not in app stores yet",
     isBeta: true,
     primaryAction: {
-      label: "Explore Kineō",
+      label: "Explore kineō",
       href: "/apps/kineo",
     },
     secondaryAction: {

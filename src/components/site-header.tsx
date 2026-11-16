@@ -24,7 +24,7 @@ const MOBILE_NAV_ITEMS = [
   { key: "apps", label: "All Products", href: "/apps" },
   { key: "upload", label: "Secure Upload Portal", href: "/apps/upload" },
   { key: "navigate", label: "NavigateMyDay", href: "/apps/navigate" },
-  { key: "kineo", label: "Kineō", href: "/apps/kineo" },
+  { key: "kineo", label: "kineō", href: "/apps/kineo" },
   { key: "install", label: "Install", href: "/apps/install" },
 ] as const;
 
@@ -43,7 +43,7 @@ const PRODUCT_MENU_ITEMS = [
   },
   {
     key: "kineo",
-    title: "Kineō",
+    title: "kineō",
     summary: "Simple notes and invoicing for physiotherapists",
     href: "/apps/kineo",
   },
