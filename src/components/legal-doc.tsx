@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { KineoChrome } from "@/components/kineo-chrome";
 import { NavigateChrome } from "@/components/navigate-chrome";
 import { UploadChrome } from "@/components/upload-chrome";
 
@@ -87,18 +88,28 @@ export function LegalDoc({
   otherDoc,
   children,
 }: {
-  product?: "navigate" | "upload";
+  product?: "navigate" | "upload" | "kineo";
   active: "privacy" | "tos";
   title: string;
-  effectiveDate: React.ReactNode;
+  /** Omit for documents that only carry a "Last updated" date (Kineō). */
+  effectiveDate?: React.ReactNode;
   lastUpdated: React.ReactNode;
   toc: TocItem[];
   otherDoc: { href: string; title: string };
   children: React.ReactNode;
 }) {
-  const Chrome = product === "upload" ? UploadChrome : NavigateChrome;
+  const Chrome =
+    product === "upload"
+      ? UploadChrome
+      : product === "kineo"
+        ? KineoChrome
+        : NavigateChrome;
   const productLabel =
-    product === "upload" ? "Secure Upload Portal" : "NavigateMyDay";
+    product === "upload"
+      ? "Secure Upload Portal"
+      : product === "kineo"
+        ? "Kineō"
+        : "NavigateMyDay";
 
   return (
     <Chrome active={active}>
@@ -110,9 +121,15 @@ export function LegalDoc({
           {title}
         </h1>
         <p className="mt-3 text-sm text-[var(--color-text-secondary)] [text-wrap:pretty]">
-          Effective date: {effectiveDate}
-          <br />
-          Last updated: {lastUpdated}
+          {effectiveDate != null ? (
+            <>
+              Effective date: {effectiveDate}
+              <br />
+              Last updated: {lastUpdated}
+            </>
+          ) : (
+            <>Last updated {lastUpdated}</>
+          )}
         </p>
         <p className="mt-2 text-sm text-[var(--color-text-secondary)] [text-wrap:pretty]">
           See also: <IntLink href={otherDoc.href}>{otherDoc.title}</IntLink>
