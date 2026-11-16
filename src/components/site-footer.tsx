@@ -17,8 +17,8 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="max-w-xs text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-            Focused clinical and care software built for clinics, caregivers, and
-            field teams.
+            Focused clinical and care software built for clinics, caregivers,
+            field teams, and independent practitioners.
           </p>
           <p className="pt-2 text-xs text-[var(--color-text-muted)]">
             © 2026 fenna.tech, registered trade name of M2 Investments Corporation.
@@ -61,6 +61,14 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
+                  href="/apps/kineo"
+                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                >
+                  Kineō
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/apps/install"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
@@ -81,6 +89,14 @@ export function SiteFooter() {
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
                   NavigateMyDay Overview
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/apps/kineo"
+                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                >
+                  Kineō Overview
                 </Link>
               </li>
               <li>
@@ -121,6 +137,22 @@ export function SiteFooter() {
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
                   NavigateMyDay Terms
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/apps/kineo/privacy"
+                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                >
+                  Kineō Privacy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/apps/kineo/terms"
+                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+                >
+                  Kineō Terms
                 </Link>
               </li>
               <li>
