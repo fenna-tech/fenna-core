@@ -77,6 +77,12 @@ export default withNextra({
         destination: "/apps/navigate/terms",
         permanent: true,
       },
+      // Kineō
+      {
+        source: "/apps/kineo/tos",
+        destination: "/apps/kineo/terms",
+        permanent: true,
+      },
       // Secure Upload Portal → /apps/upload
       {
         source: "/dda",

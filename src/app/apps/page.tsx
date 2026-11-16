@@ -3,16 +3,17 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, UploadCloud, Check } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { KineoIcon } from "@/components/kineo-logo";
 import { NavigateIcon } from "@/components/navigate-logo";
 
 export const metadata: Metadata = {
   title: "Software Suite & Catalog",
   description:
-    "Explore quiet, focused applications from fenna.tech — purpose-built for clinics, caregivers, and field staff.",
+    "Explore quiet, focused applications from fenna.tech — purpose-built for clinics, caregivers, field staff, and independent practitioners.",
   openGraph: {
     title: "Software Suite & Catalog · fenna.tech",
     description:
-      "Explore quiet, focused applications from fenna.tech — purpose-built for clinics, caregivers, and field staff.",
+      "Explore quiet, focused applications from fenna.tech — purpose-built for clinics, caregivers, field staff, and independent practitioners.",
     url: "https://fenna.tech/apps",
   },
 };
@@ -39,6 +40,7 @@ const apps = [
       "Zero parent accounts, app installations, or third-party file vaults required",
       "Chunked cloud streaming straight into clinic-controlled Microsoft 365 storage",
     ],
+    caption: "Web application · No install",
     icon: UploadCloud,
   },
   {
@@ -67,6 +69,32 @@ const apps = [
       "Delta-synced place groups with role-based member permissions",
       "Strict data privacy: no background tracking or persistent location surveillance",
     ],
+    caption: "iPhone · iOS 17+",
+    icon: null,
+  },
+  {
+    slug: "kineo",
+    name: "Kineō",
+    subtitle: "Notes & Invoicing for Solo Physiotherapists",
+    description:
+      "Simple notes and invoicing for physiotherapists in British Columbia who run their own practice. Write visit notes by typing or dictating, invoice from your own price list, and keep working offline. Everything syncs between your devices.",
+    statusBadge: "Beta · Not in app stores yet",
+    isBeta: true,
+    primaryAction: {
+      label: "Explore Kineō",
+      href: "/apps/kineo",
+    },
+    secondaryAction: {
+      label: "Join the beta",
+      href: "mailto:support@fenna.tech?subject=Kine%C5%8D%20beta",
+      isExternal: true,
+    },
+    highlights: [
+      "Visit notes by typing or dictating, with every visit keeping its own note and edit time",
+      "Invoices built from your own price list, previewed exactly as your patient will see them",
+      "Stored on your own devices first, so it works offline and syncs when you're back online",
+    ],
+    caption: "Mac · Windows · iPhone · Android · Coming soon",
     icon: null,
   },
 ];
@@ -83,7 +111,7 @@ export default function AppsCatalogPage() {
             fenna.tech / software catalog
           </p>
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
-            Two focused products. Zero bloat.
+            Three focused products. Zero bloat.
           </h1>
           <p className="mt-4 text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
             Everything fenna.tech builds solves a high-friction clinical or care workflow
@@ -107,6 +135,8 @@ export default function AppsCatalogPage() {
                     <div className="flex items-start gap-4">
                       {app.slug === "navigate" ? (
                         <NavigateIcon size={48} className="shrink-0" />
+                      ) : app.slug === "kineo" ? (
+                        <KineoIcon size={48} className="shrink-0" />
                       ) : (
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] text-[var(--color-text-primary)]">
                           {Icon && <Icon className="h-6 w-6" aria-hidden="true" />}
@@ -177,8 +207,9 @@ export default function AppsCatalogPage() {
                       <a
                         href={app.secondaryAction.href}
                         className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-subtle)] hover:border-[var(--color-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-                        rel="noopener noreferrer"
-                        target="_blank"
+                        {...(app.secondaryAction.href.startsWith("mailto:")
+                          ? {}
+                          : { rel: "noopener noreferrer", target: "_blank" })}
                       >
                         {app.secondaryAction.label}
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -203,7 +234,7 @@ export default function AppsCatalogPage() {
                   </div>
 
                   <span className="text-xs text-[var(--color-text-muted)]">
-                    {app.slug === "upload" ? "Web application · No install" : "iPhone · iOS 17+"}
+                    {app.caption}
                   </span>
                 </div>
               </article>
