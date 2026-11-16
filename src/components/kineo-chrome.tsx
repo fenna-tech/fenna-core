@@ -14,9 +14,9 @@ export function KineoChrome({
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
       <SiteHeader active="kineo" />
 
-      {/* Secondary sub-navigation bar for Kineō */}
+      {/* Secondary sub-navigation bar for kineō */}
       <nav
-        aria-label="Kineō sub-navigation"
+        aria-label="kineō sub-navigation"
         className="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 backdrop-blur-sm"
       >
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-1.5 px-6 py-2.5 text-xs sm:text-sm md:px-10">
@@ -25,7 +25,7 @@ export function KineoChrome({
             className="mr-1 inline-flex min-h-11 items-center gap-2 rounded-full pr-2 font-semibold tracking-tight text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
           >
             <KineoIcon size={22} />
-            <span>Kineō</span>
+            <span>kineō</span>
           </Link>
           <span className="px-0.5 text-[var(--color-text-muted)]" aria-hidden="true">
             ·

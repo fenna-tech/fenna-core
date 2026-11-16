@@ -1,5 +1,5 @@
 /**
- * Kineō app icon tile, rendered inline so it adapts to the site's `.dark` theme class.
+ * kineō app icon tile, rendered inline so it adapts to the site's `.dark` theme class.
  * Light: sky-100 tile, sky-800 ring, sky-600 bar. Dark: sky-900 tile, sky-300 ring, sky-400 bar.
  * The sky colors live only here, scoped to the logo artwork.
  */

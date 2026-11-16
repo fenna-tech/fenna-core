@@ -91,7 +91,7 @@ export function LegalDoc({
   product?: "navigate" | "upload" | "kineo";
   active: "privacy" | "tos";
   title: string;
-  /** Omit for documents that only carry a "Last updated" date (Kineō). */
+  /** Omit for documents that only carry a "Last updated" date (kineō). */
   effectiveDate?: React.ReactNode;
   lastUpdated: React.ReactNode;
   toc: TocItem[];
@@ -108,7 +108,7 @@ export function LegalDoc({
     product === "upload"
       ? "Secure Upload Portal"
       : product === "kineo"
-        ? "Kineō"
+        ? "kineō"
         : "NavigateMyDay";
 
   return (

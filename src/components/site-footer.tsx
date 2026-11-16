@@ -64,7 +64,7 @@ export function SiteFooter() {
                   href="/apps/kineo"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
-                  Kineō
+                  kineō
                 </Link>
               </li>
               <li>
@@ -96,7 +96,7 @@ export function SiteFooter() {
                   href="/apps/kineo"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
-                  Kineō Overview
+                  kineō Overview
                 </Link>
               </li>
               <li>
@@ -144,7 +144,7 @@ export function SiteFooter() {
                   href="/apps/kineo/privacy"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
-                  Kineō Privacy
+                  kineō Privacy
                 </Link>
               </li>
               <li>
@@ -152,7 +152,7 @@ export function SiteFooter() {
                   href="/apps/kineo/terms"
                   className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
                 >
-                  Kineō Terms
+                  kineō Terms
                 </Link>
               </li>
               <li>

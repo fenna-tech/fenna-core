@@ -6,9 +6,9 @@ Last updated November 13, 2026
 
 ## Who we are
 
-Kineō is an app for physiotherapists in British Columbia to write visit notes and send invoices. It is made by fenna.tech, a business name of M2 Investments Corporation, in British Columbia, Canada ("we", "us").
+kineō is an app for physiotherapists in British Columbia to write visit notes and send invoices. It is made by fenna.tech, a business name of M2 Investments Corporation, in British Columbia, Canada ("we", "us").
 
-This policy explains what information Kineō handles, where it goes and what you can do about it. "You" means the physiotherapist who uses Kineō. We handle personal information in line with British Columbia's Personal Information Protection Act (PIPA).
+This policy explains what information kineō handles, where it goes and what you can do about it. "You" means the physiotherapist who uses kineō. We handle personal information in line with British Columbia's Personal Information Protection Act (PIPA).
 
 ## What we collect
 
@@ -28,9 +28,9 @@ What we don't collect: the apps have no advertising, no analytics and no trackin
 
 ## Patient information
 
-Kineō stores the patient information you enter: names, reasons for visit, visit dates and notes, billing addresses, funding details such as a funder's claim or billing number, and invoices.
+kineō stores the patient information you enter: names, reasons for visit, visit dates and notes, billing addresses, funding details such as a funder's claim or billing number, and invoices.
 
-You are responsible for your patients' information. As the physiotherapist, you collect it, decide what to record and decide who receives it. We act as your service provider: we store and sync it so you can use Kineō, and we don't use it for anything else.
+You are responsible for your patients' information. As the physiotherapist, you collect it, decide what to record and decide who receives it. We act as your service provider: we store and sync it so you can use kineō, and we don't use it for anything else.
 
 - We never contact your patients, and we never send them invoices. You send invoices yourself, as PDFs.
 
@@ -42,7 +42,7 @@ You are responsible for your patients' information. As the physiotherapist, you 
 
 ## Where your data is stored
 
-- On your devices. Each device you sign in on keeps a copy of your practice, so Kineō works without an internet connection. Signing out removes it from that device. On a phone, it's protected by the phone's own encryption, which is on whenever the phone has a passcode. On a computer, it's protected by your computer's disk encryption (FileVault on a Mac, BitLocker on Windows); turn that on.
+- On your devices. Each device you sign in on keeps a copy of your practice, so kineō works without an internet connection. Signing out removes it from that device. On a phone, it's protected by the phone's own encryption, which is on whenever the phone has a passcode. On a computer, it's protected by your computer's disk encryption (FileVault on a Mac, BitLocker on Windows); turn that on.
 
 - On our server, in British Columbia, Canada. Changes you make are sent over an encrypted connection to a server we operate in British Columbia. If we move to another host, your data will stay in Canada, and we'll update this policy first.
 
@@ -56,7 +56,7 @@ We share information only with these companies, only for what's listed, and neve
 
 - Clerk (clerk.com), our sign-in provider, in the United States. It holds your email address, sign-in history and, if you use Google, your name and picture from Google. It also runs checks to block automated sign-up abuse. Because Clerk is in the United States, US law applies to the information it holds.
 
-- Google, only if you choose "Continue with Google". Google tells Clerk your name, email address and picture, and learns that you signed in to Kineō.
+- Google, only if you choose "Continue with Google". Google tells Clerk your name, email address and picture, and learns that you signed in to kineō.
 
 - Apple and Google's app stores, which deliver the phone app under their own privacy policies.
 
@@ -70,7 +70,7 @@ Apart from these, we disclose information only if the law requires it, as descri
 
 - Your sign-in details at Clerk are deleted when we delete your practice.
 
-- Your own records: your College requires you to keep clinical and billing records for a set time. Kineō isn't a records archive. Before you close your account, ask us for a copy of your practice, or keep your invoices as PDFs.
+- Your own records: your College requires you to keep clinical and billing records for a set time. kineō isn't a records archive. Before you close your account, ask us for a copy of your practice, or keep your invoices as PDFs.
 
 ## Your rights
 
@@ -102,11 +102,11 @@ Patients who ask about their information should contact their physiotherapist. I
 
 No system is perfectly secure. If we learn of a breach that affects your information or your patients', we'll tell you promptly. We'll give you what you need to meet your own obligations, including notifying patients if that's required.
 
-Please help: use a passcode on your phone, turn on your computer's disk encryption, and sign out of Kineō on any device you stop using.
+Please help: use a passcode on your phone, turn on your computer's disk encryption, and sign out of kineō on any device you stop using.
 
 ## Children
 
-Kineō is for physiotherapists, not for children, and we don't knowingly collect information from anyone under 19 as a user. Your patients may include children. Their information is yours to handle, including consent from a parent or guardian where your College's standards require it.
+kineō is for physiotherapists, not for children, and we don't knowingly collect information from anyone under 19 as a user. Your patients may include children. Their information is yours to handle, including consent from a parent or guardian where your College's standards require it.
 
 ## Changes to this policy
 

@@ -9,9 +9,9 @@ import {
 } from "@/components/legal-doc";
 
 export const metadata: Metadata = {
-  title: "Privacy policy · Kineō",
+  title: "Privacy policy · kineō",
   description:
-    "What information Kineō handles, where it goes and what you can do about it. Kineō is made by fenna.tech, a business name of M2 Investments Corporation, in British Columbia, Canada.",
+    "What information kineō handles, where it goes and what you can do about it. kineō is made by fenna.tech, a business name of M2 Investments Corporation, in British Columbia, Canada.",
 };
 
 const toc = [
@@ -40,15 +40,15 @@ export default function KineoPrivacyPage() {
     >
       <Section id="who-we-are" title="Who we are">
         <p>
-          Kineō is an app for physiotherapists in British Columbia to write
+          kineō is an app for physiotherapists in British Columbia to write
           visit notes and send invoices. It is made by fenna.tech, a business
           name of M2 Investments Corporation, in British Columbia, Canada
           (“we”, “us”).
         </p>
         <p>
-          This policy explains what information Kineō handles, where it goes and
+          This policy explains what information kineō handles, where it goes and
           what you can do about it. “You” means the physiotherapist who uses
-          Kineō. We handle personal information in line with British
+          kineō. We handle personal information in line with British
           Columbia’s Personal Information Protection Act (PIPA).
         </p>
       </Section>
@@ -94,7 +94,7 @@ export default function KineoPrivacyPage() {
 
       <Section id="patient-information" title="Patient information">
         <p>
-          Kineō stores the patient information you enter: names, reasons for
+          kineō stores the patient information you enter: names, reasons for
           visit, visit dates and notes, billing addresses, funding details such
           as a funder’s claim or billing number, and invoices.
         </p>
@@ -102,7 +102,7 @@ export default function KineoPrivacyPage() {
           You are responsible for your patients’ information. As the
           physiotherapist, you collect it, decide what to record and decide who
           receives it. We act as your service provider: we store and sync it so
-          you can use Kineō, and we don’t use it for anything else.
+          you can use kineō, and we don’t use it for anything else.
         </p>
         <List>
           <li>
@@ -127,7 +127,7 @@ export default function KineoPrivacyPage() {
         <List>
           <li>
             On your devices. Each device you sign in on keeps a copy of your
-            practice, so Kineō works without an internet connection. Signing out
+            practice, so kineō works without an internet connection. Signing out
             removes it from that device. On a phone, it’s protected by the
             phone’s own encryption, which is on whenever the phone has a
             passcode. On a computer, it’s protected by your computer’s disk
@@ -169,7 +169,7 @@ export default function KineoPrivacyPage() {
           <li>
             Google, only if you choose “Continue with Google”. Google tells
             Clerk your name, email address and picture, and learns that you
-            signed in to Kineō.
+            signed in to kineō.
           </li>
           <li>
             Apple and Google’s app stores, which deliver the phone app under
@@ -201,7 +201,7 @@ export default function KineoPrivacyPage() {
           </li>
           <li>
             Your own records: your College requires you to keep clinical and
-            billing records for a set time. Kineō isn’t a records archive.
+            billing records for a set time. kineō isn’t a records archive.
             Before you close your account, ask us for a copy of your practice,
             or keep your invoices as PDFs.
           </li>
@@ -270,13 +270,13 @@ export default function KineoPrivacyPage() {
         </p>
         <p>
           Please help: use a passcode on your phone, turn on your computer’s
-          disk encryption, and sign out of Kineō on any device you stop using.
+          disk encryption, and sign out of kineō on any device you stop using.
         </p>
       </Section>
 
       <Section id="children" title="Children">
         <p>
-          Kineō is for physiotherapists, not for children, and we don’t
+          kineō is for physiotherapists, not for children, and we don’t
           knowingly collect information from anyone under 19 as a user. Your
           patients may include children. Their information is yours to handle,
           including consent from a parent or guardian where your College’s
