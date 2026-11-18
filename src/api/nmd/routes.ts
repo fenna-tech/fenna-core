@@ -5,6 +5,7 @@ import { requireDevice, requireMember, type NmdEnv, type Role } from "./auth";
 import { idempotency } from "./idempotency";
 import { daySheetOut, eventOut, groupOut, memberOut, placeOut } from "./serialize";
 import { identityFields, resolveIdentity, type Identity, type TokenVerifier } from "./identity";
+import { enforceRateLimit, type RateLimiter } from "./ratelimit";
 import { runSync } from "./sync";
 import { fail, hashToken, newId, newJoinCode, newToken, normalizeCode } from "./util";
 
@@ -25,7 +26,7 @@ const isoDate = z.iso.datetime({ offset: true });
 const identityParams = (who: Identity) => [who.deviceName, who.provider, who.subject, who.email];
 
 /** NavigateMyDay routes, mounted at /nmd. */
-export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier) {
+export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier, joinLimiter?: RateLimiter) {
   const app = new Hono<NmdEnv>();
   app.use("*", requireDevice, idempotency);
 
@@ -63,18 +64,26 @@ export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier) {
     fail(500, "server", "Could not create a unique join code.");
   });
 
+  /**
+   * 200 { group, token, changeSeq } on success, including when the device is already an active member
+   * (it keeps its role and gets a fresh token; the previous token stops working).
+   * 404 invalid_code: no live group has that code (never issued, rotated, or the group was deleted).
+   * 403 join_blocked: the owner removed this device, or this account on another device.
+   * 429 rate_limited (+ Retry-After): only when a limiter is configured; none is by default.
+   */
   app.post("/groups/join", async (c) => {
+    await enforceRateLimit(joinLimiter, c.var.deviceId);
     const b = await body(c.req.raw, z.object({ code: z.string().min(4).max(20), asViewer: z.boolean().optional(), ...identityFields }));
     const db = c.var.db;
     const [g] = await db.query<Row>("SELECT * FROM nmd.groups WHERE join_code = $1 AND deleted_at IS NULL", [normalizeCode(b.code)]);
-    if (!g) fail(404, "not_found", "No group matches that code.");
+    if (!g) fail(404, "invalid_code", "No group matches that code.");
     const who = await resolveIdentity(b, verify);
     // A revoked device, or a revoked account on another device, can't come back in with the code.
     const [blocked] = await db.query(
       `SELECT 1 FROM nmd.memberships WHERE group_id = $1 AND revoked_at IS NOT NULL
          AND (device_id = $2 OR (account_subject IS NOT NULL AND account_provider = $3 AND account_subject = $4))`,
       [g.id, c.var.deviceId, who.provider, who.subject]);
-    if (blocked) fail(403, "forbidden", "The owner removed this device from the group.");
+    if (blocked) fail(403, "join_blocked", "The owner removed this device from the group.");
     const token = newToken();
     // Re-joining keeps an existing active role (so an owner never demotes themself).
     const [m] = await db.query<{ role: Role; seq: string }>(

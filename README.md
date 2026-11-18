@@ -26,13 +26,13 @@ Legacy paths (`/install`, `/navigate/*`, `/navigatemyday/*`, `/secure-upload-por
 
 Built with [Hono](https://hono.dev) on Postgres (`postgres.js`) and served via Next.js Route Handlers at `src/app/api/[[...route]]/route.ts`.
 
-Every request sends `X-Device-Id`. Group routes send `Authorization: Bearer <group token>`. Writes accept `Idempotency-Key` (safe retries for 24h). Errors look like `{ "error", "code" }`.
+Every request sends `X-Device-Id`. Group routes send `Authorization: Bearer <group token>`. Writes accept `Idempotency-Key` (safe retries for 24h). Errors look like `{ "error", "code" }`; the codes and behavior notes are in [docs/nmd-api.md](docs/nmd-api.md).
 
 | Method | Path | Who | Purpose |
 |---|---|---|---|
 | POST | `/api/nmd/sync` | any | Delta sync for all groups: `{ cursor, tokens: { groupId: token } }` |
 | POST | `/api/nmd/groups` | any | Create group: `{ name, deviceName? \| provider + idToken }` → `{ group, token }` |
-| POST | `/api/nmd/groups/join` | any | `{ code, asViewer?, deviceName? \| provider + idToken }` → `{ group, token }` |
+| POST | `/api/nmd/groups/join` | any | `{ code, asViewer?, deviceName? \| provider + idToken }` → `{ group, token }`. Errors: 404 `invalid_code`, 403 `join_blocked`, 429 `rate_limited` ([details](docs/nmd-api.md)) |
 | POST | `/api/nmd/groups/restore` | any | Fresh tokens for every group this device is in |
 | PATCH | `/api/nmd/groups/:id` | owner | `{ name?, rotateCode? }` |
 | DELETE | `/api/nmd/groups/:id` | owner | Delete group (soft delete) |
