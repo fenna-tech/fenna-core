@@ -14,10 +14,13 @@ export function newJoinCode(): string {
 }
 export const normalizeCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
-export type ErrorCode = "bad_request" | "unauthorized" | "forbidden" | "not_found" | "conflict" | "gone" | "server";
+export type ErrorCode =
+  | "bad_request" | "unauthorized" | "forbidden" | "not_found" | "conflict" | "gone" | "server"
+  | "invalid_code" | "join_blocked" | "rate_limited";
 
-export function fail(status: ContentfulStatusCode, code: ErrorCode, message: string): never {
-  throw new HTTPException(status, { res: Response.json({ error: message, code }, { status }) });
+/** Throws a `{ error, code }` response. `headers` carries extras such as Retry-After. */
+export function fail(status: ContentfulStatusCode, code: ErrorCode, message: string, headers?: Record<string, string>): never {
+  throw new HTTPException(status, { res: Response.json({ error: message, code }, { status, headers }) });
 }
 
 export const iso = (d: unknown) => (d instanceof Date ? d.toISOString() : d == null ? null : new Date(String(d)).toISOString());

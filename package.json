@@ -17,6 +17,8 @@
     "migrate:portal": "tsx scripts/migrate-from-portal.ts"
   },
   "dependencies": {
+    "@upstash/ratelimit": "^2.2.1",
+    "@upstash/redis": "^1.41.0",
     "framer-motion": "^12.43.0",
     "hono": "^4.13.13",
     "jose": "^6.2.13",
