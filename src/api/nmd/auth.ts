@@ -9,10 +9,16 @@ export type NmdEnv = {
   Variables: { db: Db; deviceId: string; member?: Membership };
 };
 
+/** The X-Device-Id rule shared by every handler: a trimmed string of 8 to 128 characters. */
+export function parseDeviceId(header: string | null | undefined): string | undefined {
+  const id = header?.trim();
+  return id && id.length >= 8 && id.length <= 128 ? id : undefined;
+}
+
 /** Every NavigateMyDay request identifies the install with X-Device-Id. */
 export const requireDevice: MiddlewareHandler<NmdEnv> = async (c, next) => {
-  const id = c.req.header("X-Device-Id")?.trim();
-  if (!id || id.length < 8 || id.length > 128) fail(400, "bad_request", "Missing or invalid X-Device-Id header.");
+  const id = parseDeviceId(c.req.header("X-Device-Id"));
+  if (!id) fail(400, "bad_request", "Missing or invalid X-Device-Id header.");
   c.set("deviceId", id);
   await next();
 };
