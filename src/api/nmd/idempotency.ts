@@ -24,7 +24,9 @@ export const idempotency: MiddlewareHandler<NmdEnv> = async (c, next) => {
   await next();
 
   const status = c.res.status;
-  if (status >= 500) return;
+  // 5xx and "try again later" answers (408, 425, 429) are transient: replaying one would pin the caller to it
+  // for the life of the key (and the stored copy has no Retry-After header).
+  if (status >= 500 || status === 408 || status === 425 || status === 429) return;
   const body = await c.res.clone().json().catch(() => null);
   await db.query(
     // $4 is cast through text: postgres.js JSON-stringifies any param the server types as jsonb, which would
