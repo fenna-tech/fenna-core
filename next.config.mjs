@@ -9,6 +9,14 @@ const withNextra = nextra({
 });
 
 export default withNextra({
+  async headers() {
+      return [
+        {
+          source: "/.well-known/apple-app-site-association",
+          headers: [{ key: "Content-Type", value: "application/json" }],
+        },
+      ];
+    },
   async redirects() {
     return [
       // Legacy top-level portal paths → consolidated /apps/* paths
