@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["Q6VDNMF2TC.tech.fenna.navigatemyday"],
+        "components": [{ "/": "/join/*", "comment": "Group invite links" }]
+      },
+      { "appID": "Q6VDNMF2TC.tech.fenna.navigatemyday", "paths": ["/join/*"] }
+    ]
+  }
+}

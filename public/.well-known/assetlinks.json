@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tech.fenna.navigatemyday",
+      "sha256_cert_fingerprints": [
+        "3E:89:63:E9:D7:6C:7F:B2:67:5B:1F:9E:D2:37:7B:86:5D:AE:AF:66:57:74:B8:96:46:A6:C2:4A:D3:CA:CE:6F",
+        "UPLOAD_KEY_SHA256"
+      ]
+    }
+  }
+]
