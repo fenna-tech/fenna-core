@@ -23,7 +23,7 @@ export default function ForParentsPage() {
         <ol>
           <li>Tap or open the link.</li>
           <li>
-            If you see a short countdown, wait — the link is still getting
+            If you see a short countdown, wait. The link is still getting
             ready.
           </li>
           <li>
@@ -61,7 +61,7 @@ export default function ForParentsPage() {
         <h3>Is this safe?</h3>
         <p>
           The link is private and temporary. After a successful upload, it stops
-          working. The video goes to the clinic’s own OneDrive — not a public
+          working. The video goes to the clinic’s own OneDrive, not a public
           website.
         </p>
         <p>

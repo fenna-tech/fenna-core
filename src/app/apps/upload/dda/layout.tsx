@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     template: "%s · GMA Upload Portal · DDA",
   },
   description:
-    "Internal documentation for the DDA GMA Parent Upload Portal — admin workflows and technical reference.",
+    "Internal documentation for the DDA GMA Parent Upload Portal: admin workflows and technical reference.",
   robots: {
     index: false,
     follow: false,

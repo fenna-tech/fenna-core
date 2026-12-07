@@ -31,14 +31,14 @@ export default function HomePage() {
               {/* Left Column: Mission, Headline, CTAs & Proof Strip (7 cols) */}
               <div className="space-y-6 lg:col-span-7">
                 <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl md:text-6xl [text-wrap:balance]">
-                  Quiet software for real-world care
+                  Simple software for real-world care
                 </h1>
 
                 <p className="max-w-[58ch] text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
-                  fenna.tech builds focused tools for clinics, caregivers,
-                  field staff, and independent practitioners—turning fragile
-                  email attachments and scattered daily schedules into reliable
-                  one-step routines.
+                  fenna.tech builds small, focused tools for clinics,
+                  caregivers, field staff, and independent practitioners. Jobs
+                  that used to depend on email attachments and schedules spread
+                  across apps become one reliable step.
                 </p>
 
                 {/* Primary Neutral Ink CTA + Secondary Bordered Control */}
@@ -114,8 +114,9 @@ export default function HomePage() {
                   </h2>
                 </div>
                 <p className="max-w-[46ch] text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                  Each application solves one high-friction workflow end to end,
-                  with plain-language guides and transparent custody terms.
+                  Each app handles one tedious job from start to finish. Each
+                  comes with a plain-language guide and clear terms on who holds
+                  your data.
                 </p>
               </div>
 
@@ -143,9 +144,8 @@ export default function HomePage() {
                       </h3>
                       <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
                         Collect sensitive clinical videos or intake files through
-                        a private, single-use link that streams straight into
-                        your own OneDrive or Azure storage—automatically named
-                        and sorted.
+                        a private, single-use link. Files go straight into your
+                        own OneDrive or Azure storage, named and sorted for you.
                       </p>
                     </div>
 
@@ -211,7 +211,7 @@ export default function HomePage() {
                       </li>
                       <li className="flex items-start gap-2.5">
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-terra-text)]" aria-hidden="true" />
-                        <span>Delta-synced location groups with role-based access</span>
+                        <span>Shared team location groups, with roles for who can edit</span>
                       </li>
                     </ul>
                   </div>
@@ -307,8 +307,8 @@ export default function HomePage() {
                     Written for busy people
                   </h3>
                   <p className="text-xs leading-[1.55] text-[var(--color-text-secondary)] sm:text-sm [text-wrap:pretty]">
-                    Plain words, large hit targets, and zero unnecessary account
-                    walls for families or field staff.
+                    Plain words and big buttons. Families and field staff don’t
+                    have to sign up for anything they don’t need.
                   </p>
                 </div>
 
@@ -333,8 +333,8 @@ export default function HomePage() {
                     Grown with clinics
                   </h3>
                   <p className="text-xs leading-[1.55] text-[var(--color-text-secondary)] sm:text-sm [text-wrap:pretty]">
-                    Shaped alongside therapists and program staff so every screen
-                    matches how care actually happens.
+                    Built with therapists and program staff, so the screens
+                    follow how their work really goes.
                   </p>
                 </div>
               </div>
@@ -349,8 +349,8 @@ export default function HomePage() {
                     Need a private upload or routing tool for your organization?
                   </h3>
                   <p className="text-sm leading-[1.6] text-[var(--stone-200)] [text-wrap:pretty]">
-                    We adapt our proven clinical portals to your storage
-                    provider, naming rules, and staff workflow.
+                    We can adapt our clinic portals to your storage provider,
+                    file naming rules, and the way your staff work.
                   </p>
                 </div>
 
@@ -425,7 +425,7 @@ function ProductWorkbench() {
       {/* Workbench Tab Switcher Header */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-separator)] pb-3">
         <span className="text-xs font-medium text-[var(--color-text-muted)]">
-          Product Preview
+          Product preview
         </span>
 
         <div
@@ -529,7 +529,7 @@ function ProductWorkbench() {
                 <span>
                   {uploadPercent === 100
                     ? "✓ Auto-named: 2026-11-14_Infant408_GMA.mp4"
-                    : `Streaming chunk: ${uploadPercent}% completed`}
+                    : `Uploading: ${uploadPercent}%`}
                 </span>
                 <span>142 MB</span>
               </div>
@@ -571,7 +571,7 @@ function ProductWorkbench() {
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[var(--color-text-primary)]">
-                Today’s Route Sheet · iOS
+                Today’s stops · iOS
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-[var(--color-warning-text)]">
                 ● 3 stops synced
@@ -616,7 +616,7 @@ function ProductWorkbench() {
                 href="/apps/navigate/docs"
                 className="inline-flex min-h-11 items-center text-xs font-semibold text-[var(--color-text-primary)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
               >
-                Open NavigateMyDay &amp; Beta →
+                Read the NavigateMyDay guide →
               </Link>
             </div>
           </motion.div>

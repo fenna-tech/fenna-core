@@ -17,11 +17,11 @@ export const metadata: Metadata = {
     absolute: "NavigateMyDay · fenna.tech",
   },
   description:
-    "Your calendar stops and go-to clinic locations, organized for one-tap turn-by-turn directions on iOS. Sync Apple or Google Calendar, share team place groups, and leave on time.",
+    "Your calendar stops and go-to clinic locations, each one tap from turn-by-turn directions on iOS. Sync Apple or Google Calendar, share place groups with your team, and leave on time.",
   openGraph: {
     title: "NavigateMyDay · fenna.tech",
     description:
-      "Your calendar stops and go-to clinic locations, organized for one-tap turn-by-turn directions on iOS.",
+      "Your calendar stops and go-to clinic locations, each one tap from turn-by-turn directions on iOS.",
     url: "https://fenna.tech/apps/navigate",
   },
 };
@@ -30,22 +30,22 @@ const capabilities = [
   {
     icon: Calendar,
     title: "Calendar sync",
-    body: "Connect Apple Calendar or Google Calendar so today's appointments with addresses appear in one clean daily list—ready to launch without switching apps.",
+    body: "Connect Apple Calendar or Google Calendar, and today's appointments that have addresses show up in one daily list. Start directions from there without switching apps.",
   },
   {
     icon: MapPin,
     title: "Pinned go-to places",
-    body: "Save clinics, schools, and recurring visit sites directly on your device so frequent destinations are always one tap away.",
+    body: "Save clinics, schools, and places you visit often on your device, so they're always one tap away.",
   },
   {
     icon: Users,
     title: "Shared team place groups",
-    body: "Maintain delta-synced location groups with role-based permissions so care teams stay aligned on approved addresses and site notes.",
+    body: "Share location groups with your care team, with roles for who can edit, so everyone works from the same addresses and site notes.",
   },
   {
     icon: ShieldCheck,
     title: "Privacy first",
-    body: "No background tracking, no persistent location history, and no ad telemetry. Calendar data stays scoped to showing your stops and opening directions.",
+    body: "No background tracking, no stored location history, and no ad tracking. Your calendar data is only used to show your stops and open directions.",
   },
 ];
 
@@ -66,7 +66,7 @@ export default function NavigateOverviewPage() {
                   className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
                   aria-hidden="true"
                 />
-                iOS Public Beta · TestFlight
+                iOS public beta · TestFlight
               </div>
             </div>
 
@@ -75,10 +75,10 @@ export default function NavigateOverviewPage() {
             </h1>
 
             <p className="max-w-[54ch] text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
-              NavigateMyDay brings together your daily calendar appointments,
-              pinned clinic locations, and shared team place groups on iPhone—so
-              mobile clinicians and care staff never have to copy and paste
-              addresses between apps.
+              NavigateMyDay puts your calendar appointments, pinned clinic
+              locations, and shared team place groups in one place on your
+              iPhone. Clinicians and care staff on the road don’t have to copy
+              addresses from one app to another.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -118,7 +118,7 @@ export default function NavigateOverviewPage() {
             Built for field &amp; clinic days
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
-            Focused routing without the clutter
+            Directions for your day, and nothing extra
           </h2>
         </div>
 
@@ -155,8 +155,7 @@ export default function NavigateOverviewPage() {
               Try NavigateMyDay on iPhone
             </h2>
             <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-              Available free during public beta on TestFlight for iOS 17 and
-              later.
+              Free during the public beta on TestFlight, for iOS 17 and later.
             </p>
           </div>
 
