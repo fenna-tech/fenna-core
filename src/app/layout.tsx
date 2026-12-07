@@ -19,12 +19,12 @@ export const metadata: Metadata = {
     template: "%s · fenna.tech",
   },
   description:
-    "Thoughtful software for people who care for people. Built with calm design and practical purpose.",
+    "Simple, practical software for people whose job is caring for others.",
   metadataBase: new URL("https://fenna.tech"),
   openGraph: {
     title: "fenna.tech",
     description:
-      "Thoughtful software for people who care for people. Built with calm design and practical purpose.",
+      "Simple, practical software for people whose job is caring for others.",
     url: "https://fenna.tech",
     siteName: "fenna.tech",
     type: "website",

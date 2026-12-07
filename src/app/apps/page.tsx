@@ -7,13 +7,13 @@ import { KineoIcon } from "@/components/kineo-logo";
 import { NavigateIcon } from "@/components/navigate-logo";
 
 export const metadata: Metadata = {
-  title: "Software Suite & Catalog",
+  title: "Products",
   description:
-    "Explore quiet, focused applications from fenna.tech — purpose-built for clinics, caregivers, field staff, and independent practitioners.",
+    "Simple, focused apps from fenna.tech for clinics, caregivers, field staff, and independent practitioners.",
   openGraph: {
-    title: "Software Suite & Catalog · fenna.tech",
+    title: "Products · fenna.tech",
     description:
-      "Explore quiet, focused applications from fenna.tech — purpose-built for clinics, caregivers, field staff, and independent practitioners.",
+      "Simple, focused apps from fenna.tech for clinics, caregivers, field staff, and independent practitioners.",
     url: "https://fenna.tech/apps",
   },
 };
@@ -24,7 +24,7 @@ const apps = [
     name: "Secure Upload Portal",
     subtitle: "DDA GMA production deployment",
     description:
-      "Collect sensitive clinical recordings and intake documents through private, single-use links that stream files directly into your organization's own OneDrive or Azure storage—renamed automatically and ready for review.",
+      "Collect sensitive clinical recordings and intake documents through private, single-use links. Files go straight into your organization's own OneDrive or Azure storage, renamed and ready for review.",
     statusBadge: "Available in production",
     isBeta: false,
     primaryAction: {
@@ -37,8 +37,8 @@ const apps = [
     },
     highlights: [
       "Currently live at the Developmental Disabilities Association (GMA Portal)",
-      "Zero parent accounts, app installations, or third-party file vaults required",
-      "Chunked cloud streaming straight into clinic-controlled Microsoft 365 storage",
+      "Parents don't need an account or an app, and files never pass through a third-party vault",
+      "Large files upload in pieces straight into the clinic's own Microsoft 365 storage",
     ],
     caption: "Web application · No install",
     icon: UploadCloud,
@@ -65,9 +65,9 @@ const apps = [
       href: "/apps/navigate/docs",
     },
     highlights: [
-      "Instant turn-by-turn routing with Apple Maps and Google Maps handoff",
-      "Delta-synced place groups with role-based member permissions",
-      "Strict data privacy: no background tracking or persistent location surveillance",
+      "Turn-by-turn directions in Apple Maps or Google Maps, one tap away",
+      "Shared place groups for your team, with roles for who can edit",
+      "No background tracking, and no stored location history",
     ],
     caption: "iPhone · iOS 17+",
     icon: null,
@@ -114,9 +114,9 @@ export default function AppsCatalogPage() {
             Three products, one workflow each
           </h1>
           <p className="mt-4 text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
-            Everything fenna.tech builds solves a high-friction clinical or care workflow
-            end to end—with plain-language documentation and transparent custody terms
-            right on the surface.
+            Each fenna.tech app takes one tedious clinical or care job and handles it
+            from start to finish. Each has a plain-language guide and clear terms on
+            who holds your data.
           </p>
         </div>
 
@@ -249,11 +249,11 @@ export default function AppsCatalogPage() {
                   Tailored deployments
                 </span>
                 <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium sm:text-3xl [text-wrap:balance]">
-                  Need a tailored portal or routing workflow for your organization?
+                  Need a portal or routing tool built for your organization?
                 </h2>
                 <p className="text-sm leading-[1.6] text-[var(--stone-200)] sm:text-base [text-wrap:pretty]">
-                  We adapt our proven clinical intake and mobile routing engines to your storage
-                  infrastructure, branding, naming conventions, and staff authentication requirements.
+                  We can adapt our intake portal and routing app to your storage, branding,
+                  file naming rules, and the way your staff sign in.
                 </p>
               </div>
 

@@ -19,7 +19,7 @@ import { GmaWorkflowStepper } from "@/components/dda-docs-chrome";
 export const metadata: Metadata = {
   title: "Secure Upload Portal · fenna.tech",
   description:
-    "A secure upload portal that collects sensitive recordings through single-use private links and drops them directly into your organization's cloud storage. Currently live as the GMA Parent Upload Portal for the Developmental Disabilities Association.",
+    "A secure upload portal that collects sensitive recordings through private, single-use links and saves them straight to your organization's cloud storage. It's in use now as the GMA Parent Upload Portal for the Developmental Disabilities Association.",
   openGraph: {
     title: "Secure Upload Portal · fenna.tech",
     description:
@@ -37,12 +37,12 @@ const capabilities = [
   {
     icon: Cloud,
     title: "Files land in your storage",
-    body: "Uploads stream directly into cloud storage your organization owns and controls—OneDrive today, with other enterprise providers on request.",
+    body: "Uploads go straight into cloud storage your organization owns and controls. That's OneDrive today, and other providers on request.",
   },
   {
     icon: Tags,
     title: "Named automatically",
-    body: "Files are renamed using the clinical details you collect, so recordings arrive organized, searchable, and consistent with clinical records.",
+    body: "Files are renamed from the clinical details you collect, so recordings arrive sorted, easy to search, and named the way your records are.",
   },
   {
     icon: Bell,
@@ -56,25 +56,25 @@ const steps = [
     number: "01",
     icon: Link2,
     title: "The clinic sends a private link",
-    body: "Staff select the infant or client record and generate a single-use link. They send it to the parent the same way they already communicate—SMS, email, or in person.",
+    body: "Staff pick the infant or client record and generate a single-use link. They send it to the parent however they normally would: text, email, or in person.",
   },
   {
     number: "02",
     icon: Smartphone,
     title: "The parent opens it on their phone",
-    body: "No app to install. No account to create. The link opens a clean, mobile-first web page asking for the video recording and the date it was filmed.",
+    body: "There's no app to install and no account to create. The link opens a simple web page, made for phones, that asks for the video and the date it was filmed.",
   },
   {
     number: "03",
     icon: Upload,
     title: "They upload one video",
-    body: "The parent selects the recording, starts the upload, and sees live progress on screen. Chunked streaming handles large high-definition video files smoothly.",
+    body: "The parent picks the recording, starts the upload, and watches the progress on screen. Large HD videos upload in pieces, so they get through reliably.",
   },
   {
     number: "04",
     icon: Bell,
     title: "The clinic gets notified",
-    body: "Staff receive an email with the child's identifier and a direct deep link to the file in the clinic's OneDrive folder, renamed to clinical convention.",
+    body: "Staff get an email with the child's identifier and a link straight to the file in the clinic's OneDrive folder, already renamed to the clinic's naming rules.",
   },
 ];
 
@@ -98,9 +98,10 @@ export default function DdaLandingPage() {
               </h1>
 
               <p className="max-w-xl text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
-                A focused web portal that collects a single file through a
-                private, one-time link—no accounts, no huge email
-                attachments—and drops it straight into cloud storage you own.
+                A small web portal that collects one file through a private,
+                one-time link and saves it straight to cloud storage you own.
+                Nobody needs an account, and nobody has to email a huge
+                attachment.
                 It’s currently live as a{" "}
                 <strong className="font-semibold text-[var(--color-text-primary)]">
                   General Movements Assessment Parent Upload Portal
@@ -216,9 +217,9 @@ export default function DdaLandingPage() {
                   General Movements Assessment Parent Upload Portal
                 </strong>{" "}
                 for clinic staff at the Developmental Disabilities Association.
-                It collects GMA videos from parents through a temporary link; the
-                clinic gets the video in OneDrive—named correctly and ready to
-                review.
+                It collects GMA videos from parents through a temporary link, and
+                the clinic gets each video in OneDrive, named correctly and ready
+                to review.
               </p>
             </div>
 
@@ -283,7 +284,7 @@ export default function DdaLandingPage() {
                 />
                 <AudienceCard
                   title="Operations & program staff"
-                  body="Learn the flow in plain language—create a link, someone uploads, the file lands in your storage."
+                  body="The flow in plain language: you create a link, someone uploads, and the file lands in your storage."
                 />
                 <AudienceCard
                   title="Technical buyers"
@@ -306,8 +307,8 @@ export default function DdaLandingPage() {
                   </li>
                   <li>
                     <strong className="font-semibold text-[var(--stone-50)]">Files stay with you.</strong>{" "}
-                    Uploads go straight into your own connected cloud storage—not
-                    a mystery third-party vault.
+                    Uploads go straight into cloud storage you’ve connected and
+                    own, not a third-party vault.
                   </li>
                   <li>
                     <strong className="font-semibold text-[var(--stone-50)]">Names stay tidy.</strong> Each
@@ -348,9 +349,9 @@ export default function DdaLandingPage() {
               </h2>
               <p className="mt-3 max-w-2xl text-[var(--color-text-secondary)] [text-wrap:pretty]">
                 The DDA portal is one deployment of a reusable pattern. If your
-                team collects files from people outside the organization—forms,
-                documents, photos, recordings—fenna.tech can build a version
-                tailored to your workflow, branding, and storage.
+                team collects forms, documents, photos, or recordings from people
+                outside the organization, fenna.tech can build a version for your
+                workflow, branding, and storage.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a

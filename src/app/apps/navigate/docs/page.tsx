@@ -111,8 +111,9 @@ export default function NavigateDocsPage() {
             Your day, one tap from directions
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
-            Calendars tell you when. Maps tell you how. NavigateMyDay bridges
-            the two—so your next stop is already waiting on a calm dashboard.
+            Your calendar knows when you need to be somewhere, and your maps app
+            knows how to get there. NavigateMyDay connects the two, so your next
+            stop is already on the dashboard.
           </p>
 
           <ul className="mt-8 space-y-3 text-sm leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
