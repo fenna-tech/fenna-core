@@ -35,7 +35,7 @@ export async function resolveIdentity(
 
 // Client ids aren't secret; env vars override them (comma-separated for several apps).
 const googleAudiences = () =>
-  (process.env.GOOGLE_CLIENT_IDS ?? "218065211822-cf4mbrmbp8af4on9r3ut63i5nndi2oeh.apps.googleusercontent.com").split(",").map((s) => s.trim());
+  (process.env.GOOGLE_CLIENT_IDS ?? "79315160334-5ep1k32l1c0pogei94ik1vh72mj7obcu.apps.googleusercontent.com,79315160334-r2utlbu73bbtlo9pcsr3kb93plumkfjo.apps.googleusercontent.com").split(",").map((s) => s.trim());
 const microsoftAudiences = () =>
   (process.env.MICROSOFT_CLIENT_IDS ?? "6c73dc65-375a-455a-9236-3bfd72391a66").split(",").map((s) => s.trim());
 

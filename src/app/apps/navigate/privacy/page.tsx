@@ -18,7 +18,7 @@ const toc = [
   { id: "what-the-app-does", title: "What the app does" },
   { id: "on-device", title: "Information that stays on your device" },
   { id: "calendar-access", title: "Calendar access" },
-  { id: "location-groups", title: "Information sent to our servers (location groups)" },
+  { id: "location-groups", title: "Information sent to our servers" },
   { id: "service-providers", title: "Service providers" },
   { id: "google-limited-use", title: "Google user data (Limited Use)" },
   { id: "what-we-dont-do", title: "What we don't do" },
@@ -37,7 +37,7 @@ export default function NavigateMyDayPrivacyPage() {
       active="privacy"
       title="Privacy Policy"
       effectiveDate="October 29, 2026"
-      lastUpdated="October 29, 2026"
+      lastUpdated="December 7, 2026"
       toc={toc}
       otherDoc={{ href: "/apps/navigate/terms", title: "Terms of Use" }}
     >
@@ -90,7 +90,9 @@ export default function NavigateMyDayPrivacyPage() {
           </li>
           <li>
             your location, which is used only to estimate travel time and
-            suggest nearby addresses.
+            suggest nearby addresses. On Android, the start and end points of
+            a trip are sent to us to estimate travel time and are not stored
+            (see section 5).
           </li>
         </List>
         <p>
@@ -123,10 +125,24 @@ export default function NavigateMyDayPrivacyPage() {
         </p>
       </Section>
 
-      <Section id="location-groups" title="5. Information sent to our servers (location groups)">
+      <Section id="location-groups" title="5. Information sent to our servers">
         <p>
-          We receive information on our servers (fenna.tech/api) only when you
-          use location groups. In that case we receive:
+          We receive information on our servers (fenna.tech/api) in two cases:
+          travel times on Android, and location groups.
+        </p>
+        <p>
+          <strong className="text-[var(--color-text-primary)]">Travel times on Android.</strong> Android has
+          no built-in travel-time service, so the app sends us the start and
+          end coordinates of a trip, the travel mode and a random install
+          identifier (device ID). We round the coordinates to about 11 metres
+          and pass them to OpenRouteService, which returns a route. We keep the
+          result in memory for a few minutes so repeat requests are faster, and
+          don’t store or log the coordinates. The device ID is used only to
+          limit how many requests one install can make.
+        </p>
+        <p>
+          <strong className="text-[var(--color-text-primary)]">Location groups.</strong> When you use
+          location groups, we receive:
         </p>
         <List>
           <li>group names;</li>
@@ -163,7 +179,13 @@ export default function NavigateMyDayPrivacyPage() {
           </li>
           <li>
             <strong className="text-[var(--color-text-primary)]">Google</strong> – sign-in, the Google
-            Calendar API, and geocoding of shared group addresses.
+            Calendar API, and address suggestions (Google Places), which
+            receive the address text you type.
+          </li>
+          <li>
+            <strong className="text-[var(--color-text-primary)]">OpenRouteService</strong> (HeiGIT,
+            Germany) – travel times on Android. It receives the rounded start
+            and end points of a trip, not your device ID.
           </li>
           <li>
             <strong className="text-[var(--color-text-primary)]">Microsoft</strong> – sign-in and the
@@ -240,7 +262,7 @@ export default function NavigateMyDayPrivacyPage() {
         <p>
           We are based in Canada. Our service providers, Vercel and Neon, store
           and process location-group data in the United States, and Google,
-          Microsoft and Apple may process data in other countries. Those countries may have different data
+          Microsoft, Apple and OpenRouteService may process data in other countries. Those countries may have different data
           protection laws from where you live. Where the law requires it, we
           rely on safeguards such as the providers’ standard contractual
           clauses to protect data transferred from the EU or UK.
