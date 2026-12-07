@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  ArrowDownToLine,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -10,10 +11,13 @@ import {
   Receipt,
   ShieldCheck,
   Smartphone,
+  Terminal,
   WifiOff,
 } from "lucide-react";
 import { KineoChrome } from "@/components/kineo-chrome";
 import { KineoIcon } from "@/components/kineo-logo";
+import { KineoDownloadButton } from "@/components/kineo-download";
+import { KINEO_DOWNLOADS, MAC_REQUIREMENT } from "@/lib/kineo-downloads";
 
 export const metadata: Metadata = {
   title: {
@@ -57,10 +61,35 @@ const privacyPoints = [
 ];
 
 const platforms = [
-  { icon: Smartphone, name: "iPhone", note: "From the App Store." },
+  {
+    icon: Laptop,
+    name: "Mac",
+    note: MAC_REQUIREMENT,
+    href: KINEO_DOWNLOADS.mac,
+    action: "Download",
+  },
+  {
+    icon: Monitor,
+    name: "Windows",
+    note: "Installer for 64-bit Windows.",
+    href: KINEO_DOWNLOADS.windows,
+    action: "Download",
+  },
+  {
+    icon: Terminal,
+    name: "Linux",
+    note: "AppImage for 64-bit Linux.",
+    href: KINEO_DOWNLOADS.linux,
+    action: "Download",
+  },
+  {
+    icon: Smartphone,
+    name: "iPhone",
+    note: "Public beta through TestFlight.",
+    href: KINEO_DOWNLOADS.iphone,
+    action: "Join the public beta",
+  },
   { icon: Smartphone, name: "Android", note: "From Google Play." },
-  { icon: Laptop, name: "Mac", note: "Desktop app for macOS." },
-  { icon: Monitor, name: "Windows", note: "Desktop app for Windows." },
 ];
 
 /** Static, decorative note + invoice mock. kineō sky is scoped to this visual only. */
@@ -231,8 +260,8 @@ export default function KineoOverviewPage() {
               keeps a record of what’s been paid for your taxes.
             </p>
             <p>
-              It runs on your Mac or Windows computer and on your iPhone or
-              Android phone.
+              It runs on your Mac, Windows or Linux computer and on your iPhone.
+              Android is coming soon.
             </p>
           </div>
         </div>
@@ -276,7 +305,7 @@ export default function KineoOverviewPage() {
       </section>
 
       {/* ==================================================================
-          5. PLATFORMS (all coming soon)
+          5. DOWNLOADS (button for the visitor's OS, then every platform)
           ================================================================== */}
       <section
         aria-labelledby="kineo-download-heading"
@@ -296,7 +325,9 @@ export default function KineoOverviewPage() {
             </p>
           </div>
 
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <KineoDownloadButton />
+
+          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {platforms.map((p) => {
               const Icon = p.icon;
               return (
@@ -313,13 +344,28 @@ export default function KineoOverviewPage() {
                     </h3>
                     <p className="mt-0.5 text-sm text-[var(--color-text-secondary)]">{p.note}</p>
                   </div>
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
-                      aria-hidden="true"
-                    />
-                    Coming soon
-                  </span>
+                  {p.href ? (
+                    <a
+                      href={p.href}
+                      aria-label={`${p.action} for ${p.name}`}
+                      className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+                    >
+                      {p.action}
+                      {p.name === "iPhone" ? (
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </a>
+                  ) : (
+                    <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
+                        aria-hidden="true"
+                      />
+                      Coming soon
+                    </span>
+                  )}
                 </li>
               );
             })}
@@ -337,15 +383,14 @@ export default function KineoOverviewPage() {
               Join the beta
             </h2>
             <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-              kineō isn’t in the app stores yet. If you’d like to try it early,
-              email{" "}
+              kineō isn’t in the app stores yet. Download it above, or email{" "}
               <a
                 href="mailto:support@fenna.tech"
                 className="font-medium text-[var(--color-accent-text)] underline underline-offset-2 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-xs"
               >
                 support@fenna.tech
               </a>{" "}
-              and tell us which devices you use.
+              with questions or feedback.
             </p>
           </div>
 
