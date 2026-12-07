@@ -7,7 +7,6 @@ Thumbs.db
 .idea/
 *.log
 .env*
-!.env.example
 .turbo
 dist
 *.tsbuildinfo

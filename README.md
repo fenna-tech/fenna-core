@@ -51,7 +51,7 @@ Every request sends `X-Device-Id`. Group routes send `Authorization: Bearer <gro
 
 ```bash
 npm install
-cp .env.example .env.local    # set DATABASE_URL (and optionally GOOGLE_GEOCODING_KEY)
+# create .env.local with DATABASE_URL (optional: GOOGLE_GEOCODING_KEY, ORS_API_KEY, UPSTASH_REDIS_REST_URL/TOKEN)
 npm run migrate               # creates the nmd schema in Postgres
 npm run dev                   # http://localhost:3000
 npm test                      # runs API tests against in-process Postgres (PGlite), no DB needed
