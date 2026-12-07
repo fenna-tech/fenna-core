@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { createApp, type AppDeps } from "../src/api/app";
 import { migrate, type Db } from "../src/api/db/index";
@@ -116,14 +116,14 @@ describe("POST /groups/join status and code", () => {
 
   it("rate limited: 429 rate_limited with Retry-After seconds", async () => {
     const { g } = await group();
-    const seen: string[] = [];
+    const seen: unknown[] = [];
     limiter = async (k) => { seen.push(k); return { ok: false, retryAfterSeconds: 41.2 }; };
     const r = await call("POST", "/groups/join", { device: OTHER, body: { code: g.joinCode, deviceName: "iPad" } });
     expect(r.status).toBe(429);
     expect(r.body.code).toBe("rate_limited");
     expect(typeof r.body.error).toBe("string");
     expect(r.headers.get("Retry-After")).toBe("42");
-    expect(seen).toEqual([OTHER]);
+    expect(seen).toEqual([{ deviceId: OTHER, ip: undefined }]);
   });
 
   it("a 429 is not stored by the idempotency store, so a retry under the same key is evaluated again", async () => {
@@ -141,15 +141,17 @@ describe("POST /groups/join status and code", () => {
     expect(retry.body.group.id).toBe(g.id);
   });
 
-  it("without a limiter configured, join is never rate limited", async () => {
+  it("by default, join is limited to 20 attempts per device so codes can't be guessed", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
     const bare = createApp({ db: () => db, geocode: async () => null });
-    for (let i = 0; i < 5; i++) {
-      const res = await bare.request("/api/nmd/groups/join", {
-        method: "POST", headers: { "Content-Type": "application/json", "X-Device-Id": OTHER },
-        body: JSON.stringify({ code: "ZZZZZZ", deviceName: "iPad" }),
-      });
-      expect(res.status).toBe(404);
-    }
+    const guess = () => bare.request("/api/nmd/groups/join", {
+      method: "POST", headers: { "Content-Type": "application/json", "X-Device-Id": OTHER },
+      body: JSON.stringify({ code: "ZZZZZZ", deviceName: "iPad" }),
+    });
+    for (let i = 0; i < 20; i++) expect((await guess()).status).toBe(404);
+    const blocked = await guess();
+    expect(blocked.status).toBe(429);
+    expect(Number(blocked.headers.get("Retry-After"))).toBeGreaterThan(0);
   });
 });
 

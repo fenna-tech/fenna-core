@@ -182,6 +182,35 @@ describe("idempotency", () => {
   });
 });
 
+describe("input checks", () => {
+  it("rejects a day sheet date that doesn't exist with 400, not 500", async () => {
+    const { g, ownerToken } = await setup();
+    const r = await call("PUT", `/groups/${g.id}/daysheet/2026-02-30`, { token: ownerToken, body: { eventIds: [] } });
+    expect(r.status).toBe(400);
+    expect(r.body.code).toBe("bad_request");
+  });
+
+  it("rejects a PATCH that moves an event's end before its start", async () => {
+    const { g, ownerToken } = await setup();
+    const startsAt = "2026-10-24T10:00:00Z";
+    const ev = await call("POST", `/groups/${g.id}/events`, { token: ownerToken, body: {
+      title: "Doctor", address: "1200 Oak Ave", startsAt, endsAt: "2026-10-24T11:00:00Z" } });
+    const r = await call("PATCH", `/groups/${g.id}/events/${ev.body.event.id}`, { token: ownerToken, body: { endsAt: "2026-10-24T09:00:00Z" } });
+    expect(r.status).toBe(400);
+    const missing = await call("PATCH", `/groups/${g.id}/events/00000000-0000-4000-8000-000000000000`, { token: ownerToken, body: { title: "x" } });
+    expect(missing.status).toBe(404);
+  });
+
+  it("answers 409 when a client-chosen place id is reused without an Idempotency-Key", async () => {
+    const { g, ownerToken } = await setup();
+    const body = { id: "11111111-1111-4111-8111-111111111111", name: "Clinic", address: "1" };
+    expect((await call("POST", `/groups/${g.id}/places`, { token: ownerToken, body })).status).toBe(201);
+    const again = await call("POST", `/groups/${g.id}/places`, { token: ownerToken, body });
+    expect(again.status).toBe(409);
+    expect(again.body.code).toBe("conflict");
+  });
+});
+
 describe("members", () => {
   it("requires a device name or a verified account to create or join", async () => {
     expect((await call("POST", "/groups", { body: { name: "No identity" } })).status).toBe(400);
