@@ -8,7 +8,7 @@ export function KineoChrome({
   active,
 }: {
   children: React.ReactNode;
-  active?: "overview" | "privacy" | "tos";
+  active?: "overview" | "install" | "privacy" | "tos";
 }) {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
@@ -32,6 +32,9 @@ export function KineoChrome({
           </span>
           <NavLink href="/apps/kineo" active={active === "overview"}>
             Overview
+          </NavLink>
+          <NavLink href="/apps/kineo/install" active={active === "install"}>
+            Download
           </NavLink>
           <NavLink href="/apps/kineo/privacy" active={active === "privacy"}>
             Privacy
