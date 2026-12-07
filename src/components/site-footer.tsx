@@ -31,7 +31,7 @@ export function SiteFooter() {
           className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4 md:col-span-7"
         >
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+            <p className="text-xs font-medium text-[var(--color-text-muted)]">
               Products
             </p>
             <ul className="space-y-1 text-[var(--color-text-secondary)]">
@@ -79,7 +79,7 @@ export function SiteFooter() {
           </div>
 
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+            <p className="text-xs font-medium text-[var(--color-text-muted)]">
               Documentation
             </p>
             <ul className="space-y-1 text-[var(--color-text-secondary)]">
@@ -119,7 +119,7 @@ export function SiteFooter() {
           </div>
 
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+            <p className="text-xs font-medium text-[var(--color-text-muted)]">
               Legal
             </p>
             <ul className="space-y-1 text-[var(--color-text-secondary)]">
@@ -175,7 +175,7 @@ export function SiteFooter() {
           </div>
 
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+            <p className="text-xs font-medium text-[var(--color-text-muted)]">
               Company
             </p>
             <ul className="space-y-1 text-[var(--color-text-secondary)]">
