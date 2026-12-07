@@ -116,7 +116,7 @@ export function DdaDocsChrome({
               }
               return (
                 <div key={block.heading}>
-                  <p className="mb-2 px-2.5 text-[11px] font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
+                  <p className="mb-2 px-2.5 text-[11px] font-medium text-[var(--color-accent-text)]">
                     {block.heading}
                   </p>
                   <ul className="space-y-0.5">
@@ -211,7 +211,7 @@ export interface WorkflowStep {
 const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     number: "01",
-    role: "Clinic Staff",
+    role: "Clinic staff",
     tabLabel: "Create link",
     title: "Clinic generates a single-use private link",
     description:
@@ -239,7 +239,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
   },
   {
     number: "03",
-    role: "Direct Cloud Stream",
+    role: "Direct cloud stream",
     tabLabel: "Upload video",
     title: "Video streams directly into clinic storage",
     description:
@@ -253,7 +253,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
   },
   {
     number: "04",
-    role: "Automated Triage",
+    role: "Automated triage",
     tabLabel: "Sorted & notified",
     title: "Auto-named in OneDrive + instant clinical email alert",
     description:
@@ -294,7 +294,7 @@ export function GmaWorkflowStepper() {
       {/* Stepper Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] pb-4">
         <div>
-          <span className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
+          <span className="text-xs font-medium text-[var(--color-accent-text)]">
             Interactive Walkthrough
           </span>
           <h3 className="font-[family-name:var(--font-display)] text-xl font-medium text-[var(--color-text-primary)]">
@@ -334,7 +334,7 @@ export function GmaWorkflowStepper() {
               }`}
             >
               <span
-                className={`font-mono text-xs font-bold tabular-nums ${
+                className={`font-mono text-xs font-semibold tabular-nums ${
                   isSelected
                     ? "text-[var(--color-accent-text)]"
                     : "text-[var(--color-text-muted)]"
@@ -426,14 +426,14 @@ export function GmaWorkflowStepper() {
               <div className="space-y-1 pt-1">
                 <div className="h-2 w-full rounded-full bg-[var(--color-bg-surface)] overflow-hidden">
                   <div
-                    className="h-full bg-[var(--color-accent-solid)] transition-all duration-300 ease-out"
-                    style={{ width: `${simulatedProgress}%` }}
+                    className="h-full w-full origin-left bg-[var(--color-accent-solid)] transition-transform duration-300 ease-out rtl:origin-right"
+                    style={{ transform: `scaleX(${simulatedProgress / 100})` }}
                   />
                 </div>
                 <div className="flex items-center justify-between text-[11px] font-mono text-[var(--color-text-secondary)]">
                   <span>Chunk {simulatedProgress === 100 ? "4 of 4" : simulatedProgress > 20 ? "3 of 4" : "1 of 4"}</span>
                   <span className="font-bold text-[var(--color-accent-text)]">
-                    {simulatedProgress === 100 ? "✓ Complete — Token Retired" : `${simulatedProgress}% streamed`}
+                    {simulatedProgress === 100 ? "✓ Complete, token retired" : `${simulatedProgress}% streamed`}
                   </span>
                 </div>
               </div>

@@ -31,7 +31,7 @@ export default function InstallPage() {
       >
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-2 text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
+          <p className="mb-2 text-xs font-medium text-[var(--color-accent-text)]">
             fenna.tech / install hub
           </p>
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
@@ -49,7 +49,7 @@ export default function InstallPage() {
           <ul className="w-full space-y-6">
             {installableApps.map((app) => (
               <li key={app.slug} className="w-full">
-                <article className="surface-card card-outer-lg flex w-full min-h-[16rem] flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-150 motion-safe:hover:-translate-y-0.5 hover:border-[var(--color-border)] sm:p-7">
+                <article className="surface-card card-outer-lg flex w-full min-h-[16rem] flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border)] sm:p-7">
                   <div className="space-y-5">
                     {/* Status header with redundant visual cue + platform tag */}
                     <div className="flex flex-wrap items-center justify-between gap-2">

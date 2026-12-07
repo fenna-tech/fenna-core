@@ -30,7 +30,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
               {/* Left Column: Mission, Headline, CTAs & Proof Strip (7 cols) */}
               <div className="space-y-6 lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-3.5 py-1 text-xs font-medium tracking-[0.04em] text-[var(--color-text-secondary)] shadow-[var(--shadow-card)]">
+                <div className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-secondary)]">
                   <span
                     className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-text)]"
                     aria-hidden="true"
@@ -39,7 +39,7 @@ export default function HomePage() {
                 </div>
 
                 <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl md:text-6xl [text-wrap:balance]">
-                  Quiet software for real-world care.
+                  Quiet software for real-world care
                 </h1>
 
                 <p className="max-w-[58ch] text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
@@ -63,7 +63,7 @@ export default function HomePage() {
                     href="/apps/upload"
                     className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
                   >
-                    Inspect Upload Portal
+                    See the upload portal
                   </Link>
                 </div>
 
@@ -114,11 +114,11 @@ export default function HomePage() {
               {/* Section Header */}
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+                  <p className="text-xs font-medium text-[var(--color-text-muted)]">
                     Software suite
                   </p>
                   <h2 className="mt-1.5 font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
-                    Three focused products. Zero bloat.
+                    Three products, one workflow each
                   </h2>
                 </div>
                 <p className="max-w-[46ch] text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
@@ -308,7 +308,7 @@ export default function HomePage() {
               {/* 3 Principles Grid (7 cols) */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
                 <div className="space-y-2.5 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 shadow-[var(--shadow-card)]">
-                  <div className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-terra-text)]">
+                  <div className="text-xs font-medium text-[var(--color-terra-text)]">
                     01 · Human first
                   </div>
                   <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[var(--color-text-primary)]">
@@ -321,7 +321,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-2.5 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 shadow-[var(--shadow-card)]">
-                  <div className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-terra-text)]">
+                  <div className="text-xs font-medium text-[var(--color-terra-text)]">
                     02 · Custody
                   </div>
                   <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[var(--color-text-primary)]">
@@ -334,7 +334,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-2.5 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 shadow-[var(--shadow-card)]">
-                  <div className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-terra-text)]">
+                  <div className="text-xs font-medium text-[var(--color-terra-text)]">
                     03 · Craft
                   </div>
                   <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[var(--color-text-primary)]">
@@ -350,7 +350,7 @@ export default function HomePage() {
               {/* Spotlight Card: Neutral Obsidian Contrast Card (5 cols) */}
               <div className="flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-spotlight)] p-6 text-[var(--color-text-on-spotlight)] shadow-[var(--shadow-raised)] sm:p-8 lg:col-span-5">
                 <div className="space-y-2.5">
-                  <span className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--stone-300)]">
+                  <span className="text-xs font-medium text-[var(--stone-300)]">
                     Tailored deployments
                   </span>
                   <h3 className="font-[family-name:var(--font-display)] text-2xl font-medium sm:text-3xl [text-wrap:balance]">
@@ -432,7 +432,7 @@ function ProductWorkbench() {
     <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-4 shadow-[var(--shadow-raised)]">
       {/* Workbench Tab Switcher Header */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-separator)] pb-3">
-        <span className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+        <span className="text-xs font-medium text-[var(--color-text-muted)]">
           Product Preview
         </span>
 

@@ -88,20 +88,16 @@ export default function DdaLandingPage() {
             1. HERO SECTION WITH CONCENTRIC SUMMARY CARD
             ================================================================== */}
         <section className="relative overflow-hidden border-b border-[var(--color-border-subtle)]">
-          <div
-            aria-hidden="true"
-            className="hero-glow pointer-events-none absolute inset-0 opacity-80"
-          />
           <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-6 py-16 md:grid-cols-[1.2fr_0.8fr] md:px-10 md:py-20 items-center">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-accent-border)] bg-[var(--color-accent-subtle)] px-3 py-1 text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
-                Secure Upload Portal · Live Deployment
+              <div className="text-sm font-medium text-[var(--color-accent-text)]">
+                Secure Upload Portal · live deployment
               </div>
 
               <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
                 Collect sensitive files{" "}
                 <span className="text-[var(--color-accent-text)]">
-                  without the hassle.
+                  without the hassle
                 </span>
               </h1>
 
@@ -170,7 +166,7 @@ export default function DdaLandingPage() {
             ================================================================== */}
         <section className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10">
           <div className="space-y-2">
-            <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
+            <p className="text-xs font-medium text-[var(--color-accent-text)]">
               Core capabilities
             </p>
             <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
@@ -211,7 +207,7 @@ export default function DdaLandingPage() {
         <section className="border-y border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/40">
           <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10 space-y-10">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-accent-text)]">
                 <FileCheck className="h-4 w-4 text-[var(--color-accent-text)]" aria-hidden="true" />
                 In use today · Clinical production
               </div>
@@ -235,7 +231,7 @@ export default function DdaLandingPage() {
 
             {/* 4-Card Overview Progression */}
             <div className="space-y-4 pt-4">
-              <h3 className="text-sm font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+              <h3 className="text-sm font-medium text-[var(--color-text-muted)]">
                 Workflow Overview At A Glance
               </h3>
               <ol className="grid gap-4 md:grid-cols-2">
@@ -247,7 +243,7 @@ export default function DdaLandingPage() {
                       className="surface-card rounded-[24px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-2xs"
                     >
                       <div className="mb-4 flex items-center gap-3">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-accent-solid)] font-mono text-xs font-bold tabular-nums text-[var(--color-text-on-accent)]">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-accent-solid)] font-mono text-xs font-semibold tabular-nums text-[var(--color-text-on-accent)]">
                           {step.number}
                         </span>
                         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)]">
@@ -276,7 +272,7 @@ export default function DdaLandingPage() {
             {/* Left Column: Role-Based Documentation Links (7 cols) */}
             <div className="lg:col-span-7 space-y-4">
               <div className="space-y-1">
-                <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
+                <p className="text-xs font-medium text-[var(--color-accent-text)]">
                   Built For Care Teams
                 </p>
                 <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-3xl [text-wrap:balance]">
