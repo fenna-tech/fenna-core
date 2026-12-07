@@ -14,8 +14,7 @@ Unified Next.js application for the [fenna.tech](https://fenna.tech) company sit
 | `/apps/navigate/install` | Redirects to NavigateMyDay on TestFlight (aliased at `/apps/navigate/beta`) |
 | `/apps/navigate/privacy` | NavigateMyDay Privacy Policy |
 | `/apps/navigate/terms` | NavigateMyDay Terms of Use |
-| `/apps/upload` | Plain-language landing page for the Secure Upload Portal |
-| `/apps/upload/docs` | Public product docs (customer-facing) |
+| `/apps/upload` | Plain-language landing page for the Secure Upload Portal (old `/apps/upload/docs` links redirect here) |
 | `/apps/upload/dda` | Redirects to [upload.develop.bc.ca/docs](https://upload.develop.bc.ca/docs) (admin sign-in) |
 | `/api/nmd/*` | NavigateMyDay location-groups + delta-sync API |
 | `/api/health` | Database health check |
@@ -52,7 +51,7 @@ Every request sends `X-Device-Id`. Group routes send `Authorization: Bearer <gro
 
 ```bash
 npm install
-cp .env.example .env.local    # set DATABASE_URL (and optionally GOOGLE_GEOCODING_KEY)
+# create .env.local with DATABASE_URL (optional: GOOGLE_GEOCODING_KEY, ORS_API_KEY, UPSTASH_REDIS_REST_URL/TOKEN)
 npm run migrate               # creates the nmd schema in Postgres
 npm run dev                   # http://localhost:3000
 npm test                      # runs API tests against in-process Postgres (PGlite), no DB needed
@@ -66,8 +65,6 @@ npm run typecheck
 npm run lint
 npm test
 ```
-
-Docs search is indexed with Pagefind via the `postbuild` script.
 
 ## Deploy (Single Vercel Project)
 
@@ -96,9 +93,6 @@ npm run migrate:portal -- --apply --geocode
 - Hono + Postgres (`postgres.js`) for `/api/*`
 - Tailwind CSS 4
 - Framer Motion + Lucide icons
-- Nextra 4.5 docs theme + Pagefind search (`/apps/upload/docs`)
-
-> Nextra is **exact-pinned to 4.5.1** (not `^4.5.1`). Version 4.6.x breaks docs prerender under Zod 4.4 (`Layout` children validation). A root `overrides` entry keeps installs honest on Vercel.
 
 ## Brand
 
