@@ -90,10 +90,6 @@ export default function DdaLandingPage() {
         <section className="relative overflow-hidden border-b border-[var(--color-border-subtle)]">
           <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-6 py-16 md:grid-cols-[1.2fr_0.8fr] md:px-10 md:py-20 items-center">
             <div className="space-y-6">
-              <div className="text-sm font-medium text-[var(--color-accent-text)]">
-                Secure Upload Portal · live deployment
-              </div>
-
               <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
                 Collect sensitive files{" "}
                 <span className="text-[var(--color-accent-text)]">
