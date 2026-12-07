@@ -33,10 +33,6 @@ const svgOpen = (viewBox, size) =>
   (size ? ` width="${size}" height="${size}"` : "") +
   ' fill="none">';
 
-/** Standalone mark, transparent background, generous icon safe area. */
-const mark = (color, size) =>
-  `${svgOpen("0 0 100 100", size)}${strokes(color)}</svg>`;
-
 /** Tight crop for favicons so the glyph fills the pixel grid. */
 const markTight = (color, size) =>
   `${svgOpen("6.5 6.5 88 88", size)}${strokes(color)}</svg>`;
@@ -83,14 +79,6 @@ const APPS = [
     og: { title: "fenna.tech", tagline: "Simple software for real-world care.", alt: "fenna.tech: simple software for real-world care" },
   },
 ];
-
-console.log("brand source →");
-await write("brand/fenna-mark.svg", mark(FOREST));
-await write("brand/fenna-mark-cream.svg", mark(CREAM));
-await write("brand/fenna-mark-moss.svg", mark(MOSS));
-await write("brand/fenna-tile.svg", tile());
-await write("brand/fenna-mark.png", await toPng(mark(FOREST), 1024));
-await write("brand/fenna-tile.png", await toPng(tile(), 1024));
 
 for (const app of APPS) {
   console.log(`\n${app.dir} →`);
@@ -139,67 +127,6 @@ for (const app of APPS) {
   await write(
     `${app.dir}/src/app/opengraph-image.alt.txt`,
     app.og.alt,
-  );
-}
-
-// Preview sheet so the set can be eyeballed without opening every file
-{
-  console.log("\npreview →");
-  const font = "Avenir Next, Futura, Helvetica Neue, Arial, sans-serif";
-  const label = (x, y, t) =>
-    `<text x="${x}" y="${y}" font-family="${font}" font-size="15" font-weight="500" fill="${FOREST}" opacity="0.55">${t}</text>`;
-
-  const header = `<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430">
-    <rect width="860" height="430" fill="#FFFFFF"/>
-    <rect x="0" y="0" width="860" height="120" fill="${CREAM}"/>
-    <g transform="translate(40 18) scale(0.84)">${strokes(FOREST)}</g>
-    <text x="150" y="62" font-family="${font}" font-size="34" font-weight="600" fill="${FOREST}">fenna.tech</text>
-    <text x="150" y="90" font-family="${font}" font-size="17" fill="${MOSS}">fern-frond f · monoline mark</text>
-    ${label(40, 160, "Mark")}
-    ${label(190, 160, "Tile")}
-    ${label(340, 160, "Reverse")}
-    ${label(40, 320, "Favicon · 48 / 32 / 24 / 16")}
-    ${label(500, 160, "Palette")}
-    <g font-family="${font}" font-size="13" fill="${FOREST}">
-      <rect x="500" y="175" width="46" height="46" rx="8" fill="${FOREST}"/>
-      <text x="556" y="196">Forest</text><text x="556" y="213" opacity="0.5">#1F3D2B</text>
-      <rect x="500" y="231" width="46" height="46" rx="8" fill="${MOSS}"/>
-      <text x="556" y="252">Moss</text><text x="556" y="269" opacity="0.5">#5F8F6B</text>
-      <rect x="500" y="287" width="46" height="46" rx="8" fill="${CREAM}" stroke="${FOREST}" stroke-opacity="0.15"/>
-      <text x="556" y="308">Cream</text><text x="556" y="325" opacity="0.5">#F4F1EA</text>
-    </g>
-  </svg>`;
-
-  const composites = [
-    { input: await toPng(mark(FOREST), 110), left: 40, top: 175 },
-    { input: await toPng(tile(110), 110), left: 190, top: 175 },
-    { input: await toPng(tile(110, { radius: 0.5 }), 110), left: 340, top: 175 },
-  ];
-  let x = 40;
-  for (const s of [48, 32, 24, 16]) {
-    composites.push({
-      input: await toPng(markTight(FOREST), s),
-      left: x,
-      top: 340 + (48 - s),
-    });
-    x += s + 20;
-  }
-
-  await write(
-    "brand/preview.png",
-    await sharp(Buffer.from(header), { density: 144 })
-      .resize(860, 430)
-      .composite(
-        await Promise.all(
-          composites.map(async (c) => ({
-            ...c,
-            left: c.left,
-            top: c.top,
-          })),
-        ),
-      )
-      .png()
-      .toBuffer(),
   );
 }
 

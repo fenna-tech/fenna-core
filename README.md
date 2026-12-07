@@ -96,7 +96,7 @@ npm run migrate:portal -- --apply --geocode
 
 ## Brand
 
-The mark is a lowercase **f** whose terminal unfurls like a fern fiddlehead — a nod to *fenna* and the green fauna palette. Master vectors live in `brand/`. Regenerate derived assets with:
+The mark is a lowercase **f** whose terminal unfurls like a fern fiddlehead — a nod to *fenna* and the green fauna palette. Regenerate the icons and social images with:
 
 ```bash
 node scripts/generate-brand.mjs
