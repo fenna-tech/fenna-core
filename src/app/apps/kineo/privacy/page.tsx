@@ -34,7 +34,7 @@ export default function KineoPrivacyPage() {
       product="kineo"
       active="privacy"
       title="Privacy policy"
-      lastUpdated="November 13, 2026"
+      lastUpdated="December 7, 2026"
       toc={toc}
       otherDoc={{ href: "/apps/kineo/terms", title: "Terms of use" }}
     >
@@ -135,10 +135,11 @@ export default function KineoPrivacyPage() {
             on.
           </li>
           <li>
-            On our server, in British Columbia, Canada. Changes you make are
-            sent over an encrypted connection to a server we operate in British
-            Columbia. If we move to another host, your data will stay in Canada,
-            and we’ll update this policy first.
+            On our server, in Toronto, Ontario, Canada. Changes you make are
+            sent over an encrypted connection to a server we operate in Toronto,
+            Ontario, in Oracle Cloud’s Canada Southeast region. If we move to
+            another host, your data will stay in Canada, and we’ll update this
+            policy first.
           </li>
           <li>
             Backups. We back up the server’s data every night. Backups are
