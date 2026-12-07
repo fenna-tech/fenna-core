@@ -226,12 +226,6 @@ export function SiteHeader({ active }: SiteHeaderProps) {
         {/* Desktop Right Action Cluster */}
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
-          <Link
-            href="/apps/install"
-            className="inline-flex min-h-9 items-center rounded-full bg-[var(--color-cta-primary-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--color-cta-primary-text)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-cta-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-          >
-            Install apps
-          </Link>
         </div>
 
         {/* Mobile Action Controls: ThemeToggle + Mobile Menu Button */}

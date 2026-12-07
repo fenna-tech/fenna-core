@@ -23,9 +23,9 @@ const text = (html: string) =>
     .replace(/\s+/g, " ");
 const hrefs = (html: string) => [...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
 
+const HUB = "src/app/apps/install/page.tsx";
 const PAGES = {
   overview: "src/app/apps/kineo/page.tsx",
-  install: "src/app/apps/kineo/install/page.tsx",
   privacy: "src/app/apps/kineo/privacy/page.tsx",
   terms: "src/app/apps/kineo/terms/page.tsx",
 };
@@ -124,7 +124,7 @@ describe("LegalDoc + chrome", () => {
   });
   it("KineoChrome links Overview / Privacy / Terms", () => {
     const src = read("src/components/kineo-chrome.tsx");
-    for (const l of ["Overview", "Download", "Privacy", "Terms", "/apps/kineo", "/apps/kineo/install", "/apps/kineo/privacy", "/apps/kineo/terms"]) {
+    for (const l of ["Overview", "Privacy", "Terms", "/apps/kineo", "/apps/kineo/privacy", "/apps/kineo/terms"]) {
       expect(src).toContain(l);
     }
   });
@@ -230,16 +230,16 @@ describe("legal text fidelity to source markdown", () => {
 });
 
 describe("kineo downloads", () => {
-  it("overview links to the install page", async () => {
-    expect(hrefs(await render(PAGES.overview))).toContain("/apps/kineo/install");
+  it("overview links to the Install hub", async () => {
+    expect(hrefs(await render(PAGES.overview))).toContain("/apps/install#kineo");
   });
 
-  it("install page links the pinned v0.1.5 assets and the iPhone public beta", async () => {
-    const links = hrefs(await render(PAGES.install));
+  it("Install hub links the pinned v0.1.5 assets and the iPhone public beta", async () => {
+    const links = hrefs(await render(HUB));
     for (const f of ["Kineo_0.1.5_universal.dmg", "Kineo_0.1.5_x64-setup.exe", "Kineo_0.1.5_amd64.AppImage"])
       expect(links).toContain(`https://github.com/fenna-tech/kineo/releases/download/v0.1.5/${f}`);
     expect(links).toContain("https://testflight.apple.com/join/dcPAtGS8");
-    expect(text(await render(PAGES.install))).toContain("Requires macOS 11 Big Sur or later");
+    expect(text(await render(HUB))).toContain("Requires macOS 11 Big Sur or later");
   });
 
   it("detects the visitor's OS", async () => {

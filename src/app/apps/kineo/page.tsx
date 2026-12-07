@@ -266,7 +266,7 @@ export default function KineoOverviewPage() {
       </section>
 
       {/* ==================================================================
-          5. DOWNLOAD CTA (full list lives on /apps/kineo/install)
+          5. DOWNLOAD CTA (full list lives on /apps/install#kineo)
           ================================================================== */}
       <section className="border-t border-[var(--color-separator)] bg-[var(--color-bg-subtle)]/50">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-16">
@@ -279,7 +279,7 @@ export default function KineoOverviewPage() {
             </p>
           </div>
           <Link
-            href="/apps/kineo/install"
+            href="/apps/install#kineo"
             className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
           >
             Go to downloads
@@ -298,7 +298,7 @@ export default function KineoOverviewPage() {
               Join the beta
             </h2>
             <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-              kineō isn’t in the app stores yet. Download it from the install page, or email{" "}
+              kineō isn’t in the app stores yet. Download it from the Install hub, or email{" "}
               <a
                 href="mailto:support@fenna.tech"
                 className="font-medium text-[var(--color-accent-text)] underline underline-offset-2 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-xs"
