@@ -17,7 +17,7 @@ export const installableApps: InstallableApp[] = [
     slug: "navigate",
     name: "NavigateMyDay",
     description:
-      "Your calendar stops and go-to places, ready for one-tap turn-by-turn directions. Includes today's calendar stop extractor, pinned clinic locations, delta-synced team location groups, and Apple Maps or Google Maps handoff.",
+      "Your calendar stops and go-to places, ready for one-tap turn-by-turn directions. It picks out today's stops from your calendar, keeps your pinned clinic locations and shared team location groups, and hands off to Apple Maps or Google Maps.",
     logo: "/navigate/app-icon.png",
     href: NAVIGATE_TESTFLIGHT_URL,
     installPath: "/apps/navigate/install",

@@ -21,11 +21,11 @@ import { NAVIGATE_TESTFLIGHT_URL } from "@/lib/navigate-testflight";
 import { KINEO_DOWNLOADS, MAC_REQUIREMENT } from "@/lib/kineo-downloads";
 
 export const metadata: Metadata = {
-  title: "Install Hub",
+  title: "Install hub",
   description:
     "Download fenna.tech applications or join public betas, including kineō and NavigateMyDay.",
   openGraph: {
-    title: "Install Hub · fenna.tech",
+    title: "Install hub · fenna.tech",
     description:
       "Download fenna.tech applications or join public betas, including kineō and NavigateMyDay.",
     url: "https://fenna.tech/apps/install",
@@ -79,12 +79,11 @@ export default function InstallPage() {
             fenna.tech / install hub
           </p>
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
-            Download &amp; Beta Hub
+            Downloads and betas
           </h1>
           <p className="mt-3 text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
-            Download fenna.tech mobile tools or join early public betas. Web-based
-            clinical portals stream directly in your browser with no installation
-            required.
+            Download fenna.tech apps or join a public beta. The web portals run in
+            your browser, so there’s nothing to install for those.
           </p>
         </div>
 
@@ -102,7 +101,7 @@ export default function InstallPage() {
                           className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
                           aria-hidden="true"
                         />
-                        {app.badge === "Beta" ? "Public Beta · TestFlight" : app.badge}
+                        {app.badge === "Beta" ? "Public beta · TestFlight" : app.badge}
                       </span>
                       <span className="font-mono text-xs tabular-nums text-[var(--color-text-muted)]">
                         {app.platform}
@@ -260,9 +259,9 @@ export default function InstallPage() {
                     </span>
                   </div>
                   <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                    Families and clinics use the Secure Upload Portal directly in
-                    any desktop or mobile browser via private single-use links—no
-                    app download or account setup needed.
+                    Families and clinics open the Secure Upload Portal in any
+                    desktop or mobile browser from a private, single-use link.
+                    There’s no app to download and no account to set up.
                   </p>
                 </div>
               </div>

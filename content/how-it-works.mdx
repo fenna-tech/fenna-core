@@ -1,6 +1,6 @@
 # How it works
 
-A secure upload portal is a small bridge between someone outside your organization and cloud storage you already trust.
+A secure upload portal sits between someone outside your organization and cloud storage you already use.
 
 ```text
 Outside sender  ──opens private link──►  Upload page
@@ -19,7 +19,7 @@ Outside sender  ──opens private link──►  Upload page
 | Private link | A temporary web address tied to one person or case |
 | Upload page | Where the sender chooses a file and any details you ask for |
 | Admin console | Where your staff create links, review status, and adjust settings |
-| Cloud storage | Where finished files land — for example OneDrive via Microsoft Graph |
+| Cloud storage | Where finished files land, for example OneDrive via Microsoft Graph |
 | Session store | A short-lived store (commonly Redis) that remembers links and settings |
 | Email service | Optional notifications when a file arrives (for example Azure Communication Services) |
 
@@ -27,7 +27,7 @@ Outside sender  ──opens private link──►  Upload page
 
 | State | Meaning |
 | --- | --- |
-| Provisioning | Brand new — may wait a short buffer before it accepts uploads |
+| Provisioning | Brand new, and may wait a short time before it accepts uploads |
 | Pending / active | Ready for the sender to upload |
 | Used | A file was successfully finished |
 | Expired | The configured lifetime ended before a successful upload |
