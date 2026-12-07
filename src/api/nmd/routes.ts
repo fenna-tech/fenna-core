@@ -5,7 +5,8 @@ import { requireDevice, requireMember, type NmdEnv, type Role } from "./auth";
 import { idempotency } from "./idempotency";
 import { daySheetOut, eventOut, groupOut, memberOut, placeOut } from "./serialize";
 import { identityFields, resolveIdentity, type Identity, type TokenVerifier } from "./identity";
-import { enforceRateLimit, type RateLimiter } from "./ratelimit";
+import { enforceRateLimit, type CallerLimiter } from "./ratelimit";
+import { clientIp } from "./eta";
 import { runSync } from "./sync";
 import { fail, hashToken, newId, newJoinCode, newToken, normalizeCode } from "./util";
 
@@ -25,8 +26,14 @@ const isoDate = z.iso.datetime({ offset: true });
 
 const identityParams = (who: Identity) => [who.deviceName, who.provider, who.subject, who.email];
 
+/** A client-chosen id that is already taken (e.g. a retry after its Idempotency-Key expired) is a 409, not a 500. */
+const duplicateId = (what: string) => (err: { code?: string }): never => {
+  if (err?.code === "23505") fail(409, "conflict", `A ${what} with that id already exists.`);
+  throw err;
+};
+
 /** NavigateMyDay routes, mounted at /nmd. */
-export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier, joinLimiter?: RateLimiter) {
+export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier, joinLimiter?: CallerLimiter) {
   const app = new Hono<NmdEnv>();
   app.use("*", requireDevice, idempotency);
 
@@ -69,10 +76,10 @@ export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier, joinLimiter?
    * (it keeps its role and gets a fresh token; the previous token stops working).
    * 404 invalid_code: no live group has that code (never issued, rotated, or the group was deleted).
    * 403 join_blocked: the owner removed this device, or this account on another device.
-   * 429 rate_limited (+ Retry-After): only when a limiter is configured; none is by default.
+   * 429 rate_limited (+ Retry-After): too many join attempts from this device or IP (stops code guessing).
    */
   app.post("/groups/join", async (c) => {
-    await enforceRateLimit(joinLimiter, c.var.deviceId);
+    await enforceRateLimit(joinLimiter, { deviceId: c.var.deviceId, ip: clientIp(c.req.raw) });
     const b = await body(c.req.raw, z.object({ code: z.string().min(4).max(20), asViewer: z.boolean().optional(), ...identityFields }));
     const db = c.var.db;
     const [g] = await db.query<Row>("SELECT * FROM nmd.groups WHERE join_code = $1 AND deleted_at IS NULL", [normalizeCode(b.code)]);
@@ -188,7 +195,7 @@ export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier, joinLimiter?
       `INSERT INTO nmd.places (id, group_id, name, address, lat, lng) VALUES ($1, $2, $3, $4, $5, $6)
        RETURNING *, change_seq::text AS seq`,
       [b.id ?? newId(), c.req.param("id"), b.name, b.address, geo?.lat ?? null, geo?.lng ?? null],
-    );
+    ).catch(duplicateId("place"));
     return c.json({ place: placeOut(p!), changeSeq: p!.seq }, 201);
   });
 
@@ -226,7 +233,7 @@ export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier, joinLimiter?
       `INSERT INTO nmd.events (id, group_id, title, address, lat, lng, starts_at, ends_at)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *, change_seq::text AS seq`,
       [b.id ?? newId(), c.req.param("id"), b.title, b.address, geo?.lat ?? null, geo?.lng ?? null, b.startsAt, b.endsAt],
-    );
+    ).catch(duplicateId("event"));
     return c.json({ event: eventOut(e!), changeSeq: e!.seq }, 201);
   });
 
@@ -238,11 +245,17 @@ export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier, joinLimiter?
               lat = CASE WHEN $4::text IS NULL THEN lat ELSE $5 END,
               lng = CASE WHEN $4::text IS NULL THEN lng ELSE $6 END,
               starts_at = COALESCE($7, starts_at), ends_at = COALESCE($8, ends_at)
-        WHERE id = $2 AND group_id = $1 AND deleted_at IS NULL RETURNING *, change_seq::text AS seq`,
+        WHERE id = $2 AND group_id = $1 AND deleted_at IS NULL
+          AND COALESCE($8::timestamptz, ends_at) >= COALESCE($7::timestamptz, starts_at) RETURNING *, change_seq::text AS seq`,
       [c.req.param("id"), c.req.param("eventId"), b.title ?? null, b.address ?? null,
        geo?.lat ?? null, geo?.lng ?? null, b.startsAt ?? null, b.endsAt ?? null],
     );
-    if (!e) fail(404, "not_found", "Event not found.");
+    if (!e) {
+      const [exists] = await c.var.db.query("SELECT 1 FROM nmd.events WHERE id = $2 AND group_id = $1 AND deleted_at IS NULL",
+        [c.req.param("id"), c.req.param("eventId")]);
+      if (exists) fail(400, "bad_request", "endsAt must be after startsAt.");
+      fail(404, "not_found", "Event not found.");
+    }
     return c.json({ event: eventOut(e), changeSeq: e.seq });
   });
 
@@ -258,7 +271,7 @@ export function nmdRoutes(geocode: Geocoder, verify: TokenVerifier, joinLimiter?
 
   app.put("/groups/:id/daysheet/:date", requireMember("editor"), async (c) => {
     const date = c.req.param("date");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail(400, "bad_request", "Date must be YYYY-MM-DD.");
+    if (!z.iso.date().safeParse(date).success) fail(400, "bad_request", "Date must be a real YYYY-MM-DD date.");
     const b = await body(c.req.raw, z.object({ eventIds: z.array(z.string()).max(200) }));
     const groupId = c.req.param("id");
     const ids = [...new Set(b.eventIds)];

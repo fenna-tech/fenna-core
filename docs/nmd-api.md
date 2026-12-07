@@ -15,7 +15,7 @@ Source of truth for the NavigateMyDay mobile app's server API. Routes live in `s
 | `unauthorized` | 401 | Missing, invalid, replaced or unverifiable token |
 | `forbidden` | 403 | Valid token, insufficient role |
 | `not_found` | 404 | Unknown route, place, event or member; group was deleted |
-| `conflict` | 409 | Owner tried to leave or remove themself |
+| `conflict` | 409 | Owner tried to leave or remove themself; a place or event `id` the client chose is already taken |
 | `gone` | 410 | `/sync` cursor is invalid; resync from scratch |
 | `server` | 500 | Unhandled error |
 | `invalid_code` | 404 | `/groups/join`: no live group has that join code |
@@ -75,7 +75,7 @@ A member who left on their own (not removed by the owner) can rejoin; only owner
 
 Answers below come from the code, not from intent.
 
-**(a) Rate limits and the 429 body.** Only `GET /api/nmd/eta` is rate limited: 60 requests per 10 minutes per `X-Device-Id` and 120 per 10 minutes per client IP (both must pass). Every other `/api/nmd/*` route has no limit in this repo. `/groups/join` accepts an injected limiter (`joinLimiter` in `createApp`) that produces the same 429, but none is wired in production, so join never returns 429 today. Platform-level limiting (for example a Vercel firewall rule) is outside the repo and not visible here. The 429 body is always `{ "error": "Too many requests. Try again shortly.", "code": "rate_limited" }` with `Retry-After` in whole seconds (at least 1). Details for eta are under [GET /api/nmd/eta](#get-apinmdeta).
+**(a) Rate limits and the 429 body.** `GET /api/nmd/eta` allows 60 requests per 10 minutes per `X-Device-Id` and 120 per 10 minutes per client IP (both must pass). `POST /api/nmd/groups/join` allows 20 attempts per 10 minutes per device and 60 per IP, so join codes can't be guessed by brute force. Both share counts across instances through Upstash when it is configured, and fall back to per-instance counters otherwise. Every other `/api/nmd/*` route has no limit in this repo. Platform-level limiting (for example a Vercel firewall rule) is outside the repo and not visible here. The 429 body is always `{ "error": "Too many requests. Try again shortly.", "code": "rate_limited" }` with `Retry-After` in whole seconds (at least 1). Details for eta are under [GET /api/nmd/eta](#get-apinmdeta).
 
 **(b) Which routes can return 410 `gone`.** Only `POST /api/nmd/sync`, when `cursor` is not a valid cursor (`decodeCursor` in `src/api/nmd/util.ts`). Nothing else emits 410. A stored 410 is replayable through the idempotency store like any other status below 500.
 
