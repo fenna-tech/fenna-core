@@ -2,7 +2,7 @@ Skip to content
 
 # Privacy policy
 
-Last updated November 13, 2026
+Last updated December 7, 2026
 
 ## Who we are
 
@@ -44,7 +44,7 @@ You are responsible for your patients' information. As the physiotherapist, you 
 
 - On your devices. Each device you sign in on keeps a copy of your practice, so kineō works without an internet connection. Signing out removes it from that device. On a phone, it's protected by the phone's own encryption, which is on whenever the phone has a passcode. On a computer, it's protected by your computer's disk encryption (FileVault on a Mac, BitLocker on Windows); turn that on.
 
-- On our server, in British Columbia, Canada. Changes you make are sent over an encrypted connection to a server we operate in British Columbia. If we move to another host, your data will stay in Canada, and we'll update this policy first.
+- On our server, in Toronto, Ontario, Canada. Changes you make are sent over an encrypted connection to a server we operate in Toronto, Ontario, in Oracle Cloud's Canada Southeast region. If we move to another host, your data will stay in Canada, and we'll update this policy first.
 
 - Backups. We back up the server's data every night. Backups are encrypted, and only we hold the key that can read them. They're kept in Canada.
 
