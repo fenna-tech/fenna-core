@@ -104,11 +104,11 @@ export default function NavigateDocsPage() {
       {/* Product features & Beta download section */}
       <section className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/40">
         <div className="mx-auto w-full max-w-3xl px-6 py-14 md:px-10 md:py-16">
-          <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
+          <p className="text-xs font-medium text-[var(--color-accent-text)]">
             Beta on iOS
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-3xl [text-wrap:balance]">
-            Your day. One tap from directions.
+            Your day, one tap from directions
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
             Calendars tell you when. Maps tell you how. NavigateMyDay bridges

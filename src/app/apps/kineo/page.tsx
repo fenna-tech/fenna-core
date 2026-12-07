@@ -170,7 +170,7 @@ export default function KineoOverviewPage() {
             </div>
 
             <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
-              Less paperwork, more patients.
+              Less paperwork, more patients
             </h1>
 
             <p className="max-w-[54ch] text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
@@ -208,7 +208,7 @@ export default function KineoOverviewPage() {
           ================================================================== */}
       <section className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 md:px-10">
         <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+          <p className="text-xs font-medium text-[var(--color-text-muted)]">
             Notes &amp; invoicing
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">

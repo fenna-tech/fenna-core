@@ -65,7 +65,7 @@ describe("overview page (/apps/kineo)", () => {
 
   it("renders hero, sections, audience, privacy, platforms, beta", async () => {
     const t = text(await render(PAGES.overview));
-    expect(t).toContain("Less paperwork, more patients.");
+    expect(t).toContain("Less paperwork, more patients");
     for (const s of ["Visit notes", "Invoicing", "Works offline"]) expect(t).toContain(s);
     expect(t).toContain("Built for solo physios in BC");
     expect(t.toLowerCase()).toContain("privacy");
