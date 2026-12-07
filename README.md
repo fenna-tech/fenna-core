@@ -14,8 +14,7 @@ Unified Next.js application for the [fenna.tech](https://fenna.tech) company sit
 | `/apps/navigate/install` | Redirects to NavigateMyDay on TestFlight (aliased at `/apps/navigate/beta`) |
 | `/apps/navigate/privacy` | NavigateMyDay Privacy Policy |
 | `/apps/navigate/terms` | NavigateMyDay Terms of Use |
-| `/apps/upload` | Plain-language landing page for the Secure Upload Portal |
-| `/apps/upload/docs` | Public product docs (customer-facing) |
+| `/apps/upload` | Plain-language landing page for the Secure Upload Portal (old `/apps/upload/docs` links redirect here) |
 | `/apps/upload/dda` | Redirects to [upload.develop.bc.ca/docs](https://upload.develop.bc.ca/docs) (admin sign-in) |
 | `/api/nmd/*` | NavigateMyDay location-groups + delta-sync API |
 | `/api/health` | Database health check |
@@ -67,8 +66,6 @@ npm run lint
 npm test
 ```
 
-Docs search is indexed with Pagefind via the `postbuild` script.
-
 ## Deploy (Single Vercel Project)
 
 Deploy **one** Vercel project from the repository root (`/`):
@@ -96,9 +93,6 @@ npm run migrate:portal -- --apply --geocode
 - Hono + Postgres (`postgres.js`) for `/api/*`
 - Tailwind CSS 4
 - Framer Motion + Lucide icons
-- Nextra 4.5 docs theme + Pagefind search (`/apps/upload/docs`)
-
-> Nextra is **exact-pinned to 4.5.1** (not `^4.5.1`). Version 4.6.x breaks docs prerender under Zod 4.4 (`Layout` children validation). A root `overrides` entry keeps installs honest on Vercel.
 
 ## Brand
 

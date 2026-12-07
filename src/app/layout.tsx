@@ -46,10 +46,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}
     >
-      {/*
-        Kept free of layout/colour utilities: the Nextra docs theme manages its
-        own full-height chrome under this same root layout.
-      */}
       <body className="min-h-full">
         <ThemeProvider>{children}</ThemeProvider>
       </body>

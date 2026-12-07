@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { GmaWorkflowStepper } from "@/components/dda-docs-chrome";
+import { GmaWorkflowStepper } from "@/components/upload-workflow-stepper";
 
 export const metadata: Metadata = {
   title: "Secure Upload Portal · fenna.tech",

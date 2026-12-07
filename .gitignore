@@ -2,12 +2,20 @@ node_modules
 .next
 out
 .DS_Store
+Thumbs.db
+*.swp
+.idea/
 *.log
 .env*
 !.env.example
-public/_pagefind
-apps/*/public/_pagefind
 .turbo
 dist
 *.tsbuildinfo
 .vercel
+
+# Local AI-agent files (kept on disk, not published)
+.claude/
+CLAUDE.md
+AGENTS.md
+.agents/
+skills-lock.json
