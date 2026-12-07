@@ -22,7 +22,7 @@ const apps = [
   {
     slug: "upload",
     name: "Secure Upload Portal",
-    subtitle: "DDA GMA Production Deployment",
+    subtitle: "DDA GMA production deployment",
     description:
       "Collect sensitive clinical recordings and intake documents through private, single-use links that stream files directly into your organization's own OneDrive or Azure storage—renamed automatically and ready for review.",
     statusBadge: "Available in production",
@@ -32,7 +32,7 @@ const apps = [
       href: "/apps/upload",
     },
     secondaryAction: {
-      label: "Privacy & Terms",
+      label: "Privacy and terms",
       href: "/apps/upload/privacy",
     },
     highlights: [
@@ -46,17 +46,17 @@ const apps = [
   {
     slug: "navigate",
     name: "NavigateMyDay",
-    subtitle: "Calendar Routing for Mobile Staff",
+    subtitle: "Calendar routing for mobile staff",
     description:
       "Your day's appointments and clinic locations, organized for one-tap turn-by-turn directions. Connect Apple Calendar or Google Calendar, manage shared place groups for your care team, and navigate without copying addresses.",
-    statusBadge: "iOS Public Beta",
+    statusBadge: "iOS public beta",
     isBeta: true,
     primaryAction: {
       label: "Explore NavigateMyDay",
       href: "/apps/navigate",
     },
     secondaryAction: {
-      label: "Join iOS TestFlight Beta",
+      label: "Join the iOS TestFlight beta",
       href: "/apps/navigate/install",
       isExternal: true,
     },
@@ -75,7 +75,7 @@ const apps = [
   {
     slug: "kineo",
     name: "kineō",
-    subtitle: "Notes & Invoicing for Solo Physiotherapists",
+    subtitle: "Notes and invoicing for solo physiotherapists",
     description:
       "Simple notes and invoicing for physiotherapists in British Columbia who run their own practice. Write visit notes by typing or dictating, invoice from your own price list, and keep working offline. Everything syncs between your devices.",
     statusBadge: "Beta · Not in app stores yet",
@@ -107,11 +107,11 @@ export default function AppsCatalogPage() {
       <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 md:px-10 md:py-16">
         {/* Catalog Header */}
         <div className="max-w-2xl">
-          <p className="mb-2 text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+          <p className="mb-2 text-xs font-medium text-[var(--color-text-muted)]">
             fenna.tech / software catalog
           </p>
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
-            Three focused products. Zero bloat.
+            Three products, one workflow each
           </h1>
           <p className="mt-4 text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
             Everything fenna.tech builds solves a high-friction clinical or care workflow
@@ -127,7 +127,7 @@ export default function AppsCatalogPage() {
             return (
               <article
                 key={app.slug}
-                className="surface-card card-outer-lg flex flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-150 motion-safe:hover:-translate-y-0.5 hover:border-[var(--color-border)] md:p-8"
+                className="surface-card card-outer-lg flex flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border)] md:p-8"
               >
                 <div className="space-y-6">
                   {/* Top Bar: Icon + Title + Status Badge */}
@@ -245,7 +245,7 @@ export default function AppsCatalogPage() {
           <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-spotlight)] p-6 text-[var(--color-text-on-spotlight)] shadow-[var(--shadow-raised)] sm:p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl space-y-2">
-                <span className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--stone-300)]">
+                <span className="text-xs font-medium text-[var(--stone-300)]">
                   Tailored deployments
                 </span>
                 <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium sm:text-3xl [text-wrap:balance]">

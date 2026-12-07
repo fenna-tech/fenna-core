@@ -21,7 +21,7 @@ export interface SiteHeaderProps {
 
 const MOBILE_NAV_ITEMS = [
   { key: "home", label: "Overview", href: "/" },
-  { key: "apps", label: "All Products", href: "/apps" },
+  { key: "apps", label: "All products", href: "/apps" },
   { key: "upload", label: "Secure Upload Portal", href: "/apps/upload" },
   { key: "navigate", label: "NavigateMyDay", href: "/apps/navigate" },
   { key: "kineo", label: "kineō", href: "/apps/kineo" },

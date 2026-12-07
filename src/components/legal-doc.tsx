@@ -114,7 +114,7 @@ export function LegalDoc({
   return (
     <Chrome active={active}>
       <article className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 md:px-10 md:py-16">
-        <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-accent-text)]">
+        <p className="text-xs font-medium text-[var(--color-accent-text)]">
           {productLabel}
         </p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">

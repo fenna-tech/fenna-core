@@ -29,22 +29,22 @@ export const metadata: Metadata = {
 const capabilities = [
   {
     icon: Calendar,
-    title: "Calendar Sync",
+    title: "Calendar sync",
     body: "Connect Apple Calendar or Google Calendar so today's appointments with addresses appear in one clean daily list—ready to launch without switching apps.",
   },
   {
     icon: MapPin,
-    title: "Pinned Go-To Places",
+    title: "Pinned go-to places",
     body: "Save clinics, schools, and recurring visit sites directly on your device so frequent destinations are always one tap away.",
   },
   {
     icon: Users,
-    title: "Shared Team Place Groups",
+    title: "Shared team place groups",
     body: "Maintain delta-synced location groups with role-based permissions so care teams stay aligned on approved addresses and site notes.",
   },
   {
     icon: ShieldCheck,
-    title: "Privacy First",
+    title: "Privacy first",
     body: "No background tracking, no persistent location history, and no ad telemetry. Calendar data stays scoped to showing your stops and opening directions.",
   },
 ];
@@ -71,7 +71,7 @@ export default function NavigateOverviewPage() {
             </div>
 
             <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
-              Every stop on your schedule, one tap from directions.
+              Every stop on your schedule, one tap from directions
             </h1>
 
             <p className="max-w-[54ch] text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
@@ -114,11 +114,11 @@ export default function NavigateOverviewPage() {
           ================================================================== */}
       <section className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 md:px-10">
         <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-semibold tracking-[0.05em] uppercase text-[var(--color-text-muted)]">
+          <p className="text-xs font-medium text-[var(--color-text-muted)]">
             Built for field &amp; clinic days
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
-            Focused routing without the clutter.
+            Focused routing without the clutter
           </h2>
         </div>
 
