@@ -289,8 +289,7 @@
 }
 
 /*
- * Background lives on <html> so the Nextra docs theme can override it with its
- * own `--nextra-bg` rule. Setting it on <body> would paint over the docs chrome.
+ * Page background on <html>.
  * scroll-padding-block-start accommodates the sticky SiteHeader.
  */
 html {

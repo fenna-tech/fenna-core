@@ -1,14 +1,5 @@
-import nextra from "nextra";
-
-const withNextra = nextra({
-  contentDirBasePath: "/apps/upload/docs",
-  search: {
-    codeblocks: false,
-  },
-  defaultShowCopyCode: true,
-});
-
-export default withNextra({
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   async headers() {
       return [
         {
@@ -99,12 +90,12 @@ export default withNextra({
       },
       {
         source: "/dda/docs",
-        destination: "/apps/upload/docs",
+        destination: "/apps/upload",
         permanent: true,
       },
       {
         source: "/dda/docs/:path*",
-        destination: "/apps/upload/docs/:path*",
+        destination: "/apps/upload",
         permanent: true,
       },
       {
@@ -114,12 +105,12 @@ export default withNextra({
       },
       {
         source: "/secure-upload-portal/docs",
-        destination: "/apps/upload/docs",
+        destination: "/apps/upload",
         permanent: true,
       },
       {
         source: "/secure-upload-portal/docs/:path*",
-        destination: "/apps/upload/docs/:path*",
+        destination: "/apps/upload",
         permanent: true,
       },
       {
@@ -204,6 +195,12 @@ export default withNextra({
         destination: "https://upload.develop.bc.ca/docs/after-an-upload",
         permanent: true,
       },
+      // The public Nextra docs were folded into /apps/upload; send any other old docs URL there.
+      {
+        source: "/apps/upload/docs/:path*",
+        destination: "/apps/upload",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
@@ -224,4 +221,6 @@ export default withNextra({
       ],
     };
   },
-});
+};
+
+export default nextConfig;
