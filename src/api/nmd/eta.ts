@@ -84,7 +84,7 @@ function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: num
   return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-function clientIp(req: Request): string | undefined {
+export function clientIp(req: Request): string | undefined {
   const xff = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   return xff || req.headers.get("x-real-ip")?.trim() || undefined;
 }

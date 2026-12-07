@@ -6,9 +6,10 @@ import { getDb, type Db } from "./db/index";
 import { googleGeocoder, type Geocoder } from "./nmd/geocode";
 import { nmdRoutes } from "./nmd/routes";
 import { verifyIdToken, type TokenVerifier } from "./nmd/identity";
-import type { RateLimiter } from "./nmd/ratelimit";
+import type { CallerLimiter } from "./nmd/ratelimit";
+import { createDefaultJoinLimiter } from "./nmd/ratelimit-upstash";
 
-export interface AppDeps { db?: () => Db; geocode?: Geocoder; verifyToken?: TokenVerifier; joinLimiter?: RateLimiter }
+export interface AppDeps { db?: () => Db; geocode?: Geocoder; verifyToken?: TokenVerifier; joinLimiter?: CallerLimiter }
 
 /**
  * fenna.tech product APIs. Mounted at /api (and aliased at root for legacy api.fenna.tech calls):
@@ -28,7 +29,7 @@ export function createApp(deps: AppDeps = {}) {
     await c.var.db.query("SELECT 1");
     return c.json({ ok: true });
   });
-  routes.route("/nmd", nmdRoutes(deps.geocode ?? googleGeocoder, deps.verifyToken ?? verifyIdToken, deps.joinLimiter) as never);
+  routes.route("/nmd", nmdRoutes(deps.geocode ?? googleGeocoder, deps.verifyToken ?? verifyIdToken, deps.joinLimiter ?? createDefaultJoinLimiter()) as never);
 
   app.route("/api", routes);
   app.route("/", routes);

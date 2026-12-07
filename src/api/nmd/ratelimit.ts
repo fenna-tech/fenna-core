@@ -16,9 +16,9 @@ export function rateLimited(retryAfterSeconds: number): never {
 }
 
 /** No-op when no limiter is configured. */
-export async function enforceRateLimit(limiter: RateLimiter | undefined, key: string): Promise<void> {
+export async function enforceRateLimit(limiter: CallerLimiter | undefined, who: { deviceId: string; ip?: string }): Promise<void> {
   if (!limiter) return;
-  const r = await limiter(key);
+  const r = await limiter(who);
   if (!r.ok) rateLimited(r.retryAfterSeconds);
 }
 

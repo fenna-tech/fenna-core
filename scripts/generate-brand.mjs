@@ -80,7 +80,7 @@ const APPS = [
     shortName: "fenna",
     description:
       "Thoughtful software for people who care for people. Built with calm design and practical purpose.",
-    og: { title: "fenna.tech", tagline: "Quiet tools for real-world care." },
+    og: { title: "fenna.tech", tagline: "Simple software for real-world care.", alt: "fenna.tech: simple software for real-world care" },
   },
 ];
 
@@ -138,7 +138,7 @@ for (const app of APPS) {
   );
   await write(
     `${app.dir}/src/app/opengraph-image.alt.txt`,
-    `${app.og.title} — ${app.og.tagline}`,
+    app.og.alt,
   );
 }
 

@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import { QrCode, X } from "lucide-react";
-import { getQrSvgData } from "@/lib/qr-svg";
 
+/** `qr` comes from getQrSvgData on the server, so the QR encoder never ships to the browser. */
 export function TestFlightQrToggle({
   url,
+  qr: { viewBoxSize, path },
   appName = "NavigateMyDay",
 }: {
   url: string;
+  qr: { viewBoxSize: number; path: string };
   appName?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const { viewBoxSize, path } = getQrSvgData(url);
 
   return (
     <div className="contents">

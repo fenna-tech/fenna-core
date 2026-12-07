@@ -16,6 +16,7 @@ import { NavigateIcon } from "@/components/navigate-logo";
 import { KineoIcon } from "@/components/kineo-logo";
 import { KineoDownloadButton } from "@/components/kineo-download";
 import { TestFlightQrToggle } from "@/components/testflight-qr-toggle";
+import { getQrSvgData } from "@/lib/qr-svg";
 import { installableApps } from "@/lib/installable-apps";
 import { NAVIGATE_TESTFLIGHT_URL } from "@/lib/navigate-testflight";
 import { KINEO_DOWNLOADS, MAC_REQUIREMENT } from "@/lib/kineo-downloads";
@@ -139,6 +140,7 @@ export default function InstallPage() {
 
                       <TestFlightQrToggle
                         url={NAVIGATE_TESTFLIGHT_URL}
+                        qr={getQrSvgData(NAVIGATE_TESTFLIGHT_URL)}
                         appName={app.name}
                       />
 
