@@ -227,3 +227,23 @@ describe("legal text fidelity to source markdown", () => {
     });
   }
 });
+
+describe("kineo downloads", () => {
+  it("links the pinned v0.1.5 assets and the iPhone public beta", async () => {
+    const links = hrefs(await render(PAGES.overview));
+    for (const f of ["Kineo_0.1.5_universal.dmg", "Kineo_0.1.5_x64-setup.exe", "Kineo_0.1.5_amd64.AppImage"])
+      expect(links).toContain(`https://github.com/fenna-tech/kineo/releases/download/v0.1.5/${f}`);
+    expect(links).toContain("https://testflight.apple.com/join/dcPAtGS8");
+    expect(text(await render(PAGES.overview))).toContain("Requires macOS 11 Big Sur or later");
+  });
+
+  it("detects the visitor's OS", async () => {
+    const { detectOs } = await import("../src/components/kineo-download");
+    expect(detectOs("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)")).toBe("mac");
+    expect(detectOs("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 5)).toBe(null); // iPad
+    expect(detectOs("Mozilla/5.0 (Windows NT 10.0; Win64; x64)")).toBe("windows");
+    expect(detectOs("Mozilla/5.0 (X11; Linux x86_64)")).toBe("linux");
+    expect(detectOs("Mozilla/5.0 (Linux; Android 14)")).toBe(null);
+    expect(detectOs("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)")).toBe("iphone");
+  });
+});
