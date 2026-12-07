@@ -93,7 +93,7 @@ export default function InstallPage() {
           <ul className="w-full space-y-6">
             {installableApps.map((app) => (
               <li key={app.slug} className="w-full">
-                <article className="surface-card card-outer-lg flex w-full min-h-[16rem] flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border)] sm:p-7">
+                <article className="brand-navigate surface-card card-outer-lg flex w-full min-h-[16rem] flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border)] sm:p-7">
                   <div className="space-y-5">
                     {/* Status header with redundant visual cue + platform tag */}
                     <div className="flex flex-wrap items-center justify-between gap-2">

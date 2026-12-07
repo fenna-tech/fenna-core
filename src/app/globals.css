@@ -193,6 +193,25 @@
   color-scheme: dark;
 }
 
+/* NavigateMyDay "Earth" accent (Figma v2 palette), scoped to its pages and install card */
+.brand-navigate {
+  --color-accent-subtle: var(--terra-100);
+  --color-accent-border: #e6c3ae;
+  --color-accent-solid: #9e502b;
+  --color-accent-solid-hover: #8b4626;
+  --color-accent-text: #9e502b;
+  --color-border-focus: #9e502b;
+}
+
+.dark .brand-navigate {
+  --color-accent-subtle: var(--terra-900);
+  --color-accent-border: #6b3a22;
+  --color-accent-solid: #e39a74;
+  --color-accent-solid-hover: var(--terra-300);
+  --color-accent-text: #e39a74;
+  --color-border-focus: #e39a74;
+}
+
 @theme inline {
   /* Tier 1 Primitive Ramps */
   --color-stone-25: var(--stone-25);

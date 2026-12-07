@@ -17,7 +17,7 @@ export function NavigateChrome({
       {/* Secondary sub-navigation bar for NavigateMyDay suite */}
       <nav
         aria-label="NavigateMyDay sub-navigation"
-        className="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 backdrop-blur-sm"
+        className="brand-navigate border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 backdrop-blur-sm"
       >
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-1.5 px-6 py-2.5 text-xs sm:text-sm md:px-10">
           <Link
@@ -42,7 +42,7 @@ export function NavigateChrome({
         </div>
       </nav>
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="brand-navigate flex-1">
         {children}
       </main>
 
