@@ -30,14 +30,6 @@ export default function HomePage() {
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
               {/* Left Column: Mission, Headline, CTAs & Proof Strip (7 cols) */}
               <div className="space-y-6 lg:col-span-7">
-                <div className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-secondary)]">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-text)]"
-                    aria-hidden="true"
-                  />
-                  Clinical &amp; care operations software
-                </div>
-
                 <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl md:text-6xl [text-wrap:balance]">
                   Quiet software for real-world care
                 </h1>
