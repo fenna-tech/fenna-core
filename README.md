@@ -1,103 +1,40 @@
 # fenna.tech
 
-Unified Next.js application for the [fenna.tech](https://fenna.tech) company site, apps catalog, product documentation, and product APIs.
+This is the code for [fenna.tech](https://fenna.tech), the website for fenna's apps. It also runs the server API for NavigateMyDay.
 
-## Routes on fenna.tech
+## The apps
 
-| Path | Purpose |
-| --- | --- |
-| `/` | Company landing page |
-| `/apps` | Catalog of fenna software |
-| `/apps/install` | Download / beta cards for apps you can install |
-| `/apps/navigate` | Redirects to `/apps/navigate/docs` |
-| `/apps/navigate/docs` | Plain-language landing & Google OAuth brand identity page for NavigateMyDay |
-| `/apps/navigate/install` | Redirects to NavigateMyDay on TestFlight (aliased at `/apps/navigate/beta`) |
-| `/apps/navigate/privacy` | NavigateMyDay Privacy Policy |
-| `/apps/navigate/terms` | NavigateMyDay Terms of Use |
-| `/apps/upload` | Plain-language landing page for the Secure Upload Portal (old `/apps/upload/docs` links redirect here) |
-| `/apps/upload/dda` | Redirects to [upload.develop.bc.ca/docs](https://upload.develop.bc.ca/docs) (admin sign-in) |
-| `/api/nmd/*` | NavigateMyDay location-groups + delta-sync API |
-| `/api/health` | Database health check |
+- **kineō** keeps visit notes and invoices for physiotherapists, on computer and phone, and works offline. [fenna.tech/apps/kineo](https://fenna.tech/apps/kineo)
+- **NavigateMyDay** puts your calendar stops and regular locations one tap from directions on iPhone, and lets a team share places. [fenna.tech/apps/navigate](https://fenna.tech/apps/navigate)
+- **Secure Upload Portal** collects sensitive files through single-use links and saves them to an organization's cloud storage. [fenna.tech/apps/upload](https://fenna.tech/apps/upload)
 
-Legacy paths (`/install`, `/navigate/*`, `/navigatemyday/*`, `/secure-upload-portal/*`, `/dda/*`) permanently redirect to their `/apps/*` counterparts, and `next.config.mjs` includes host-based rewrites so requests to `api.fenna.tech/*` or `apps.fenna.tech/` continue to work if attached to the same Vercel project.
+Each app has its privacy policy and terms at `/apps/<app>/privacy` and `/apps/<app>/terms`. Downloads and betas are listed at [fenna.tech/apps/install](https://fenna.tech/apps/install).
 
-## NavigateMyDay API (`/api/nmd`)
+## NavigateMyDay API
 
-Built with [Hono](https://hono.dev) on Postgres (`postgres.js`) and served via Next.js Route Handlers at `src/app/api/[[...route]]/route.ts`.
+The app talks to the API at `/api/nmd`. Routes, error codes and examples are in [docs/nmd-api.md](docs/nmd-api.md).
 
-Every request sends `X-Device-Id`. Group routes send `Authorization: Bearer <group token>`. Writes accept `Idempotency-Key` (safe retries for 24h). Errors look like `{ "error", "code" }`; the codes and behavior notes are in [docs/nmd-api.md](docs/nmd-api.md).
+## Running it locally
 
-| Method | Path | Who | Purpose |
-|---|---|---|---|
-| POST | `/api/nmd/sync` | any | Delta sync for all groups: `{ cursor, tokens: { groupId: token } }` |
-| POST | `/api/nmd/groups` | any | Create group: `{ name, deviceName? \| provider + idToken }` → `{ group, token }` |
-| POST | `/api/nmd/groups/join` | any | `{ code, asViewer?, deviceName? \| provider + idToken }` → `{ group, token }`. Errors: 404 `invalid_code`, 403 `join_blocked`, 429 `rate_limited` ([details](docs/nmd-api.md)) |
-| POST | `/api/nmd/groups/restore` | any | Fresh tokens for every group this device is in |
-| PATCH | `/api/nmd/groups/:id` | owner | `{ name?, rotateCode? }` |
-| DELETE | `/api/nmd/groups/:id` | owner | Delete group (soft delete) |
-| DELETE | `/api/nmd/groups/:id/members/me` | editor, viewer | Leave group |
-| PATCH | `/api/nmd/groups/:id/members/me` | any member | Set device name or attach a verified account |
-| GET | `/api/nmd/groups/:id/members` | owner | Members: name, verified account, role, joined |
-| DELETE | `/api/nmd/groups/:id/members/:memberId` | owner | Revoke a device (it can't rejoin by device or account) |
-| POST | `/api/nmd/groups/:id/places` | editor+ | `{ id?, name, address }` (geocoded on the server) |
-| PATCH/DELETE | `/api/nmd/groups/:id/places/:placeId` | editor+ | |
-| POST | `/api/nmd/groups/:id/events` | editor+ | `{ id?, title, address, startsAt, endsAt }` |
-| PATCH/DELETE | `/api/nmd/groups/:id/events/:eventId` | editor+ | |
-| PUT | `/api/nmd/groups/:id/daysheet/:date` | editor+ | `{ eventIds }` for `YYYY-MM-DD` |
-| GET | `/api/nmd/eta` | any | `?from=<lat>,<lng>&to=<lat>,<lng>&mode=driving\|walking\|cycling` → `{ minutes, distance_m, traffic, source }` via openrouteservice ([details](docs/nmd-api.md#get-apinmdeta)) |
-| GET | `/api/health` | | DB check |
-
-## Local development
+You need Node.js and, for the API, a Postgres database.
 
 ```bash
 npm install
-# create .env.local with DATABASE_URL (optional: GOOGLE_GEOCODING_KEY, ORS_API_KEY, UPSTASH_REDIS_REST_URL/TOKEN)
-npm run migrate               # creates the nmd schema in Postgres
-npm run dev                   # http://localhost:3000
-npm test                      # runs API tests against in-process Postgres (PGlite), no DB needed
+npm run dev
 ```
 
-## Build & Verify
+The site runs at http://localhost:3000. To use the API, put `DATABASE_URL` in `.env.local` and run `npm run migrate` once to create the tables.
+
+Tests run against an in-memory Postgres, so they don't need a database:
 
 ```bash
-npm run build
+npm test
 npm run typecheck
 npm run lint
-npm test
 ```
 
-## Deploy (Single Vercel Project)
+## Built with
 
-Deploy **one** Vercel project from the repository root (`/`):
+Next.js, TypeScript, Tailwind CSS, Hono and Postgres. It's hosted on Vercel.
 
-1. Set **Root Directory** to `.` (default) in Vercel Project Settings.
-2. Add environment variables in Vercel: `DATABASE_URL`; `ORS_API_KEY` (for `/api/nmd/eta`); `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (shared `/eta` rate limits; optional, falls back to per-instance counters); and optionally `GOOGLE_GEOCODING_KEY`, `GOOGLE_CLIENT_IDS`, `MICROSOFT_CLIENT_IDS`.
-3. Attach `fenna.tech` (and optionally `apps.fenna.tech` / `api.fenna.tech` for backward-compatible redirects/rewrites) under **Project → Domains**.
-
-### One-time move from the old portal DB
-
-`scripts/migrate-from-portal.ts` copies groups, memberships, places, events, and day sheets from the old portal's Postgres into the `nmd` schema (read-only on the source DB):
-
-```bash
-export OLD_DATABASE_URL=...
-export DATABASE_URL=...
-
-npm run migrate:portal -- --inspect
-npm run migrate:portal
-npm run migrate:portal -- --apply --geocode
-```
-
-## Stack
-
-- Next.js 16 (App Router) + TypeScript
-- Hono + Postgres (`postgres.js`) for `/api/*`
-- Tailwind CSS 4
-- Framer Motion + Lucide icons
-
-## Brand
-
-The mark is a lowercase **f** whose terminal unfurls like a fern fiddlehead — a nod to *fenna* and the green fauna palette. Regenerate the icons and social images with:
-
-```bash
-node scripts/generate-brand.mjs
-```
+The logo is a lowercase **f** whose tail curls like a fern fiddlehead. `node scripts/generate-brand.mjs` rebuilds the icons and social images.
