@@ -1,24 +1,68 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, UploadCloud } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowRight,
+  ArrowUpRight,
+  Laptop,
+  Monitor,
+  Smartphone,
+  Terminal,
+  UploadCloud,
+} from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { NavigateIcon } from "@/components/navigate-logo";
+import { KineoIcon } from "@/components/kineo-logo";
+import { KineoDownloadButton } from "@/components/kineo-download";
 import { TestFlightQrToggle } from "@/components/testflight-qr-toggle";
 import { installableApps } from "@/lib/installable-apps";
 import { NAVIGATE_TESTFLIGHT_URL } from "@/lib/navigate-testflight";
+import { KINEO_DOWNLOADS, MAC_REQUIREMENT } from "@/lib/kineo-downloads";
 
 export const metadata: Metadata = {
   title: "Install Hub",
   description:
-    "Download fenna.tech applications or join public betas, including NavigateMyDay on Apple TestFlight.",
+    "Download fenna.tech applications or join public betas, including kineō and NavigateMyDay.",
   openGraph: {
     title: "Install Hub · fenna.tech",
     description:
-      "Download fenna.tech applications or join public betas, including NavigateMyDay on Apple TestFlight.",
+      "Download fenna.tech applications or join public betas, including kineō and NavigateMyDay.",
     url: "https://fenna.tech/apps/install",
   },
 };
+
+const platforms = [
+  {
+    icon: Laptop,
+    name: "Mac",
+    note: MAC_REQUIREMENT,
+    href: KINEO_DOWNLOADS.mac,
+    action: "Download",
+  },
+  {
+    icon: Monitor,
+    name: "Windows",
+    note: "Installer for 64-bit Windows.",
+    href: KINEO_DOWNLOADS.windows,
+    action: "Download",
+  },
+  {
+    icon: Terminal,
+    name: "Linux",
+    note: "AppImage for 64-bit Linux.",
+    href: KINEO_DOWNLOADS.linux,
+    action: "Download",
+  },
+  {
+    icon: Smartphone,
+    name: "iPhone",
+    note: "Public beta through TestFlight.",
+    href: KINEO_DOWNLOADS.iphone,
+    action: "Join the public beta",
+  },
+  { icon: Smartphone, name: "Android", note: "From Google Play." },
+];
 
 export default function InstallPage() {
   return (
@@ -115,6 +159,89 @@ export default function InstallPage() {
               </li>
             ))}
           </ul>
+
+          {/* kineō: OS-detected button, then every platform */}
+          <article
+            id="kineo"
+            aria-labelledby="kineo-download-heading"
+            className="surface-card card-outer-lg w-full scroll-mt-24 rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-7"
+          >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+              <KineoIcon size={84} className="shrink-0 self-start" />
+              <div className="min-w-0 flex-1 space-y-2">
+                <h2
+                  id="kineo-download-heading"
+                  className="text-xl font-semibold text-[var(--color-text-primary)] sm:text-2xl"
+                >
+                  Download kineō
+                </h2>
+                <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] sm:text-base [text-wrap:pretty]">
+                  Simple notes and invoicing for physiotherapists. Use it on your
+                  computer and your phone. Your notes and invoices sync between
+                  them.
+                </p>
+              </div>
+            </div>
+
+            <KineoDownloadButton />
+
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {platforms.map((p) => {
+                const Icon = p.icon;
+                return (
+                  <li
+                    key={p.name}
+                    className="flex flex-col gap-3 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/50 p-4"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Icon className="h-5 w-5 shrink-0 text-[var(--color-text-primary)]" aria-hidden="true" />
+                      <h3 className="text-base font-semibold text-[var(--color-text-primary)]">
+                        {p.name}
+                      </h3>
+                    </div>
+                    <p className="text-sm text-[var(--color-text-secondary)]">{p.note}</p>
+                    {p.href ? (
+                      <a
+                        href={p.href}
+                        aria-label={`${p.action} for ${p.name}`}
+                        className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+                      >
+                        {p.action}
+                        {p.name === "iPhone" ? (
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </a>
+                    ) : (
+                      <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
+                        <span
+                          className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
+                          aria-hidden="true"
+                        />
+                        Coming soon
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[var(--color-separator)] pt-4">
+              <Link
+                href="/apps/kineo"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] sm:text-sm"
+              >
+                About kineō
+              </Link>
+              <Link
+                href="/apps/kineo/privacy"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] sm:text-sm"
+              >
+                Privacy policy
+              </Link>
+            </div>
+          </article>
 
           {/* Subtle Secondary Card: Secure Upload Portal (Browser-based, no install) */}
           <article className="w-full rounded-3xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 p-6 shadow-[var(--shadow-card)] sm:p-7">
