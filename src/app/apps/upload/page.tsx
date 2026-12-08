@@ -95,7 +95,7 @@ export default function UploadPage() {
 
       <main id="main-content" className="flex-1">
         <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
-          <div className="max-w-[65ch]">
+          <div className="mx-auto max-w-[65ch]">
             <section className="pt-10 pb-12 md:pt-24 md:pb-20">
               <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
                 Collect sensitive files without the hassle
