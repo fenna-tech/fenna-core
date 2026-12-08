@@ -10,6 +10,12 @@ const nextConfig = {
     },
   async redirects() {
     return [
+      // The /apps catalogue was folded into the home page's product list (MAR-148)
+      {
+        source: "/apps",
+        destination: "/#products",
+        permanent: true,
+      },
       // Legacy top-level portal paths → consolidated /apps/* paths
       {
         source: "/install",
@@ -211,12 +217,6 @@ const nextConfig = {
           source: "/:path*",
           has: [{ type: "host", value: "api.fenna.tech" }],
           destination: "/api/:path*",
-        },
-        // If apps.fenna.tech is still attached, serve /apps at its root
-        {
-          source: "/",
-          has: [{ type: "host", value: "apps.fenna.tech" }],
-          destination: "/apps",
         },
       ],
     };

@@ -131,13 +131,12 @@ describe("LegalDoc + chrome", () => {
 });
 
 describe("site integration", () => {
-  it("catalog lists kineo", () => {
-    const src = read("src/app/apps/page.tsx");
-    expect(src).toContain('"kineo"');
-    expect(src).toContain('"/apps/kineo"');
+  it("/apps redirects to the home page's product list", () => {
+    expect(read("next.config.mjs")).toMatch(/source: "\/apps",\s*destination: "\/#products"/);
   });
-  it("homepage links to /apps/kineo", () => {
-    expect(read("src/app/page.tsx")).toContain("/apps/kineo");
+  it("homepage lists the products from site-nav, including /apps/kineo", () => {
+    expect(read("src/app/page.tsx")).toContain("PRODUCTS.map");
+    expect(read("src/lib/site-nav.ts")).toContain('href: "/apps/kineo"');
   });
   it("header product nav includes Kineo", () => {
     // Header and footer links come from src/lib/site-nav.ts.
