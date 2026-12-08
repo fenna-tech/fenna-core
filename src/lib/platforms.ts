@@ -1,5 +1,5 @@
 /**
- * What each app runs on, in one place. Home, /apps, /apps/kineo, /apps/install
+ * What each app runs on, in one place. Home, /apps/kineo, /apps/install
  * and the NavigateMyDay pages read from here, so the facts can't drift apart.
  */
 export const PLATFORMS = {
