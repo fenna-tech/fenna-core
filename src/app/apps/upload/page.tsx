@@ -1,403 +1,187 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Bell,
-  Building2,
-  Cloud,
-  FileCheck,
-  Link2,
-  ShieldCheck,
-  Smartphone,
-  Tags,
-  Upload,
-} from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { GmaWorkflowStepper } from "@/components/upload-workflow-stepper";
+import { CONTACT_EMAIL } from "@/lib/site-nav";
 
 export const metadata: Metadata = {
   title: "Secure Upload Portal · fenna.tech",
   description:
-    "A secure upload portal that collects sensitive recordings through private, single-use links and saves them straight to your organization's cloud storage. It's in use now as the GMA Parent Upload Portal for the Developmental Disabilities Association.",
+    "A small web portal that collects one file through a private, single-use link and saves it straight to your organization's OneDrive. In use at the Developmental Disabilities Association.",
   openGraph: {
     title: "Secure Upload Portal · fenna.tech",
     description:
-      "Single-use private links for sensitive clinical intake files, direct to your own cloud storage.",
+      "Collect one file through a private, single-use link, saved straight to your organization's OneDrive.",
     url: "https://fenna.tech/apps/upload",
   },
 };
 
-const capabilities = [
-  {
-    icon: ShieldCheck,
-    title: "One-time private links",
-    body: "Each link is tied to a single person and stops working after a successful upload. No accounts, logins, or passwords for the family sending the file.",
-  },
-  {
-    icon: Cloud,
-    title: "Files land in your storage",
-    body: "Uploads go straight into cloud storage your organization owns and controls. That's OneDrive today, and other providers on request.",
-  },
-  {
-    icon: Tags,
-    title: "Named automatically",
-    body: "Files are renamed from the clinical details you collect, so recordings arrive sorted, easy to search, and named the way your records are.",
-  },
-  {
-    icon: Bell,
-    title: "Built-in notifications",
-    body: "Your clinical team receives an email notification with a direct link to the file in OneDrive the moment an upload completes.",
-  },
-];
-
 const steps = [
   {
-    number: "01",
-    icon: Link2,
-    title: "The clinic sends a private link",
-    body: "Staff pick the infant or client record and generate a single-use link. They send it to the parent however they normally would: text, email, or in person.",
+    title: "Staff create a private link.",
+    body: "A staff member signs in with their Microsoft work account, enters the details for the file they need, and gets a link meant for one person. They send it however they normally would: text, email or in person.",
   },
   {
-    number: "02",
-    icon: Smartphone,
-    title: "The parent opens it on their phone",
-    body: "There's no app to install and no account to create. The link opens a simple web page, made for phones, that asks for the video and the date it was filmed.",
+    title: "The sender opens it on their phone.",
+    body: "There’s no app to install and no account to create. The link opens a simple page that asks for the file and anything else you need, such as the date a video was filmed.",
   },
   {
-    number: "03",
-    icon: Upload,
-    title: "They upload one video",
-    body: "The parent picks the recording, starts the upload, and watches the progress on screen. Large HD videos upload in pieces, so they get through reliably.",
+    title: "They upload one file.",
+    body: "Progress shows on screen. Large videos are sent in pieces, so a dropped connection doesn’t mean starting over. Once the upload finishes, the link stops working.",
   },
   {
-    number: "04",
-    icon: Bell,
-    title: "The clinic gets notified",
-    body: "Staff get an email with the child's identifier and a link straight to the file in the clinic's OneDrive folder, already renamed to the clinic's naming rules.",
+    title: "Your team gets an email.",
+    body: "The file is already in your OneDrive folder, renamed from the details staff entered. The email links straight to it.",
   },
 ];
 
-export default function DdaLandingPage() {
+const needs = [
+  {
+    term: "Microsoft 365",
+    body: "Your organization signs in staff with Microsoft work accounts and stores files in OneDrive. Files go to a folder you choose, in an account you own.",
+  },
+  {
+    term: "Setup",
+    body: "We register the portal with your Microsoft 365 tenant, connect the folder, add the staff who can create links, and set how files are named. You approve the access it asks for.",
+  },
+  {
+    term: "Time",
+    body: "We agree a timeline with you before we start. Most of it depends on your IT team’s approval of the Microsoft 365 connection.",
+  },
+];
+
+const caseStudy = [
+  {
+    term: "What they needed",
+    body: "The association’s infant development clinic runs General Movements Assessments, which rely on short videos that parents film of their baby at home. Getting those videos in by email was slow and unreliable, the files were often too large to send, and they ended up scattered across inboxes instead of in the clinic’s records.",
+  },
+  {
+    term: "What we built",
+    body: "A version of the portal for the clinic. Staff sign in with their existing Microsoft 365 accounts and create a link for each family. Parents upload the video from their phone, and it lands in the clinic’s OneDrive folder, named the way the clinic files its records. Staff get an email when it arrives.",
+  },
+  {
+    term: "How it’s going",
+    body: "The clinic has used it with families since summer 2026.",
+  },
+];
+
+const section = "border-t border-[var(--color-border-subtle)] py-12 md:py-16";
+const h2 =
+  "font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]";
+const body = "max-w-[32.5rem] text-base leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]";
+const textLink =
+  "text-[var(--color-accent-text)] underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-sm";
+
+function DefinitionList({ items }: { items: { term: string; body: string }[] }) {
+  return (
+    <dl className="mt-5 md:mt-6">
+      {items.map((item) => (
+        <div
+          key={item.term}
+          className="grid gap-2 border-t border-[var(--color-border-subtle)] py-5 md:grid-cols-[160px_1fr] md:gap-8"
+        >
+          <dt className="text-lg font-medium text-[var(--color-text-primary)]">{item.term}</dt>
+          <dd className={body}>{item.body}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export default function UploadPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
       <SiteHeader active="upload" />
 
       <main id="main-content" className="flex-1">
-        <section className="relative overflow-hidden border-b border-[var(--color-border-subtle)]">
-          <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-6 py-16 md:grid-cols-[1.2fr_0.8fr] md:px-10 md:py-20 items-center">
-            <div className="space-y-6">
+        <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
+          <div className="mx-auto max-w-[65ch]">
+            <section className="pt-10 pb-12 md:pt-24 md:pb-20">
               <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
-                Collect sensitive files{" "}
-                <span className="text-[var(--color-accent-text)]">
-                  without the hassle
-                </span>
+                Collect sensitive files without the hassle
               </h1>
-
-              <p className="max-w-xl text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
+              <p className="mt-6 max-w-[32.5rem] text-lg leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
                 A small web portal that collects one file through a private,
-                one-time link and saves it straight to cloud storage you own.
-                Nobody needs an account, and nobody has to email a huge
-                attachment.
-                It’s currently live as a{" "}
-                <strong className="font-semibold text-[var(--color-text-primary)]">
-                  General Movements Assessment Parent Upload Portal
-                </strong>{" "}
-                for the Developmental Disabilities Association.
+                single-use link and saves it straight to your organization’s
+                OneDrive. The person sending the file doesn’t need an account,
+                and nobody has to email a huge attachment.
               </p>
+            </section>
 
-              <div className="flex flex-wrap gap-3 pt-2">
-                <a
-                  href="mailto:support@fenna.tech"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-3 text-sm font-semibold text-[var(--color-text-on-accent)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-                >
-                  Build one for your team
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <Link
-                  href="/apps/upload/privacy"
-                  className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-                >
-                  Privacy Policy
-                </Link>
-              </div>
-            </div>
-
-            <aside className="surface-card rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-sm">
-              <h2 className="text-sm font-semibold text-[var(--color-accent-text)]">
-                In one sentence
-              </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                Your team creates a private, single-use upload link. Someone
-                outside your organization sends one file. It lands in your own
-                cloud storage, and your team gets an email when it arrives.
-              </p>
-
-              <div className="mt-6 space-y-2 rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-sunken)] p-2">
-                {[
-                  { icon: ShieldCheck, label: "One-time secure links" },
-                  { icon: Cloud, label: "Files land in your own storage" },
-                  { icon: Smartphone, label: "Works on phones & computers" },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-center gap-3 rounded-[8px] border border-[var(--color-border-subtle)]/70 bg-[var(--color-bg-surface)] px-3 py-2.5 text-sm font-medium text-[var(--color-text-primary)] shadow-2xs"
-                  >
-                    <item.icon className="h-4 w-4 shrink-0 text-[var(--color-accent-text)]" aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <section className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10">
-          <div className="space-y-2">
-            <p className="text-xs font-medium text-[var(--color-accent-text)]">
-              Core capabilities
-            </p>
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
-              What it does
-            </h2>
-            <p className="max-w-2xl text-[var(--color-text-secondary)] [text-wrap:pretty]">
-              The same portal can collect signed forms, intake documents, photos,
-              or recordings. These are the parts every deployment shares.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {capabilities.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="surface-card rounded-[24px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-2xs transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border)]"
-                >
-                  <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)]">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                    {item.body}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="border-y border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/40">
-          <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10 space-y-10">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-accent-text)]">
-                <FileCheck className="h-4 w-4 text-[var(--color-accent-text)]" aria-hidden="true" />
-                In use today · Clinical production
-              </div>
-              <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
-                GMA Parent Upload Portal for the DDA
-              </h2>
-              <p className="max-w-2xl text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                Right now the portal is deployed as a{" "}
-                <strong className="font-semibold text-[var(--color-text-primary)]">
-                  General Movements Assessment Parent Upload Portal
-                </strong>{" "}
-                for clinic staff at the Developmental Disabilities Association.
-                It collects GMA videos from parents through a temporary link, and
-                the clinic gets each video in OneDrive, named correctly and ready
-                to review.
-              </p>
-            </div>
-
-            <GmaWorkflowStepper />
-
-            <div className="space-y-4 pt-4">
-              <h3 className="text-sm font-medium text-[var(--color-text-muted)]">
-                Workflow Overview At A Glance
-              </h3>
-              <ol className="grid gap-4 md:grid-cols-2">
-                {steps.map((step) => {
-                  const Icon = step.icon;
-                  return (
-                    <li
-                      key={step.title}
-                      className="surface-card rounded-[24px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-2xs"
+            <section aria-labelledby="how" className={section}>
+              <h2 id="how" className={h2}>How it works</h2>
+              <ol className="mt-5 space-y-7 md:mt-6 md:space-y-8">
+                {steps.map((step, i) => (
+                  <li key={step.title} className="grid grid-cols-[32px_1fr] gap-4 md:grid-cols-[48px_1fr] md:gap-6">
+                    <span
+                      aria-hidden="true"
+                      className="font-[family-name:var(--font-display)] text-4xl leading-none tabular-nums text-[var(--color-accent-text)]"
                     >
-                      <div className="mb-4 flex items-center gap-3">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-accent-solid)] font-mono text-xs font-semibold tabular-nums text-[var(--color-text-on-accent)]">
-                          {step.number}
-                        </span>
-                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)]">
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                      </div>
-                      <h4 className="text-lg font-semibold text-[var(--color-text-primary)]">
-                        {step.title}
-                      </h4>
-                      <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                        {step.body}
-                      </p>
-                    </li>
-                  );
-                })}
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-medium text-[var(--color-text-primary)]">{step.title}</h3>
+                      <p className={`mt-1 ${body}`}>{step.body}</p>
+                    </div>
+                  </li>
+                ))}
               </ol>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        <section className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10">
-          <div className="grid gap-8 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="space-y-1">
-                <p className="text-xs font-medium text-[var(--color-accent-text)]">
-                  Built For Care Teams
-                </p>
-                <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-3xl [text-wrap:balance]">
-                  Who is this for?
-                </h2>
-              </div>
+            <section aria-labelledby="needs" className={section}>
+              <h2 id="needs" className={h2}>What you need</h2>
+              <DefinitionList items={needs} />
+            </section>
 
-              <div className="space-y-3 pt-2">
-                <AudienceCard
-                  title="Organization leaders"
-                  body="See whether a private-link upload portal fits how your team collects files today."
-                />
-                <AudienceCard
-                  title="Operations & program staff"
-                  body="The flow in plain language: you create a link, someone uploads, and the file lands in your storage."
-                />
-                <AudienceCard
-                  title="Technical buyers"
-                  body="Architecture concepts, API patterns, Azure, Redis, and what to plan for in a deployment."
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-spotlight)] p-7 sm:p-8 text-[var(--color-text-on-spotlight)] shadow-[var(--shadow-raised)] flex flex-col justify-between">
-              <div>
-                <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[var(--stone-50)] [text-wrap:balance]">
-                  Why teams like it
-                </h2>
-                <ul className="mt-6 space-y-4 text-sm leading-relaxed text-[var(--stone-200)] [text-wrap:pretty]">
-                  <li>
-                    <strong className="font-semibold text-[var(--stone-50)]">No sender accounts.</strong>{" "}
-                    Temporary links mean the people uploading never need logins or
-                    passwords.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-[var(--stone-50)]">Files stay with you.</strong>{" "}
-                    Uploads go straight into cloud storage you’ve connected and
-                    own, not a third-party vault.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-[var(--stone-50)]">Names stay tidy.</strong> Each
-                    file is named from the details you collect, automatically.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-[var(--stone-50)]">Single use.</strong> After a
-                    successful upload, the link stops working. No accidental
-                    re-uploads.
-                  </li>
-                </ul>
-              </div>
-
-              <div className="pt-8">
-                <Link
-                  href="/apps/upload/privacy"
-                  className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--stone-50)] px-5 py-3 text-sm font-semibold text-[var(--stone-950)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--stone-200)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-                >
-                  Privacy &amp; data handling
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/40">
-          <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10">
-            <div className="surface-card rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-8 md:p-10 shadow-xs">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)]">
-                <Building2 className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] md:text-3xl [text-wrap:balance]">
-                Want a portal like this for your organization?
-              </h2>
-              <p className="mt-3 max-w-2xl text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                The DDA portal is one deployment of a reusable pattern. If your
-                team collects forms, documents, photos, or recordings from people
-                outside the organization, fenna.tech can build a version for your
-                workflow, branding, and storage.
+            <section aria-labelledby="privacy" className={section}>
+              <h2 id="privacy" className={h2}>Privacy</h2>
+              <p className={`mt-5 md:mt-6 ${body}`}>
+                Files go to your storage, not ours. The portal may hold a file
+                briefly while it moves it to your OneDrive, and keeps only what
+                it needs to run links: the details staff entered, when the link
+                expires and when the upload happened. Senders never create an
+                account. We don’t use uploaded content for anything except
+                delivering it to you.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href="mailto:support@fenna.tech"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-3 text-sm font-semibold text-[var(--color-text-on-accent)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-                >
-                  Email support@fenna.tech
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <Link
-                  href="/apps/upload/privacy"
-                  className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-                >
-                  Privacy Policy
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-[var(--color-border-subtle)]">
-          <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-10">
-            <div>
-              <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">
-                Privacy &amp; terms
-              </h2>
-              <p className="mt-1 max-w-xl text-sm text-[var(--color-text-secondary)]">
-                How we handle information and the rules for using this portal.
+              <p className={`mt-4 ${body}`}>
+                <Link href="/apps/upload/privacy" className={textLink}>Privacy policy</Link>
+                <span aria-hidden="true"> · </span>
+                <Link href="/apps/upload/terms" className={textLink}>Terms of service</Link>
               </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href="/apps/upload/privacy"
-                className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+            </section>
+
+            <section aria-labelledby="case-study" className={section}>
+              <h2 id="case-study" className={h2}>
+                In use at the Developmental Disabilities Association
+              </h2>
+              <p className="mt-3 text-sm text-[var(--color-text-muted)]">
+                GMA Parent Upload Portal · in use since summer 2026
+              </p>
+              <DefinitionList items={caseStudy} />
+              <p className="border-t border-[var(--color-border-subtle)] pt-5 text-base font-medium text-[var(--color-text-primary)]">
+                References on request.
+              </p>
+            </section>
+
+            <section aria-labelledby="contact" className={section}>
+              <h2 id="contact" className={h2}>Want a portal like this?</h2>
+              <p className={`mt-5 md:mt-6 ${body}`}>
+                If your team collects forms, documents, photos or recordings
+                from people outside your organization, we can build a version
+                for your workflow and your Microsoft 365 setup.
+              </p>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="mt-6 inline-flex min-h-11 items-center rounded-xl bg-[var(--color-accent-solid)] px-6 py-3 text-[15px] font-medium text-[var(--color-text-on-accent)] transition-colors duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
               >
-                Privacy
-              </Link>
-              <Link
-                href="/apps/upload/terms"
-                className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-              >
-                Terms of service
-              </Link>
-            </div>
+                Email {CONTACT_EMAIL}
+              </a>
+            </section>
           </div>
-        </section>
+        </div>
       </main>
 
       <SiteFooter />
-    </div>
-  );
-}
-
-function AudienceCard({
-  title,
-  body,
-}: {
-  title: string;
-  body: string;
-}) {
-  return (
-    <div className="surface-card rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 shadow-2xs">
-      <h3 className="font-semibold text-[var(--color-text-primary)]">
-        {title}
-      </h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
-        {body}
-      </p>
     </div>
   );
 }
