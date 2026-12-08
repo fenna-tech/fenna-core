@@ -1,4 +1,5 @@
 import { NAVIGATE_TESTFLIGHT_URL } from "@/lib/navigate-testflight";
+import { PLATFORMS } from "@/lib/platforms";
 
 export type InstallableApp = {
   slug: string;
@@ -22,6 +23,6 @@ export const installableApps: InstallableApp[] = [
     href: NAVIGATE_TESTFLIGHT_URL,
     installPath: "/apps/navigate/install",
     badge: "Beta",
-    platform: "iOS 17+",
+    platform: PLATFORMS.navigate.short,
   },
 ];

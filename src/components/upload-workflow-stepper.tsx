@@ -20,8 +20,8 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     tabLabel: "Create link",
     title: "Clinic generates a single-use private link",
     description:
-      "Staff select the infant or client identifier in the clinic dashboard and generate a one-time cryptographic upload token. The link is sent to the family via SMS, email, or printed care card.",
-    codeSnippet: "POST /api/links → https://upload.develop.bc.ca/u/tok_9f8a2c (Valid: single upload, 72h expiry)",
+      "Staff enter a reference in the clinic dashboard and generate a one-time cryptographic upload token. The link is sent to the family via SMS, email, or printed care card.",
+    codeSnippet: "POST /api/links → /u/<token> (one upload, 72h expiry)",
     detailPoints: [
       "Zero recipient accounts or passwords required",
       "Cryptographically signed single-use token",
@@ -35,7 +35,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     title: "Parent opens the link on their mobile device",
     description:
       "No app installation, account creation, or App Store download. The responsive web portal loads instantly in Safari or Chrome, asking only for the video recording and recording date.",
-    codeSnippet: "GET /u/tok_9f8a2c → Responsive mobile intake portal (16px text prevents iOS auto-zoom)",
+    codeSnippet: "GET /u/<token> → mobile upload page",
     detailPoints: [
       "Works on any modern iOS or Android browser",
       "Accessible touch targets and high-contrast guide",
@@ -63,7 +63,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     title: "Auto-named in OneDrive + instant clinical email alert",
     description:
       "Files are standardized into your clinical naming convention (YYYY-MM-DD_ChildID_GMA.mp4) and dropped into the therapist’s folder. Clinical staff immediately receive a notification email with a direct link.",
-    codeSnippet: "Saved: /GMA-Uploads/2026-11-14_Infant408_GMA.mp4 · Instant alert sent to clinic@develop.bc.ca",
+    codeSnippet: "Saved to the clinic’s OneDrive folder, renamed · Email sent to clinic staff",
     detailPoints: [
       "Standardized filenames prevent misfiled records",
       "Automated email notification with secure deep link",
@@ -72,10 +72,6 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
   },
 ];
 
-/**
- * Interactive 4-Stage GMA Workflow Walkthrough Stepper
- * Renders tabbed pipeline selector, live code preview, and progression controls.
- */
 export function GmaWorkflowStepper() {
   const [activeStep, setActiveStep] = useState(0);
   const [simulatedProgress, setSimulatedProgress] = useState<number | null>(null);
@@ -96,7 +92,6 @@ export function GmaWorkflowStepper() {
 
   return (
     <div className="surface-card rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 sm:p-6 shadow-sm space-y-5">
-      {/* Stepper Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] pb-4">
         <div>
           <span className="text-xs font-medium text-[var(--color-accent-text)]">
@@ -112,7 +107,6 @@ export function GmaWorkflowStepper() {
         </div>
       </div>
 
-      {/* Step Selector Tabs (role="tablist") */}
       <div
         role="tablist"
         aria-label="Upload workflow stages"
@@ -161,7 +155,6 @@ export function GmaWorkflowStepper() {
         })}
       </div>
 
-      {/* Active Step Display Panel */}
       <div
         role="tabpanel"
         id={`workflow-panel-${activeStep}`}
@@ -187,7 +180,6 @@ export function GmaWorkflowStepper() {
           </p>
         </div>
 
-        {/* Feature Points */}
         <ul className="grid gap-2 sm:grid-cols-3 pt-1">
           {step.detailPoints.map((point) => (
             <li
@@ -200,7 +192,6 @@ export function GmaWorkflowStepper() {
           ))}
         </ul>
 
-        {/* Simulated Technical Payload / Readout */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-[11px] font-medium text-[var(--color-text-muted)]">
             <span>Protocol trace &amp; endpoint validation</span>
@@ -211,7 +202,6 @@ export function GmaWorkflowStepper() {
           </div>
         </div>
 
-        {/* Live Simulation Trigger (Especially fun on Step 3) */}
         {activeStep === 2 && (
           <div className="rounded-xl border border-[var(--color-accent-border)] bg-[var(--color-accent-subtle)]/50 p-3 space-y-2">
             <div className="flex items-center justify-between">
@@ -246,7 +236,6 @@ export function GmaWorkflowStepper() {
           </div>
         )}
 
-        {/* Stepper Navigation Footer */}
         <div className="flex items-center justify-between pt-2 border-t border-[var(--color-border-subtle)]">
           <button
             type="button"

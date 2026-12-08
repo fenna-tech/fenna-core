@@ -94,7 +94,6 @@ export function SiteHeader({ active }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-page)]/90 backdrop-blur-md">
-      {/* WCAG 2.4.1 Bypass Blocks: First focusable element in DOM */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--color-bg-surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--color-text-primary)] focus:shadow-md focus:outline-none focus:ring-2 focus:ring-[var(--color-border-focus)]"
@@ -103,7 +102,6 @@ export function SiteHeader({ active }: SiteHeaderProps) {
       </a>
 
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-3 md:px-10">
-        {/* Brand Lockup: ALWAYS links to / on every route and viewport */}
         <Link
           href="/"
           className="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
@@ -115,7 +113,6 @@ export function SiteHeader({ active }: SiteHeaderProps) {
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-1 text-sm md:flex"
@@ -132,7 +129,6 @@ export function SiteHeader({ active }: SiteHeaderProps) {
             Overview
           </Link>
 
-          {/* Products Dropdown */}
           <div ref={productsContainerRef} className="relative">
             <button
               ref={productsButtonRef}
@@ -223,12 +219,10 @@ export function SiteHeader({ active }: SiteHeaderProps) {
           </Link>
         </nav>
 
-        {/* Desktop Right Action Cluster */}
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
         </div>
 
-        {/* Mobile Action Controls: ThemeToggle + Mobile Menu Button */}
         <div className="flex items-center gap-1 md:hidden">
           <ThemeToggle />
           <button
@@ -248,7 +242,6 @@ export function SiteHeader({ active }: SiteHeaderProps) {
         </div>
       </div>
 
-      {/* Mobile Navigation Panel (Reachable down to 320px) */}
       {mobileOpen && (
         <nav
           id="mobile-nav-panel"

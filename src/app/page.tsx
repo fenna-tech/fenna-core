@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { KineoIcon } from "@/components/kineo-logo";
 import { NavigateIcon } from "@/components/navigate-logo";
 import { ProductWorkbench } from "@/components/product-workbench";
+import { PLATFORMS } from "@/lib/platforms";
 
 export default function HomePage() {
   return (
@@ -17,12 +18,8 @@ export default function HomePage() {
       <SiteHeader active="home" />
 
       <main id="main-content" className="relative z-10 flex-1">
-        {/* ==================================================================
-            1. EDITORIAL HERO + LIVE INTERACTIVE PRODUCT WORKBENCH
-            ================================================================== */}
         <section className="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:pt-16 sm:pb-24 md:px-10 lg:pt-20 lg:pb-28">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Left Column: Mission, Headline, CTAs & Proof Strip (7 cols) */}
             <div className="space-y-6 lg:col-span-7">
               <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl md:text-6xl [text-wrap:balance]">
                 Simple software for real-world care
@@ -35,7 +32,6 @@ export default function HomePage() {
                 across apps become one reliable step.
               </p>
 
-              {/* Primary Neutral Ink CTA + Secondary Bordered Control */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/apps"
@@ -53,7 +49,6 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Key Proof Strip */}
               <dl className="grid grid-cols-1 gap-5 border-t border-[var(--color-separator)] pt-6 min-[380px]:grid-cols-2 sm:grid-cols-3">
                 <div>
                   <dt className="text-xs font-medium text-[var(--color-text-muted)]">
@@ -82,22 +77,17 @@ export default function HomePage() {
               </dl>
             </div>
 
-            {/* Right Column: Interactive Live Product Workbench (5 cols) */}
             <div className="lg:col-span-5">
               <ProductWorkbench />
             </div>
           </div>
         </section>
 
-        {/* ==================================================================
-            2. PRODUCT SUITE (#products)
-            ================================================================== */}
         <section
           id="products"
           className="scroll-mt-24 border-t border-[var(--color-separator)] bg-[var(--color-bg-subtle)]/50 px-6 py-16 sm:py-24 md:px-10"
         >
           <div className="mx-auto max-w-6xl space-y-10">
-            {/* Section Header */}
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-medium text-[var(--color-text-muted)]">
@@ -114,9 +104,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Product Bento Grid: 1 / 2 / 3 columns */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {/* Product 1: Secure Upload Portal */}
               <article className="flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border-strong)] sm:p-8">
                 <div className="space-y-5">
                   <div className="flex items-start justify-between gap-3">
@@ -143,7 +131,6 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  {/* Clear 3-step workflow summary */}
                   <ol className="space-y-2 border-t border-[var(--color-separator)] pt-4 text-xs text-[var(--color-text-secondary)]">
                     <li className="flex items-start gap-2.5">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-accent-text)]" aria-hidden="true" />
@@ -173,7 +160,6 @@ export default function HomePage() {
                 </div>
               </article>
 
-              {/* Product 2: NavigateMyDay */}
               <article className="flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border-strong)] sm:p-8">
                 <div className="space-y-5">
                   <div className="flex items-start justify-between gap-3">
@@ -183,7 +169,7 @@ export default function HomePage() {
                         className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
                         aria-hidden="true"
                       />
-                      iOS TestFlight Beta
+                      {PLATFORMS.navigate.status}
                     </span>
                   </div>
 
@@ -238,7 +224,7 @@ export default function HomePage() {
                         className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
                         aria-hidden="true"
                       />
-                      Beta
+                      {PLATFORMS.kineo.status}
                     </span>
                   </div>
 
@@ -260,7 +246,7 @@ export default function HomePage() {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-accent-text)]" aria-hidden="true" />
-                      <span>Mac, Windows, iPhone and Android, coming soon</span>
+                      <span>{PLATFORMS.kineo.short}</span>
                     </li>
                   </ul>
                 </div>
@@ -286,12 +272,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ==================================================================
-            3. ORGANIZATIONAL PRINCIPLES + TAILORED DEPLOYMENTS SPOTLIGHT
-            ================================================================== */}
         <section className="border-t border-[var(--color-separator)] mx-auto max-w-6xl px-6 py-16 sm:py-24 md:px-10">
           <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-            {/* 3 Principles Grid (7 cols) */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
               <div className="space-y-2.5 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 shadow-[var(--shadow-card)]">
                 <div className="text-xs font-medium text-[var(--color-terra-text)]">
@@ -333,7 +315,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Spotlight Card: Neutral Obsidian Contrast Card (5 cols) */}
             <div className="flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-spotlight)] p-6 text-[var(--color-text-on-spotlight)] shadow-[var(--shadow-raised)] sm:p-8 lg:col-span-5">
               <div className="space-y-2.5">
                 <span className="text-xs font-medium text-[var(--stone-300)]">

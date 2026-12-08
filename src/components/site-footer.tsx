@@ -5,7 +5,6 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-6 py-12 md:px-10 md:py-16">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 md:grid-cols-12">
-        {/* Brand Column */}
         <div className="space-y-3 md:col-span-5">
           <Link
             href="/"
@@ -25,7 +24,6 @@ export function SiteFooter() {
           </p>
         </div>
 
-        {/* Link Columns */}
         <nav
           aria-label="Footer navigation"
           className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4 md:col-span-7"
