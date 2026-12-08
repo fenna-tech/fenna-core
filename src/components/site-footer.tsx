@@ -1,193 +1,107 @@
 import Link from "next/link";
 import { LogoTile } from "@/components/logo";
+import {
+  ABOUT_PAGE_LIVE,
+  COMPANY_LINE,
+  CONTACT_EMAIL,
+  PRODUCTS,
+} from "@/lib/site-nav";
+
+const LINK =
+  "inline-flex min-h-11 items-center rounded-sm text-sm text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-page)] md:min-h-9";
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h2 className="mb-2 text-sm font-semibold text-[var(--color-text-primary)]">{title}</h2>
+      <ul>{children}</ul>
+    </div>
+  );
+}
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-6 py-12 md:px-10 md:py-16">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 md:grid-cols-12">
-        <div className="space-y-3 md:col-span-5">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+    <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-6 pt-12 pb-8 md:px-10 md:pt-16 md:pb-10">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="flex flex-col gap-10 md:flex-row md:justify-between md:gap-12">
+          <div className="space-y-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+            >
+              <LogoTile />
+              <span className="text-sm font-semibold tracking-tight text-[var(--color-text-primary)]">
+                fenna.tech
+              </span>
+            </Link>
+            <p className="max-w-[19rem] text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
+              Small, focused software for clinics, care teams and independent
+              practitioners in British Columbia.
+            </p>
+          </div>
+
+          <nav
+            aria-label="Footer"
+            className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:gap-12"
           >
-            <LogoTile className="h-7 w-7" />
-            <span className="text-sm font-semibold tracking-tight text-[var(--color-text-primary)]">
-              fenna.tech
-            </span>
-          </Link>
-          <p className="max-w-xs text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-            Focused clinical and care software built for clinics, caregivers,
-            field teams, and independent practitioners.
-          </p>
-          <p className="pt-2 text-xs text-[var(--color-text-muted)]">
-            © 2026 fenna.tech, registered trade name of M2 Investments Corporation.
-          </p>
-        </div>
+            <Column title="Products">
+              {PRODUCTS.map((p) => (
+                <li key={p.key}>
+                  <Link href={p.href} className={LINK}>
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/apps/install" className={LINK}>
+                  Install
+                </Link>
+              </li>
+            </Column>
 
-        <nav
-          aria-label="Footer navigation"
-          className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4 md:col-span-7"
-        >
-          <div className="space-y-2.5">
-            <p className="text-xs font-medium text-[var(--color-text-muted)]">
-              Products
-            </p>
-            <ul className="space-y-1 text-[var(--color-text-secondary)]">
+            <Column title="Company">
+              {ABOUT_PAGE_LIVE && (
+                <li>
+                  <Link href="/about" className={LINK}>
+                    About
+                  </Link>
+                </li>
+              )}
               <li>
-                <Link
-                  href="/apps"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  All products
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/upload"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  Secure Upload Portal
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/navigate"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  NavigateMyDay
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/kineo"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  kineō
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/install"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  Install hub
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-2.5">
-            <p className="text-xs font-medium text-[var(--color-text-muted)]">
-              Documentation
-            </p>
-            <ul className="space-y-1 text-[var(--color-text-secondary)]">
-              <li>
-                <Link
-                  href="/apps/navigate"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  NavigateMyDay Overview
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/kineo"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  kineō Overview
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/upload"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  Upload Portal Overview
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/install"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  Install Hub
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-2.5">
-            <p className="text-xs font-medium text-[var(--color-text-muted)]">
-              Legal
-            </p>
-            <ul className="space-y-1 text-[var(--color-text-secondary)]">
-              <li>
-                <Link
-                  href="/apps/navigate/privacy"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  NavigateMyDay Privacy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/navigate/terms"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  NavigateMyDay Terms
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/kineo/privacy"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  kineō Privacy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/kineo/terms"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  kineō Terms
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/upload/privacy"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  Upload Portal Privacy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apps/upload/terms"
-                  className="inline-flex min-h-9 items-center rounded-sm transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  Upload Portal Terms
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-2.5">
-            <p className="text-xs font-medium text-[var(--color-text-muted)]">
-              Company
-            </p>
-            <ul className="space-y-1 text-[var(--color-text-secondary)]">
-              <li>
-                <a
-                  href="mailto:support@fenna.tech"
-                  className="inline-flex min-h-9 items-center rounded-sm font-medium text-[var(--color-text-primary)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                >
-                  support@fenna.tech
+                <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>
+                  {CONTACT_EMAIL}
                 </a>
               </li>
-            </ul>
-          </div>
-        </nav>
+            </Column>
+
+            <Column title="Legal">
+              {PRODUCTS.map((p) => (
+                <li key={p.key} className="flex items-center gap-3">
+                  <span className="text-sm text-[var(--color-text-muted)]">{p.name}</span>
+                  <Link
+                    href={p.privacy}
+                    className={LINK}
+                    aria-label={`${p.name} privacy policy`}
+                  >
+                    Privacy
+                  </Link>
+                  <Link
+                    href={p.terms}
+                    className={LINK}
+                    aria-label={`${p.name} terms of use`}
+                  >
+                    Terms
+                  </Link>
+                </li>
+              ))}
+            </Column>
+          </nav>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-[var(--color-border-subtle)] pt-6 text-xs text-[var(--color-text-muted)] md:flex-row md:justify-between">
+          <p className="[text-wrap:pretty]">{COMPANY_LINE}</p>
+          <p>© 2026 M2 Investments Corporation</p>
+        </div>
       </div>
     </footer>
   );

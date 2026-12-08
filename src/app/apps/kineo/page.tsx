@@ -12,6 +12,7 @@ import {
 import { KineoChrome } from "@/components/kineo-chrome";
 import { KineoIcon } from "@/components/kineo-logo";
 import { PLATFORMS } from "@/lib/platforms";
+import { StatusLabel } from "@/components/status-label";
 
 export const metadata: Metadata = {
   title: {
@@ -63,11 +64,11 @@ function KineoPreview() {
     >
       <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 shadow-xs">
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-2.5 py-1 text-[11px] font-semibold text-[#075985] dark:bg-[#0C4A6E] dark:text-[#7DD3FC]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-2.5 py-1 text-xs font-semibold text-[#075985] dark:bg-[#0C4A6E] dark:text-[#7DD3FC]">
             <FileText className="h-3 w-3" aria-hidden="true" />
             Visit note
           </span>
-          <span className="text-[11px] text-[var(--color-text-muted)]">Today · edited just now</span>
+          <span className="text-xs text-[var(--color-text-muted)]">Today · edited just now</span>
         </div>
         <p className="mt-3 text-sm font-semibold text-[var(--color-text-primary)]">Sample patient</p>
         <div className="mt-3 space-y-2">
@@ -80,14 +81,11 @@ function KineoPreview() {
 
       <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 shadow-xs">
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-2.5 py-1 text-[11px] font-semibold text-[#075985] dark:bg-[#0C4A6E] dark:text-[#7DD3FC]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-2.5 py-1 text-xs font-semibold text-[#075985] dark:bg-[#0C4A6E] dark:text-[#7DD3FC]">
             <Receipt className="h-3 w-3" aria-hidden="true" />
             Invoice
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-warning-text)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]" />
-            Waiting on payment
-          </span>
+          <StatusLabel>Waiting on payment</StatusLabel>
         </div>
         <dl className="mt-4 space-y-2 text-sm text-[var(--color-text-secondary)]">
           <div className="flex items-center justify-between gap-3">
@@ -116,13 +114,7 @@ export default function KineoOverviewPage() {
           <div className="space-y-6 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-4">
               <KineoIcon size={64} />
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
-                  aria-hidden="true"
-                />
-                {PLATFORMS.kineo.status}
-              </div>
+              <StatusLabel>{PLATFORMS.kineo.status}</StatusLabel>
             </div>
 
             <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
@@ -196,7 +188,7 @@ export default function KineoOverviewPage() {
           <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-4xl lg:col-span-5 [text-wrap:balance]">
             Built for solo physios in BC
           </h2>
-          <div className="space-y-4 text-base leading-[1.6] text-[var(--color-text-secondary)] lg:col-span-7 [text-wrap:pretty]">
+          <div className="max-w-[65ch] space-y-4 text-base leading-[1.6] text-[var(--color-text-secondary)] lg:col-span-7 [text-wrap:pretty]">
             <p>
               kineō is made for physiotherapists in British Columbia who run
               their own practice. It does two things, notes and invoices, and

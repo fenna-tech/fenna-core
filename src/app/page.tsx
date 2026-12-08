@@ -11,6 +11,7 @@ import { KineoIcon } from "@/components/kineo-logo";
 import { NavigateIcon } from "@/components/navigate-logo";
 import { ProductWorkbench } from "@/components/product-workbench";
 import { PLATFORMS } from "@/lib/platforms";
+import { StatusLabel } from "@/components/status-label";
 
 export default function HomePage() {
   return (
@@ -111,13 +112,7 @@ export default function HomePage() {
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] text-[var(--color-text-primary)]">
                       <UploadCloud className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-accent-text)]">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-text)]"
-                        aria-hidden="true"
-                      />
-                      Available in production
-                    </span>
+                    <StatusLabel>Available in production</StatusLabel>
                   </div>
 
                   <div className="space-y-2">
@@ -164,13 +159,7 @@ export default function HomePage() {
                 <div className="space-y-5">
                   <div className="flex items-start justify-between gap-3">
                     <NavigateIcon size={44} className="shrink-0" />
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
-                        aria-hidden="true"
-                      />
-                      {PLATFORMS.navigate.status}
-                    </span>
+                    <StatusLabel>{PLATFORMS.navigate.status}</StatusLabel>
                   </div>
 
                   <div className="space-y-2">
@@ -219,13 +208,7 @@ export default function HomePage() {
                 <div className="space-y-5">
                   <div className="flex items-start justify-between gap-3">
                     <KineoIcon size={44} className="shrink-0" />
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
-                        aria-hidden="true"
-                      />
-                      {PLATFORMS.kineo.status}
-                    </span>
+                    <StatusLabel>{PLATFORMS.kineo.status}</StatusLabel>
                   </div>
 
                   <div className="space-y-2">

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { NavigateAppLogo } from "@/components/navigate-logo";
 import { NavigateChrome } from "@/components/navigate-chrome";
 import { PLATFORMS } from "@/lib/platforms";
+import { StatusLabel } from "@/components/status-label";
 
 export const metadata: Metadata = {
   title: "NavigateMyDay · fenna.tech",
@@ -27,10 +28,7 @@ export default function NavigateDocsPage() {
           <NavigateAppLogo />
 
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]" aria-hidden="true" />
-              {PLATFORMS.navigate.status}
-            </div>
+            <StatusLabel>{PLATFORMS.navigate.status}</StatusLabel>
             <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
               NavigateMyDay
             </h1>
@@ -52,7 +50,7 @@ export default function NavigateDocsPage() {
             </p>
           </div>
 
-          <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
+          <div className="max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
             <p>
               <strong className="text-[var(--color-text-primary)]">NavigateMyDay</strong> is an iOS app
               that helps you get to your next stop without hunting for

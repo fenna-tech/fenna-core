@@ -140,12 +140,15 @@ describe("site integration", () => {
     expect(read("src/app/page.tsx")).toContain("/apps/kineo");
   });
   it("header product nav includes Kineo", () => {
-    const src = read("src/components/site-header.tsx");
+    // Header and footer links come from src/lib/site-nav.ts.
+    const src = read("src/components/site-header.tsx") + read("src/lib/site-nav.ts");
+    expect(src).toContain("PRODUCTS");
     expect(src).toContain("/apps/kineo");
     expect(src).toMatch(/kine[oō]/i);
   });
   it("footer links to kineo privacy and terms", () => {
-    const src = read("src/components/site-footer.tsx");
+    const src = read("src/components/site-footer.tsx") + read("src/lib/site-nav.ts");
+    expect(src).toContain("p.privacy");
     expect(src).toContain("/apps/kineo/privacy");
     expect(src).toContain("/apps/kineo/terms");
   });
@@ -169,7 +172,7 @@ describe("no regressions", () => {
       "src/app/apps/navigate/terms/page.tsx", "src/app/apps/upload/page.tsx",
       "src/app/apps/upload/privacy/page.tsx", "src/app/apps/upload/terms/page.tsx",
     ]) expect(exists(p), p).toBe(true);
-    const footer = read("src/components/site-footer.tsx");
+    const footer = read("src/components/site-footer.tsx") + read("src/lib/site-nav.ts");
     for (const l of ["/apps/navigate/privacy", "/apps/navigate/terms", "/apps/upload/privacy", "/apps/upload/terms"]) {
       expect(footer).toContain(l);
     }

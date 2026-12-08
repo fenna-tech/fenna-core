@@ -175,7 +175,7 @@ export function GmaWorkflowStepper() {
           <h4 className="font-[family-name:var(--font-display)] text-xl font-medium tracking-tight text-[var(--color-text-primary)] [text-wrap:balance]">
             {step.title}
           </h4>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
+          <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
             {step.description}
           </p>
         </div>
@@ -193,7 +193,7 @@ export function GmaWorkflowStepper() {
         </ul>
 
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-[11px] font-medium text-[var(--color-text-muted)]">
+          <div className="flex items-center justify-between text-xs font-medium text-[var(--color-text-muted)]">
             <span>Protocol trace &amp; endpoint validation</span>
             <span className="font-mono">HTTPS TLS 1.3</span>
           </div>
@@ -225,7 +225,7 @@ export function GmaWorkflowStepper() {
                     style={{ transform: `scaleX(${simulatedProgress / 100})` }}
                   />
                 </div>
-                <div className="flex items-center justify-between text-[11px] font-mono text-[var(--color-text-secondary)]">
+                <div className="flex items-center justify-between text-xs font-mono text-[var(--color-text-secondary)]">
                   <span>Chunk {simulatedProgress === 100 ? "4 of 4" : simulatedProgress > 20 ? "3 of 4" : "1 of 4"}</span>
                   <span className="font-bold text-[var(--color-accent-text)]">
                     {simulatedProgress === 100 ? "✓ Complete, token retired" : `${simulatedProgress}% streamed`}

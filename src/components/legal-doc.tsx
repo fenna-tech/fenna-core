@@ -67,7 +67,7 @@ export function Section({
       <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] [text-wrap:balance]">
         {title}
       </h2>
-      <div className="space-y-3 text-[var(--color-text-secondary)] [text-wrap:pretty]">
+      <div className="max-w-[65ch] space-y-3 text-[var(--color-text-secondary)] [text-wrap:pretty]">
         {children}
       </div>
     </section>

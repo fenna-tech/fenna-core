@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, UploadCloud, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { LogoTile } from "@/components/logo";
-import { KineoIcon } from "@/components/kineo-logo";
-import { NavigateIcon } from "@/components/navigate-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ABOUT_PAGE_LIVE, PRODUCTS } from "@/lib/site-nav";
 
 export interface SiteHeaderProps {
   active?:
@@ -16,52 +15,41 @@ export interface SiteHeaderProps {
     | "navigate"
     | "kineo"
     | "organizations"
-    | "install";
+    | "install"
+    | "about";
 }
 
-const MOBILE_NAV_ITEMS = [
-  { key: "home", label: "Overview", href: "/" },
-  { key: "apps", label: "All products", href: "/apps" },
-  { key: "upload", label: "Secure Upload Portal", href: "/apps/upload" },
-  { key: "navigate", label: "NavigateMyDay", href: "/apps/navigate" },
-  { key: "kineo", label: "kineō", href: "/apps/kineo" },
-  { key: "install", label: "Install", href: "/apps/install" },
-] as const;
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-page)]";
 
-const PRODUCT_MENU_ITEMS = [
-  {
-    key: "upload",
-    title: "Secure Upload Portal",
-    summary: "Single-use intake links straight to clinic cloud storage",
-    href: "/apps/upload",
-  },
-  {
-    key: "navigate",
-    title: "NavigateMyDay",
-    summary: "One-tap calendar routing for mobile care teams",
-    href: "/apps/navigate",
-  },
-  {
-    key: "kineo",
-    title: "kineō",
-    summary: "Simple notes and invoicing for physiotherapists",
-    href: "/apps/kineo",
-  },
-] as const;
+const PILL = `relative inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 text-[15px] font-medium transition-[background-color,color] duration-150 ${FOCUS_RING}`;
+
+function pillState(current: boolean) {
+  return current
+    ? "bg-[var(--color-bg-subtle)] text-[var(--color-text-primary)]"
+    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)]";
+}
+
+/** 2px accent bar under the current link, so the current page isn't shown by colour alone. */
+function CurrentBar() {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-[var(--color-accent-solid)]"
+    />
+  );
+}
 
 export function SiteHeader({ active }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const productsContainerRef = useRef<HTMLDivElement>(null);
   const productsButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobilePanelRef = useRef<HTMLElement>(null);
 
-  const isProductsActive =
-    active === "apps" ||
-    active === "upload" ||
-    active === "navigate" ||
-    active === "kineo";
+  const onProductPage = PRODUCTS.some((p) => p.key === active);
 
-  // Close menus on Escape key per WCAG 2.1 / ARIA pattern
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -71,13 +59,13 @@ export function SiteHeader({ active }: SiteHeaderProps) {
       }
       if (mobileOpen) {
         setMobileOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen, productsOpen]);
 
-  // Close Products dropdown on click outside
   useEffect(() => {
     if (!productsOpen) return;
     const handlePointerDown = (e: MouseEvent) => {
@@ -92,6 +80,37 @@ export function SiteHeader({ active }: SiteHeaderProps) {
     return () => document.removeEventListener("mousedown", handlePointerDown);
   }, [productsOpen]);
 
+  // Move focus into the phone menu when it opens.
+  useEffect(() => {
+    if (mobileOpen) mobilePanelRef.current?.querySelector<HTMLElement>("a")?.focus();
+  }, [mobileOpen]);
+
+  const mobileRow = (key: string, label: string, href: string) => {
+    const current = active === key;
+    return (
+      <li key={key}>
+        <Link
+          href={href}
+          onClick={() => setMobileOpen(false)}
+          aria-current={current ? "page" : undefined}
+          className={`relative flex min-h-12 items-center rounded-xl px-3 text-base transition-[background-color,color] duration-150 ${FOCUS_RING} ${
+            current
+              ? "bg-[var(--color-bg-subtle)] text-[var(--color-text-primary)]"
+              : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)]"
+          }`}
+        >
+          {current && (
+            <span
+              aria-hidden="true"
+              className="absolute top-3 bottom-3 left-0 w-[3px] rounded-full bg-[var(--color-accent-solid)]"
+            />
+          )}
+          {label}
+        </Link>
+      </li>
+    );
+  };
+
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-page)]/90 backdrop-blur-md">
       <a
@@ -101,10 +120,10 @@ export function SiteHeader({ active }: SiteHeaderProps) {
         Skip to content
       </a>
 
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-3 md:px-10">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 pr-4 pl-6 md:px-10">
         <Link
           href="/"
-          className="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+          className={`flex items-center gap-2.5 rounded-lg py-1 ${FOCUS_RING}`}
           aria-label="fenna.tech home"
         >
           <LogoTile />
@@ -113,22 +132,7 @@ export function SiteHeader({ active }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-1 text-sm md:flex"
-        >
-          <Link
-            href="/"
-            aria-current={active === "home" ? "page" : undefined}
-            className={`rounded-full px-3.5 py-1.5 transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] ${
-              active === "home"
-                ? "bg-[var(--color-bg-subtle)] font-medium text-[var(--color-text-primary)]"
-                : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]/70 hover:text-[var(--color-text-primary)]"
-            }`}
-          >
-            Overview
-          </Link>
-
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           <div ref={productsContainerRef} className="relative">
             <button
               ref={productsButtonRef}
@@ -136,72 +140,49 @@ export function SiteHeader({ active }: SiteHeaderProps) {
               onClick={() => setProductsOpen((prev) => !prev)}
               aria-expanded={productsOpen}
               aria-controls="products-menu"
-              className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] ${
-                isProductsActive || productsOpen
-                  ? "bg-[var(--color-bg-subtle)] font-medium text-[var(--color-text-primary)]"
-                  : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]/70 hover:text-[var(--color-text-primary)]"
-              }`}
+              className={`${PILL} ${pillState(onProductPage || productsOpen)}`}
             >
-              <span>Products</span>
+              Products
               <ChevronDown
-                className={`h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 ${
+                className={`h-4 w-4 motion-safe:transition-transform motion-safe:duration-150 ${
                   productsOpen ? "rotate-180" : ""
                 }`}
                 aria-hidden="true"
               />
+              {onProductPage && <CurrentBar />}
             </button>
 
             {productsOpen && (
               <div
                 id="products-menu"
-                className="absolute top-full left-0 z-50 mt-2 w-80 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-2 shadow-lg"
+                className="absolute top-full left-0 z-50 mt-2 w-80 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-2 shadow-[var(--shadow-raised)]"
               >
-                <div className="flex flex-col gap-1">
-                  {PRODUCT_MENU_ITEMS.map((item) => {
-                    const isItemActive = active === item.key;
+                <ul className="flex flex-col gap-0.5">
+                  {PRODUCTS.map((item) => {
+                    const current = active === item.key;
                     return (
-                      <Link
-                        key={item.key}
-                        href={item.href}
-                        onClick={() => setProductsOpen(false)}
-                        aria-current={isItemActive ? "page" : undefined}
-                        className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] ${
-                          isItemActive
-                            ? "bg-[var(--color-bg-subtle)]"
-                            : "hover:bg-[var(--color-bg-subtle)]/75"
-                        }`}
-                      >
-                        {item.key === "upload" ? (
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[22%] bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)] shadow-xs outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
-                            <UploadCloud className="h-4.5 w-4.5" aria-hidden="true" />
+                      <li key={item.key}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setProductsOpen(false)}
+                          aria-current={current ? "page" : undefined}
+                          className={`block rounded-xl px-3 py-2.5 transition-colors duration-150 ${FOCUS_RING} ${
+                            current
+                              ? "bg-[var(--color-bg-subtle)]"
+                              : "hover:bg-[var(--color-bg-subtle)]"
+                          }`}
+                        >
+                          <span className="block text-[15px] font-medium text-[var(--color-text-primary)]">
+                            {item.name}
                           </span>
-                        ) : item.key === "kineo" ? (
-                          <KineoIcon size={36} />
-                        ) : (
-                          <NavigateIcon size={36} />
-                        )}
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-medium text-[var(--color-text-primary)]">
-                            {item.title}
-                          </span>
-                          <span className="mt-0.5 block text-xs leading-snug text-[var(--color-text-secondary)]">
+                          <span className="mt-0.5 block text-sm leading-snug text-[var(--color-text-secondary)]">
                             {item.summary}
                           </span>
-                        </span>
-                      </Link>
+                        </Link>
+                      </li>
                     );
                   })}
-                </div>
-                <div className="mt-1.5 border-t border-[var(--color-border-subtle)] pt-1.5">
-                  <Link
-                    href="/apps"
-                    onClick={() => setProductsOpen(false)}
-                    className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] transition-colors duration-150 hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-                  >
-                    <span>View all products</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
+                </ul>
               </div>
             )}
           </div>
@@ -209,29 +190,38 @@ export function SiteHeader({ active }: SiteHeaderProps) {
           <Link
             href="/apps/install"
             aria-current={active === "install" ? "page" : undefined}
-            className={`rounded-full px-3.5 py-1.5 transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] ${
-              active === "install"
-                ? "bg-[var(--color-bg-subtle)] font-medium text-[var(--color-text-primary)]"
-                : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]/70 hover:text-[var(--color-text-primary)]"
-            }`}
+            className={`${PILL} ${pillState(active === "install")}`}
           >
             Install
+            {active === "install" && <CurrentBar />}
           </Link>
+
+          {ABOUT_PAGE_LIVE && (
+            <Link
+              href="/about"
+              aria-current={active === "about" ? "page" : undefined}
+              className={`${PILL} ${pillState(active === "about")}`}
+            >
+              About
+              {active === "about" && <CurrentBar />}
+            </Link>
+          )}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden md:flex">
           <ThemeToggle />
         </div>
 
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center md:hidden">
           <ThemeToggle />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="inline-flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96] transition-[transform,background-color,color] duration-150 [-webkit-tap-highlight-color:transparent]"
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)] [-webkit-tap-highlight-color:transparent] ${FOCUS_RING}`}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -244,36 +234,19 @@ export function SiteHeader({ active }: SiteHeaderProps) {
 
       {mobileOpen && (
         <nav
+          ref={mobilePanelRef}
           id="mobile-nav-panel"
-          aria-label="Mobile primary navigation"
-          className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-page)]/95 px-6 py-4 backdrop-blur-md md:hidden"
+          aria-label="Main"
+          className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-4 pt-4 pb-6 md:hidden"
         >
+          <p className="px-3 py-1 text-xs text-[var(--color-text-muted)]">Products</p>
           <ul className="flex flex-col gap-1">
-            {MOBILE_NAV_ITEMS.map((item) => {
-              const isActive = active === item.key;
-              return (
-                <li key={item.key}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`flex min-h-11 items-center justify-between rounded-xl px-4 py-2.5 text-sm transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] ${
-                      isActive
-                        ? "bg-[var(--color-bg-subtle)] font-medium text-[var(--color-text-primary)]"
-                        : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-primary)]"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-[var(--color-text-primary)]"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
+            {PRODUCTS.map((p) => mobileRow(p.key, p.name, p.href))}
+          </ul>
+          <hr className="my-2 border-[var(--color-border-subtle)]" />
+          <ul className="flex flex-col gap-1">
+            {mobileRow("install", "Install", "/apps/install")}
+            {ABOUT_PAGE_LIVE && mobileRow("about", "About", "/about")}
           </ul>
         </nav>
       )}

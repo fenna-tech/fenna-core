@@ -12,6 +12,7 @@ import { NavigateChrome } from "@/components/navigate-chrome";
 import { NavigateIcon } from "@/components/navigate-logo";
 import { NavigateRoutePreview } from "@/components/navigate-route-preview";
 import { PLATFORMS } from "@/lib/platforms";
+import { StatusLabel } from "@/components/status-label";
 
 export const metadata: Metadata = {
   title: {
@@ -58,13 +59,7 @@ export default function NavigateOverviewPage() {
           <div className="space-y-6 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-4">
               <NavigateIcon size={64} />
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
-                  aria-hidden="true"
-                />
-                {PLATFORMS.navigate.status}
-              </div>
+              <StatusLabel>{PLATFORMS.navigate.status}</StatusLabel>
             </div>
 
             <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
