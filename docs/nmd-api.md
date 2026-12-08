@@ -25,7 +25,7 @@ Values in the examples below (device ids, codes, tokens, names, coordinates) are
 | DELETE | `/groups/:id/members/:memberId` | owner | Remove a device. It can't rejoin by device or account |
 | PATCH | `/groups/:id/members/me` | any member | Set the device name or attach a verified account |
 | DELETE | `/groups/:id/members/me` | editor, viewer | Leave the group |
-| POST | `/groups/:id/places` | editor, owner | `{ id?, name, address }`. The server geocodes the address |
+| POST | `/groups/:id/places` | editor, owner | `{ id?, name, address }`. The server geocodes the address when `GOOGLE_GEOCODING_KEY` is set (it isn't today), otherwise the app does |
 | PATCH, DELETE | `/groups/:id/places/:placeId` | editor, owner | |
 | POST | `/groups/:id/events` | editor, owner | `{ id?, title, address, startsAt, endsAt }` |
 | PATCH, DELETE | `/groups/:id/events/:eventId` | editor, owner | |
