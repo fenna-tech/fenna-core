@@ -67,7 +67,7 @@ export function TestFlightQrToggle({
               </strong>{" "}
               TestFlight invite directly.
             </p>
-            <p className="break-all font-mono text-[11px] text-[var(--color-text-muted)]">
+            <p className="break-all font-mono text-xs text-[var(--color-text-muted)]">
               {url}
             </p>
           </div>

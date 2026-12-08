@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { KineoIcon } from "@/components/kineo-logo";
 import { NavigateIcon } from "@/components/navigate-logo";
 import { PLATFORMS } from "@/lib/platforms";
+import { StatusLabel } from "@/components/status-label";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -152,26 +153,14 @@ export default function AppsCatalogPage() {
 
                     <div className="self-start sm:self-auto">
                       {app.isBeta ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
-                          <span
-                            className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
-                            aria-hidden="true"
-                          />
-                          {app.statusBadge}
-                        </span>
+                        <StatusLabel>{app.statusBadge}</StatusLabel>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-accent-text)]">
-                          <span
-                            className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-text)]"
-                            aria-hidden="true"
-                          />
-                          {app.statusBadge}
-                        </span>
+                        <StatusLabel>{app.statusBadge}</StatusLabel>
                       )}
                     </div>
                   </div>
 
-                  <p className="max-w-3xl text-sm leading-[1.6] text-[var(--color-text-secondary)] sm:text-base [text-wrap:pretty]">
+                  <p className="max-w-[65ch] text-sm leading-[1.6] text-[var(--color-text-secondary)] sm:text-base [text-wrap:pretty]">
                     {app.description}
                   </p>
 

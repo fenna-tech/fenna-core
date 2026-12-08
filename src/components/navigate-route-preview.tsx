@@ -58,16 +58,12 @@ export function NavigateRoutePreview() {
             <p className="text-xs font-semibold text-[var(--color-text-primary)]">
               Today&apos;s Route
             </p>
-            <p className="text-[11px] text-[var(--color-text-muted)]">
+            <p className="text-xs text-[var(--color-text-muted)]">
               Apple &amp; Google Calendar synced
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-subtle)] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[var(--color-accent-text)]">
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-text)]"
-            aria-hidden="true"
-          />
+        <span className="text-sm font-medium tabular-nums text-[var(--color-text-secondary)]">
           3 stops
         </span>
       </div>
@@ -89,7 +85,7 @@ export function NavigateRoutePreview() {
             >
               <div className="min-w-0 space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-medium tabular-nums text-[var(--color-text-muted)]">
+                  <span className="font-mono text-xs font-medium tabular-nums text-[var(--color-text-muted)]">
                     {stop.time}
                   </span>
                   <span className="truncate text-sm font-semibold text-[var(--color-text-primary)]">
@@ -127,7 +123,7 @@ export function NavigateRoutePreview() {
             Ready for <strong className="font-semibold text-[var(--color-text-primary)]">{selectedStop.title}</strong> ({selectedStop.eta})
           </span>
         </span>
-        <span className="text-[11px] text-[var(--color-text-muted)]">
+        <span className="text-xs text-[var(--color-text-muted)]">
           Apple Maps · Google Maps
         </span>
       </div>

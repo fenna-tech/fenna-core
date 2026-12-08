@@ -112,7 +112,7 @@ export function ProductWorkbench() {
               <span className="text-xs font-semibold text-[var(--color-text-primary)]">
                 Parent upload link
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--color-accent-text)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-accent-text)]">
                 <Shield className="h-3 w-3" aria-hidden="true" />
                 Single-use token
               </span>
@@ -129,7 +129,7 @@ export function ProductWorkbench() {
               </div>
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="text-[var(--color-text-muted)]">Destination</span>
-                <span className="truncate font-mono text-[11px] text-[var(--color-text-secondary)]">
+                <span className="truncate font-mono text-xs text-[var(--color-text-secondary)]">
                   Your OneDrive folder
                 </span>
               </div>
@@ -146,7 +146,7 @@ export function ProductWorkbench() {
                 />
               </div>
 
-              <div className="flex items-center justify-between text-[11px] tabular-nums text-[var(--color-text-secondary)]">
+              <div className="flex items-center justify-between text-xs tabular-nums text-[var(--color-text-secondary)]">
                 <span>
                   {uploadPercent === 100
                     ? "✓ Saved and renamed"
@@ -194,8 +194,8 @@ export function ProductWorkbench() {
               <span className="text-xs font-semibold text-[var(--color-text-primary)]">
                 Today’s stops · iOS
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-[var(--color-warning-text)]">
-                ● 3 stops synced
+              <span className="text-xs font-medium tabular-nums text-[var(--color-text-secondary)]">
+                3 stops synced
               </span>
             </div>
 
@@ -205,11 +205,11 @@ export function ProductWorkbench() {
                   <div className="truncate text-xs font-semibold text-[var(--color-text-primary)]">
                     09:30 · Home visit
                   </div>
-                  <div className="truncate text-[11px] text-[var(--color-text-secondary)]">
+                  <div className="truncate text-xs text-[var(--color-text-secondary)]">
                     Address from your calendar
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full bg-[var(--color-cta-primary-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-cta-primary-text)]">
+                <span className="shrink-0 rounded-full bg-[var(--color-cta-primary-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--color-cta-primary-text)]">
                   Navigate ↗
                 </span>
               </div>
@@ -219,18 +219,18 @@ export function ProductWorkbench() {
                   <div className="truncate text-xs font-medium text-[var(--color-text-primary)]">
                     13:00 · Clinic
                   </div>
-                  <div className="truncate text-[11px] text-[var(--color-text-muted)]">
+                  <div className="truncate text-xs text-[var(--color-text-muted)]">
                     Pinned place · 14 min drive
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full border border-[var(--color-border)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)]">
+                <span className="shrink-0 rounded-full border border-[var(--color-border)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)]">
                   Queue
                 </span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <span className="text-[11px] text-[var(--color-text-muted)]">
+              <span className="text-xs text-[var(--color-text-muted)]">
                 Apple &amp; Google Calendar sync
               </span>
               <Link

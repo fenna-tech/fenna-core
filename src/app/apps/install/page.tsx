@@ -21,6 +21,7 @@ import { installableApps } from "@/lib/installable-apps";
 import { NAVIGATE_TESTFLIGHT_URL } from "@/lib/navigate-testflight";
 import { KINEO_DOWNLOADS, MAC_REQUIREMENT } from "@/lib/kineo-downloads";
 import { PLATFORMS } from "@/lib/platforms";
+import { StatusLabel } from "@/components/status-label";
 
 export const metadata: Metadata = {
   title: "Install hub",
@@ -95,13 +96,7 @@ export default function InstallPage() {
                 <article className="brand-navigate surface-card card-outer-lg flex w-full min-h-[16rem] flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border)] sm:p-7">
                   <div className="space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
-                        <span
-                          className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
-                          aria-hidden="true"
-                        />
-                        {app.badge === "Beta" ? PLATFORMS.navigate.status : app.badge}
-                      </span>
+                      <StatusLabel>{app.badge === "Beta" ? PLATFORMS.navigate.status : app.badge}</StatusLabel>
                       <span className="font-mono text-xs tabular-nums text-[var(--color-text-muted)]">
                         {app.platform}
                       </span>
@@ -210,13 +205,7 @@ export default function InstallPage() {
                         )}
                       </a>
                     ) : (
-                      <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
-                        <span
-                          className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
-                          aria-hidden="true"
-                        />
-                        Coming soon
-                      </span>
+                      <StatusLabel>Coming soon</StatusLabel>
                     )}
                   </li>
                 );
@@ -250,9 +239,7 @@ export default function InstallPage() {
                     <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
                       Secure Upload Portal
                     </h2>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--color-accent-text)]">
-                      Private · No public use
-                    </span>
+                    <StatusLabel>Private, not for public use</StatusLabel>
                   </div>
                   <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
                     Families and clinics open the Secure Upload Portal in any
