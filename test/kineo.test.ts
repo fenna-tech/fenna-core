@@ -72,10 +72,16 @@ describe("overview page (/apps/kineo)", () => {
     expect(t.toLowerCase()).toContain("privacy");
     for (const p of ["Mac", "Windows", "iPhone", "Android"]) expect(t).toContain(p);
     expect(t.toLowerCase()).toContain("beta");
-    expect(t).toContain("Join the beta");
+    expect(t).toContain("Download kineō");
   });
 
-  it("links: beta mailto, privacy, terms", async () => {
+  it("has one primary action: Download", async () => {
+    const html = await render(PAGES.overview);
+    expect(hrefs(html).filter((h) => h === "/apps/install#kineo")).toHaveLength(1);
+    expect(text(html)).not.toContain("Join the beta");
+  });
+
+  it("links: support mailto, privacy, terms", async () => {
     const links = hrefs(await render(PAGES.overview));
     expect(links.some((h) => h.startsWith("mailto:support@fenna.tech"))).toBe(true);
     expect(links).toContain("/apps/kineo/privacy");
@@ -193,10 +199,10 @@ const norm = (s: string) =>
 
 describe("overview privacy bullets", () => {
   const BULLETS = [
-    "Your notes and invoices are stored on your own devices first, and sync over an encrypted connection.",
-    "Every record is locked to your account. No one else using kineō can see or change your patients' information.",
-    "Sign-in is handled by Clerk, which holds your login details only. Patient information never goes to Clerk.",
-    "kineō never submits insurance claims or sends patient records anywhere on your behalf.",
+    "Your notes and invoices are stored on your own devices first and sync over an encrypted connection.",
+    "Every record is locked to your account, so no one else using kineō can see your patients' information.",
+    "Sign-in is handled by Clerk, which only holds your login details; patient information never goes to Clerk.",
+    "kineō never submits insurance claims or sends patient records anywhere for you.",
   ];
   for (const b of BULLETS) {
     it(`renders: ${b.slice(0, 40)}...`, async () => {

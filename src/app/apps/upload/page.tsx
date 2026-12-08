@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CONTACT_EMAIL } from "@/lib/site-nav";
+import { DefinitionList } from "@/components/definition-list";
 
 export const metadata: Metadata = {
   title: "Secure Upload Portal · fenna.tech",
@@ -71,22 +72,6 @@ const h2 =
 const body = "max-w-[32.5rem] text-base leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]";
 const textLink =
   "text-[var(--color-accent-text)] underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-sm";
-
-function DefinitionList({ items }: { items: { term: string; body: string }[] }) {
-  return (
-    <dl className="mt-5 md:mt-6">
-      {items.map((item) => (
-        <div
-          key={item.term}
-          className="grid gap-2 border-t border-[var(--color-border-subtle)] py-5 md:grid-cols-[160px_1fr] md:gap-8"
-        >
-          <dt className="text-lg font-medium text-[var(--color-text-primary)]">{item.term}</dt>
-          <dd className={body}>{item.body}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
 
 export default function UploadPage() {
   return (
