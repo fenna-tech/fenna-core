@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Calendar,
-  MapPin,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
 import { NavigateChrome } from "@/components/navigate-chrome";
-import { NavigateIcon } from "@/components/navigate-logo";
-import { NavigateRoutePreview } from "@/components/navigate-route-preview";
-import { PLATFORMS } from "@/lib/platforms";
+import { DefinitionList } from "@/components/definition-list";
 import { StatusLabel } from "@/components/status-label";
+import { PLATFORMS } from "@/lib/platforms";
 
 export const metadata: Metadata = {
   title: {
@@ -28,156 +20,86 @@ export const metadata: Metadata = {
   },
 };
 
-const capabilities = [
+const features = [
   {
-    icon: Calendar,
-    title: "Calendar sync",
-    body: "Connect Apple Calendar or Google Calendar, and today's appointments that have addresses show up in one daily list. Start directions from there without switching apps.",
+    term: "Calendar sync",
+    body: "Connect Apple Calendar or Google Calendar, and today’s appointments that have addresses show up in one daily list. Start directions from there without switching apps.",
   },
   {
-    icon: MapPin,
-    title: "Pinned go-to places",
-    body: "Save clinics, schools, and places you visit often on your device, so they're always one tap away.",
+    term: "Go-to places",
+    body: "Save clinics, schools and other places you visit often on your device, so they’re always one tap away.",
   },
   {
-    icon: Users,
-    title: "Shared team place groups",
-    body: "Share location groups with your care team, with roles for who can edit, so everyone works from the same addresses and site notes.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Privacy first",
-    body: "No background tracking, no stored location history, and no ad tracking. Your calendar data is only used to show your stops and open directions.",
+    term: "Team places",
+    body: "Share groups of locations with your care team, with roles for who can edit, so everyone works from the same addresses and site notes.",
   },
 ];
 
-export default function NavigateOverviewPage() {
+const section = "border-t border-[var(--color-border-subtle)] py-12 md:py-16";
+const h2 =
+  "font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]";
+const body = "max-w-[32.5rem] text-base leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]";
+const textLink =
+  "text-[var(--color-accent-text)] underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-sm";
+
+export default function NavigatePage() {
   return (
     <NavigateChrome active="overview">
-      <section className="relative border-b border-[var(--color-border-subtle)]">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-12 sm:py-16 md:px-10 lg:grid-cols-12 lg:gap-12 lg:py-20">
-          <div className="space-y-6 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-4">
-              <NavigateIcon size={64} />
-              <StatusLabel>{PLATFORMS.navigate.status}</StatusLabel>
-            </div>
-
-            <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
+      <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
+        <section className="grid items-center gap-10 pt-10 pb-12 md:grid-cols-[1fr_auto] md:gap-16 md:pt-24 md:pb-20">
+          <div className="max-w-[40rem]">
+            <StatusLabel>{PLATFORMS.navigate.status}</StatusLabel>
+            <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
               Every stop on your schedule, one tap from directions
             </h1>
-
-            <p className="max-w-[54ch] text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
+            <p className="mt-6 text-lg leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
               NavigateMyDay puts your calendar appointments, pinned clinic
-              locations, and shared team place groups in one place on your
+              locations and shared team place groups in one place on your
               iPhone. Clinicians and care staff on the road don’t have to copy
               addresses from one app to another.
             </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="/apps/navigate/install"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-cta-primary-bg)] px-6 py-3 text-sm font-semibold text-[var(--color-cta-primary-text)] shadow-[var(--shadow-card)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-cta-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-              >
-                Join iOS TestFlight Beta
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-
-              <Link
-                href="/apps/navigate/docs"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-              >
-                Read guide
-                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <NavigateRoutePreview />
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 md:px-10">
-        <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-medium text-[var(--color-text-muted)]">
-            Built for field &amp; clinic days
-          </p>
-          <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
-            Directions for your day, and nothing extra
-          </h2>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {capabilities.map((item) => {
-            const Icon = item.icon;
-            return (
-              <article
-                key={item.title}
-                className="rounded-3xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color] duration-150 hover:border-[var(--color-border)]"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)]">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h3 className="mt-4 font-[family-name:var(--font-display)] text-xl font-medium text-[var(--color-text-primary)]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                  {item.body}
-                </p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="border-t border-[var(--color-separator)] bg-[var(--color-bg-subtle)]/50">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-16">
-          <div className="max-w-xl space-y-1.5">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[var(--color-text-primary)] sm:text-3xl">
-              Try NavigateMyDay on iPhone
-            </h2>
-            <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-              Free during the public beta on TestFlight, for iOS 17 and later.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
             <a
               href="/apps/navigate/install"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-cta-primary-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--color-cta-primary-text)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-cta-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
+              className="mt-8 inline-flex min-h-11 items-center rounded-xl bg-[var(--color-accent-solid)] px-6 py-3 text-[15px] font-medium text-[var(--color-text-on-accent)] transition-colors duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2"
             >
-              Join iOS TestFlight Beta
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Join the TestFlight beta
             </a>
-
-            <Link
-              href="/apps/navigate/docs"
-              className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-subtle)] hover:border-[var(--color-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-            >
-              Read guide
-            </Link>
-
-            <Link
-              href="/apps/navigate/privacy"
-              className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-            >
-              Privacy Policy
-            </Link>
-
-            <Link
-              href="/apps/navigate/terms"
-              className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-            >
-              Terms of Service
-            </Link>
+            <p className="mt-4 text-sm text-[var(--color-text-secondary)]">
+              Free during the beta, on iPhone with iOS 17 or later.
+            </p>
+            <p className="mt-2 text-base">
+              <Link href="/apps/navigate/docs" className={textLink}>Read the setup guide</Link>
+            </p>
           </div>
-        </div>
-      </section>
+          {/* Live capture over a test calendar with made-up appointments only. */}
+          <Image
+            src="/home/navigate-today.png"
+            width={1206}
+            height={2622}
+            priority
+            sizes="280px"
+            alt="NavigateMyDay on an iPhone: the next stop with a leave-by time and a Directions button, with later stops below."
+            className="mx-auto w-60 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] md:w-[280px]"
+          />
+        </section>
+
+        <section aria-labelledby="features" className={section}>
+          <h2 id="features" className={h2}>What it does</h2>
+          <DefinitionList items={features} />
+        </section>
+
+        <section aria-labelledby="privacy" className={section}>
+          <h2 id="privacy" className={h2}>Privacy</h2>
+          <p className={`mt-5 md:mt-6 ${body}`}>
+            There’s no background tracking, no stored location history and no ad
+            tracking. NavigateMyDay reads your calendar only to show your stops
+            and open directions.
+          </p>
+          <p className={`mt-4 ${body}`}>
+            <Link href="/apps/navigate/privacy" className={textLink}>Privacy policy</Link>
+          </p>
+        </section>
+      </div>
     </NavigateChrome>
   );
 }
