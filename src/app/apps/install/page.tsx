@@ -20,6 +20,7 @@ import { getQrSvgData } from "@/lib/qr-svg";
 import { installableApps } from "@/lib/installable-apps";
 import { NAVIGATE_TESTFLIGHT_URL } from "@/lib/navigate-testflight";
 import { KINEO_DOWNLOADS, MAC_REQUIREMENT } from "@/lib/kineo-downloads";
+import { PLATFORMS } from "@/lib/platforms";
 
 export const metadata: Metadata = {
   title: "Install hub",
@@ -62,7 +63,7 @@ const platforms = [
     href: KINEO_DOWNLOADS.iphone,
     action: "Join the public beta",
   },
-  { icon: Smartphone, name: "Android", note: "From Google Play." },
+  { icon: Smartphone, name: "Android", note: PLATFORMS.kineo.android },
 ];
 
 export default function InstallPage() {
@@ -74,7 +75,6 @@ export default function InstallPage() {
         id="main-content"
         className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 py-12 md:px-10 md:py-16"
       >
-        {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
           <p className="mb-2 text-xs font-medium text-[var(--color-accent-text)]">
             fenna.tech / install hub
@@ -88,28 +88,25 @@ export default function InstallPage() {
           </p>
         </div>
 
-        {/* Fluid Install Cards Stack (Survives 320px width & 200% zoom without clipping) */}
         <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-6 py-10 sm:py-14">
           <ul className="w-full space-y-6">
             {installableApps.map((app) => (
               <li key={app.slug} className="w-full">
                 <article className="brand-navigate surface-card card-outer-lg flex w-full min-h-[16rem] flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border)] sm:p-7">
                   <div className="space-y-5">
-                    {/* Status header with redundant visual cue + platform tag */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
                         <span
                           className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
                           aria-hidden="true"
                         />
-                        {app.badge === "Beta" ? "Public beta · TestFlight" : app.badge}
+                        {app.badge === "Beta" ? PLATFORMS.navigate.status : app.badge}
                       </span>
                       <span className="font-mono text-xs tabular-nums text-[var(--color-text-muted)]">
                         {app.platform}
                       </span>
                     </div>
 
-                    {/* Main App Identity & Unclipped Description */}
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
                       <NavigateIcon size={84} className="shrink-0 self-start" />
 
@@ -117,7 +114,6 @@ export default function InstallPage() {
                         <h2 className="text-xl font-semibold text-[var(--color-text-primary)] sm:text-2xl">
                           {app.name}
                         </h2>
-                        {/* Full description without line-clamp truncation */}
                         <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] sm:text-base [text-wrap:pretty]">
                           {app.description}
                         </p>
@@ -125,7 +121,6 @@ export default function InstallPage() {
                     </div>
                   </div>
 
-                  {/* Verb-First Action Bar + QR Toggle */}
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-separator)] pt-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <a
@@ -244,7 +239,6 @@ export default function InstallPage() {
             </div>
           </article>
 
-          {/* Subtle Secondary Card: Secure Upload Portal (Browser-based, no install) */}
           <article className="w-full rounded-3xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 p-6 shadow-[var(--shadow-card)] sm:p-7">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-start gap-4">

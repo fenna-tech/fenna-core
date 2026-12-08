@@ -14,7 +14,6 @@ export function KineoChrome({
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
       <SiteHeader active="kineo" />
 
-      {/* Secondary sub-navigation bar for kineō */}
       <nav
         aria-label="kineō sub-navigation"
         className="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 backdrop-blur-sm"

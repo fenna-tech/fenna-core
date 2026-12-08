@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { NavigateAppLogo } from "@/components/navigate-logo";
 import { NavigateChrome } from "@/components/navigate-chrome";
+import { PLATFORMS } from "@/lib/platforms";
 
 export const metadata: Metadata = {
   title: "NavigateMyDay · fenna.tech",
@@ -28,7 +29,7 @@ export default function NavigateDocsPage() {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]" aria-hidden="true" />
-              iOS Public Beta · TestFlight
+              {PLATFORMS.navigate.status}
             </div>
             <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
               NavigateMyDay
@@ -101,7 +102,6 @@ export default function NavigateDocsPage() {
         </div>
       </section>
 
-      {/* Product features & Beta download section */}
       <section className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/40">
         <div className="mx-auto w-full max-w-3xl px-6 py-14 md:px-10 md:py-16">
           <p className="text-xs font-medium text-[var(--color-accent-text)]">

@@ -5,9 +5,6 @@ import Link from "next/link";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { Shield, RotateCcw } from "lucide-react";
 
-/* =============================================================================
-   INTERACTIVE LIVE PRODUCT WORKBENCH
-   ============================================================================= */
 export function ProductWorkbench() {
   const [activeTab, setActiveTab] = useState<"upload" | "nav">("upload");
   const [uploadPercent, setUploadPercent] = useState(100);
@@ -48,7 +45,6 @@ export function ProductWorkbench() {
 
   return (
     <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-4 shadow-[var(--shadow-raised)]">
-      {/* Workbench Tab Switcher Header */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-separator)] pb-3">
         <span className="text-xs font-medium text-[var(--color-text-muted)]">
           Product preview
@@ -97,7 +93,6 @@ export function ProductWorkbench() {
         </div>
       </div>
 
-      {/* Panels wrapped in AnimatePresence with initial={false} */}
       <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait" initial={false}>
         {activeTab === "upload" ? (
@@ -115,7 +110,7 @@ export function ProductWorkbench() {
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[var(--color-text-primary)]">
-                GMA Parent Upload Link
+                Parent upload link
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--color-accent-text)]">
                 <Shield className="h-3 w-3" aria-hidden="true" />
@@ -126,20 +121,19 @@ export function ProductWorkbench() {
             <div className="space-y-2.5 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-3">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-[var(--color-text-muted)]">
-                  Child identifier
+                  Reference
                 </span>
                 <span className="font-medium tabular-nums text-[var(--color-text-primary)]">
-                  Infant #408 · GMA-3M
+                  Test upload
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="text-[var(--color-text-muted)]">Destination</span>
                 <span className="truncate font-mono text-[11px] text-[var(--color-text-secondary)]">
-                  OneDrive /DDA-Intake/2026-11/
+                  Your OneDrive folder
                 </span>
               </div>
 
-              {/* Simulated chunked upload progress */}
               <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--color-bg-subtle)]">
                 <div
                   className="h-full rounded-full bg-[var(--color-accent-solid)] transition-[width] duration-300 ease-out"
@@ -155,7 +149,7 @@ export function ProductWorkbench() {
               <div className="flex items-center justify-between text-[11px] tabular-nums text-[var(--color-text-secondary)]">
                 <span>
                   {uploadPercent === 100
-                    ? "✓ Auto-named: 2026-11-14_Infant408_GMA.mp4"
+                    ? "✓ Saved and renamed"
                     : `Uploading: ${uploadPercent}%`}
                 </span>
                 <span>142 MB</span>
@@ -209,10 +203,10 @@ export function ProductWorkbench() {
               <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-2.5">
                 <div className="min-w-0">
                   <div className="truncate text-xs font-semibold text-[var(--color-text-primary)]">
-                    09:30 · Home Visit — Kitsilano
+                    09:30 · Home visit
                   </div>
                   <div className="truncate text-[11px] text-[var(--color-text-secondary)]">
-                    2140 W 12th Ave, Vancouver
+                    Address from your calendar
                   </div>
                 </div>
                 <span className="shrink-0 rounded-full bg-[var(--color-cta-primary-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-cta-primary-text)]">
@@ -223,7 +217,7 @@ export function ProductWorkbench() {
               <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-2.5">
                 <div className="min-w-0">
                   <div className="truncate text-xs font-medium text-[var(--color-text-primary)]">
-                    13:00 · DDA Main Clinic
+                    13:00 · Clinic
                   </div>
                   <div className="truncate text-[11px] text-[var(--color-text-muted)]">
                     Pinned place · 14 min drive

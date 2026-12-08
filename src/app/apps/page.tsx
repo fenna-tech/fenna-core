@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { KineoIcon } from "@/components/kineo-logo";
 import { NavigateIcon } from "@/components/navigate-logo";
+import { PLATFORMS } from "@/lib/platforms";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -49,7 +50,7 @@ const apps = [
     subtitle: "Calendar routing for mobile staff",
     description:
       "Your day's appointments and clinic locations, organized for one-tap turn-by-turn directions. Connect Apple Calendar or Google Calendar, manage shared place groups for your care team, and navigate without copying addresses.",
-    statusBadge: "iOS public beta",
+    statusBadge: PLATFORMS.navigate.status,
     isBeta: true,
     primaryAction: {
       label: "Explore NavigateMyDay",
@@ -69,7 +70,7 @@ const apps = [
       "Shared place groups for your team, with roles for who can edit",
       "No background tracking, and no stored location history",
     ],
-    caption: "iPhone · iOS 17+",
+    caption: PLATFORMS.navigate.short,
     icon: null,
   },
   {
@@ -78,7 +79,7 @@ const apps = [
     subtitle: "Notes and invoicing for solo physiotherapists",
     description:
       "Simple notes and invoicing for physiotherapists in British Columbia who run their own practice. Write visit notes by typing or dictating, invoice from your own price list, and keep working offline. Everything syncs between your devices.",
-    statusBadge: "Beta · Not in app stores yet",
+    statusBadge: PLATFORMS.kineo.status,
     isBeta: true,
     primaryAction: {
       label: "Explore kineō",
@@ -94,7 +95,7 @@ const apps = [
       "Invoices built from your own price list, previewed exactly as your patient will see them",
       "Stored on your own devices first, so it works offline and syncs when you're back online",
     ],
-    caption: "Mac · Windows · iPhone · Android · Coming soon",
+    caption: PLATFORMS.kineo.short,
     icon: null,
   },
 ];
@@ -105,7 +106,6 @@ export default function AppsCatalogPage() {
       <SiteHeader active="apps" />
 
       <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 md:px-10 md:py-16">
-        {/* Catalog Header */}
         <div className="max-w-2xl">
           <p className="mb-2 text-xs font-medium text-[var(--color-text-muted)]">
             fenna.tech / software catalog
@@ -120,7 +120,6 @@ export default function AppsCatalogPage() {
           </p>
         </div>
 
-        {/* Product Cards Stack */}
         <div className="mt-10 space-y-6 md:mt-12">
           {apps.map((app) => {
             const Icon = app.icon;
@@ -130,7 +129,6 @@ export default function AppsCatalogPage() {
                 className="surface-card card-outer-lg flex flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border)] md:p-8"
               >
                 <div className="space-y-6">
-                  {/* Top Bar: Icon + Title + Status Badge */}
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex items-start gap-4">
                       {app.slug === "navigate" ? (
@@ -152,7 +150,6 @@ export default function AppsCatalogPage() {
                       </div>
                     </div>
 
-                    {/* Redundant Status Cue (Dot + Text) */}
                     <div className="self-start sm:self-auto">
                       {app.isBeta ? (
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-warning-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-warning-text)]">
@@ -174,12 +171,10 @@ export default function AppsCatalogPage() {
                     </div>
                   </div>
 
-                  {/* Description */}
                   <p className="max-w-3xl text-sm leading-[1.6] text-[var(--color-text-secondary)] sm:text-base [text-wrap:pretty]">
                     {app.description}
                   </p>
 
-                  {/* Highlights checklist */}
                   <ul className="space-y-2 border-t border-[var(--color-separator)] pt-4 text-xs sm:text-sm text-[var(--color-text-secondary)]">
                     {app.highlights.map((highlight, index) => (
                       <li key={index} className="flex items-start gap-2.5">
@@ -192,7 +187,6 @@ export default function AppsCatalogPage() {
                   </ul>
                 </div>
 
-                {/* Verb-First, Destination-Specific Action Row (Fixes v1 duplicate "Learn more"!) */}
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-separator)] pt-5">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Link
@@ -241,7 +235,6 @@ export default function AppsCatalogPage() {
             );
           })}
 
-          {/* Neutral Obsidian Organization Spotlight Card */}
           <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-spotlight)] p-6 text-[var(--color-text-on-spotlight)] shadow-[var(--shadow-raised)] sm:p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl space-y-2">

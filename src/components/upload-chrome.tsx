@@ -14,7 +14,6 @@ export function UploadChrome({
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
       <SiteHeader active="upload" />
 
-      {/* Secondary sub-navigation bar for Secure Upload Portal */}
       <nav
         aria-label="Secure Upload Portal sub-navigation"
         className="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 backdrop-blur-sm"

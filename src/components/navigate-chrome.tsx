@@ -14,7 +14,6 @@ export function NavigateChrome({
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
       <SiteHeader active="navigate" />
 
-      {/* Secondary sub-navigation bar for NavigateMyDay suite */}
       <nav
         aria-label="NavigateMyDay sub-navigation"
         className="brand-navigate border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 backdrop-blur-sm"

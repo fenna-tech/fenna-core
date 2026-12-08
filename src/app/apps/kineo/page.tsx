@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { KineoChrome } from "@/components/kineo-chrome";
 import { KineoIcon } from "@/components/kineo-logo";
+import { PLATFORMS } from "@/lib/platforms";
 
 export const metadata: Metadata = {
   title: {
@@ -60,7 +61,6 @@ function KineoPreview() {
       aria-hidden="true"
       className="relative mx-auto w-full max-w-md space-y-3 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-3 shadow-[var(--shadow-card)] sm:p-4"
     >
-      {/* Visit note */}
       <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 shadow-xs">
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-2.5 py-1 text-[11px] font-semibold text-[#075985] dark:bg-[#0C4A6E] dark:text-[#7DD3FC]">
@@ -78,7 +78,6 @@ function KineoPreview() {
         </div>
       </div>
 
-      {/* Invoice */}
       <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 shadow-xs">
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-2.5 py-1 text-[11px] font-semibold text-[#075985] dark:bg-[#0C4A6E] dark:text-[#7DD3FC]">
@@ -112,12 +111,8 @@ function KineoPreview() {
 export default function KineoOverviewPage() {
   return (
     <KineoChrome active="overview">
-      {/* ==================================================================
-          1. HERO + NOTE / INVOICE PREVIEW
-          ================================================================== */}
       <section className="relative border-b border-[var(--color-border-subtle)]">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-12 sm:py-16 md:px-10 lg:grid-cols-12 lg:gap-12 lg:py-20">
-          {/* Left Column (7 cols) */}
           <div className="space-y-6 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-4">
               <KineoIcon size={64} />
@@ -126,7 +121,7 @@ export default function KineoOverviewPage() {
                   className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning-text)]"
                   aria-hidden="true"
                 />
-                Beta · Not in app stores yet
+                {PLATFORMS.kineo.status}
               </div>
             </div>
 
@@ -157,16 +152,12 @@ export default function KineoOverviewPage() {
             </div>
           </div>
 
-          {/* Right Column: note + invoice preview (5 cols) */}
           <div className="lg:col-span-5">
             <KineoPreview />
           </div>
         </div>
       </section>
 
-      {/* ==================================================================
-          2. WHAT IT DOES
-          ================================================================== */}
       <section className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 md:px-10">
         <div className="max-w-2xl space-y-2">
           <p className="text-xs font-medium text-[var(--color-text-muted)]">
@@ -200,9 +191,6 @@ export default function KineoOverviewPage() {
         </div>
       </section>
 
-      {/* ==================================================================
-          3. BUILT FOR SOLO PHYSIOS IN BC
-          ================================================================== */}
       <section className="border-t border-[var(--color-separator)] bg-[var(--color-bg-subtle)]/50">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-14 sm:py-20 md:px-10 lg:grid-cols-12 lg:gap-12">
           <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-4xl lg:col-span-5 [text-wrap:balance]">
@@ -221,16 +209,12 @@ export default function KineoOverviewPage() {
               keeps a record of what’s been paid for your taxes.
             </p>
             <p>
-              It runs on your Mac, Windows or Linux computer and on your iPhone.
-              Android is coming soon.
+              {PLATFORMS.kineo.sentence}
             </p>
           </div>
         </div>
       </section>
 
-      {/* ==================================================================
-          4. YOUR PATIENTS' PRIVACY
-          ================================================================== */}
       <section className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 md:px-10">
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-4 lg:col-span-5">
@@ -265,9 +249,6 @@ export default function KineoOverviewPage() {
         </div>
       </section>
 
-      {/* ==================================================================
-          5. DOWNLOAD CTA (full list lives on /apps/install#kineo)
-          ================================================================== */}
       <section className="border-t border-[var(--color-separator)] bg-[var(--color-bg-subtle)]/50">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-16">
           <div className="max-w-xl space-y-1.5">
@@ -275,7 +256,7 @@ export default function KineoOverviewPage() {
               Download kineō
             </h2>
             <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-              Get it for Mac, Windows or Linux, or join the iPhone beta.
+              Get it for {PLATFORMS.kineo.desktop}, or join the iPhone beta.
             </p>
           </div>
           <Link
@@ -288,9 +269,6 @@ export default function KineoOverviewPage() {
         </div>
       </section>
 
-      {/* ==================================================================
-          6. JOIN THE BETA CTA STRIP
-          ================================================================== */}
       <section className="border-t border-[var(--color-separator)]">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-16">
           <div className="max-w-xl space-y-1.5">

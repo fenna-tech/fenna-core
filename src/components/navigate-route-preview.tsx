@@ -49,7 +49,6 @@ export function NavigateRoutePreview() {
       className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-5 shadow-[var(--shadow-raised)]"
       aria-label="NavigateMyDay today's route preview"
     >
-      {/* Card Header */}
       <div className="flex items-center justify-between gap-3 border-b border-[var(--color-separator)] pb-3.5">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)]">
@@ -73,7 +72,6 @@ export function NavigateRoutePreview() {
         </span>
       </div>
 
-      {/* Stops List */}
       <div className="mt-3.5 space-y-2.5">
         {SAMPLE_STOPS.map((stop) => {
           const isSelected = stop.id === selectedId;
@@ -122,7 +120,6 @@ export function NavigateRoutePreview() {
         })}
       </div>
 
-      {/* Footer Handoff Strip */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-separator)] pt-3 text-xs text-[var(--color-text-secondary)]">
         <span className="inline-flex items-center gap-1.5">
           <Users className="h-3.5 w-3.5 text-[var(--color-accent-text)]" aria-hidden="true" />

@@ -84,9 +84,6 @@ export default function DdaLandingPage() {
       <SiteHeader active="upload" />
 
       <main id="main-content" className="flex-1">
-        {/* ==================================================================
-            1. HERO SECTION WITH CONCENTRIC SUMMARY CARD
-            ================================================================== */}
         <section className="relative overflow-hidden border-b border-[var(--color-border-subtle)]">
           <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-6 py-16 md:grid-cols-[1.2fr_0.8fr] md:px-10 md:py-20 items-center">
             <div className="space-y-6">
@@ -126,8 +123,6 @@ export default function DdaLandingPage() {
               </div>
             </div>
 
-            {/* Concentric Radii Summary Card (Fixes v1 concentric radius mismatch!) */}
-            {/* Outer radius 28px, padding 24px (p-6), inner sunken container 16px, items 8px + 8px = 16px */}
             <aside className="surface-card rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-sm">
               <h2 className="text-sm font-semibold text-[var(--color-accent-text)]">
                 In one sentence
@@ -138,7 +133,6 @@ export default function DdaLandingPage() {
                 cloud storage, and your team gets an email when it arrives.
               </p>
 
-              {/* Sunken well with concentric geometry: 8px inner item radius + 8px padding = 16px container radius */}
               <div className="mt-6 space-y-2 rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-sunken)] p-2">
                 {[
                   { icon: ShieldCheck, label: "One-time secure links" },
@@ -158,9 +152,6 @@ export default function DdaLandingPage() {
           </div>
         </section>
 
-        {/* ==================================================================
-            2. CAPABILITIES SECTION (WHAT IT DOES)
-            ================================================================== */}
         <section className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10">
           <div className="space-y-2">
             <p className="text-xs font-medium text-[var(--color-accent-text)]">
@@ -198,9 +189,6 @@ export default function DdaLandingPage() {
           </div>
         </section>
 
-        {/* ==================================================================
-            3. GMA CLINICAL PRODUCTION WORKFLOW + INTERACTIVE STEPPER
-            ================================================================== */}
         <section className="border-y border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/40">
           <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10 space-y-10">
             <div className="space-y-2">
@@ -223,10 +211,8 @@ export default function DdaLandingPage() {
               </p>
             </div>
 
-            {/* Interactive 4-Stage Workflow Stepper */}
             <GmaWorkflowStepper />
 
-            {/* 4-Card Overview Progression */}
             <div className="space-y-4 pt-4">
               <h3 className="text-sm font-medium text-[var(--color-text-muted)]">
                 Workflow Overview At A Glance
@@ -261,12 +247,8 @@ export default function DdaLandingPage() {
           </div>
         </section>
 
-        {/* ==================================================================
-            4. ROLE-BASED DOCUMENTATION & PERMANENT DARK-CANOPY SPOTLIGHT CARD
-            ================================================================== */}
         <section className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10">
           <div className="grid gap-8 lg:grid-cols-12 items-stretch">
-            {/* Left Column: Role-Based Documentation Links (7 cols) */}
             <div className="lg:col-span-7 space-y-4">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-[var(--color-accent-text)]">
@@ -293,7 +275,6 @@ export default function DdaLandingPage() {
               </div>
             </div>
 
-            {/* Right Column: Neutral Obsidian Spotlight Card (5 cols) */}
             <div className="lg:col-span-5 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-spotlight)] p-7 sm:p-8 text-[var(--color-text-on-spotlight)] shadow-[var(--shadow-raised)] flex flex-col justify-between">
               <div>
                 <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[var(--stone-50)] [text-wrap:balance]">
@@ -335,9 +316,6 @@ export default function DdaLandingPage() {
           </div>
         </section>
 
-        {/* ==================================================================
-            5. CUSTOM DEPLOYMENT BANNER
-            ================================================================== */}
         <section className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/40">
           <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-10">
             <div className="surface-card rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-8 md:p-10 shadow-xs">
@@ -372,9 +350,6 @@ export default function DdaLandingPage() {
           </div>
         </section>
 
-        {/* ==================================================================
-            6. PRIVACY & TERMS STRIP
-            ================================================================== */}
         <section className="border-t border-[var(--color-border-subtle)]">
           <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-10">
             <div>
