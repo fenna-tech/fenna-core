@@ -1,272 +1,146 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowDownToLine,
-  ArrowRight,
-  ArrowUpRight,
-  Laptop,
-  Monitor,
-  Smartphone,
-  Terminal,
-  UploadCloud,
-} from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { NavigateIcon } from "@/components/navigate-logo";
-import { KineoIcon } from "@/components/kineo-logo";
 import { KineoDownloadButton } from "@/components/kineo-download";
 import { TestFlightQrToggle } from "@/components/testflight-qr-toggle";
 import { getQrSvgData } from "@/lib/qr-svg";
-import { installableApps } from "@/lib/installable-apps";
 import { NAVIGATE_TESTFLIGHT_URL } from "@/lib/navigate-testflight";
 import { KINEO_DOWNLOADS, MAC_REQUIREMENT } from "@/lib/kineo-downloads";
 import { PLATFORMS } from "@/lib/platforms";
-import { StatusLabel } from "@/components/status-label";
+
+const description =
+  "Download kineō, or join the NavigateMyDay beta on iPhone. The Upload Portal runs in your browser.";
 
 export const metadata: Metadata = {
-  title: "Install hub",
-  description:
-    "Download fenna.tech applications or join public betas, including kineō and NavigateMyDay.",
+  title: "Downloads and betas",
+  description,
   openGraph: {
-    title: "Install hub · fenna.tech",
-    description:
-      "Download fenna.tech applications or join public betas, including kineō and NavigateMyDay.",
+    title: "Downloads and betas · fenna.tech",
+    description,
     url: "https://fenna.tech/apps/install",
   },
 };
 
-const platforms = [
-  {
-    icon: Laptop,
-    name: "Mac",
-    note: MAC_REQUIREMENT,
-    href: KINEO_DOWNLOADS.mac,
-    action: "Download",
-  },
-  {
-    icon: Monitor,
-    name: "Windows",
-    note: "Installer for 64-bit Windows.",
-    href: KINEO_DOWNLOADS.windows,
-    action: "Download",
-  },
-  {
-    icon: Terminal,
-    name: "Linux",
-    note: "AppImage for 64-bit Linux.",
-    href: KINEO_DOWNLOADS.linux,
-    action: "Download",
-  },
-  {
-    icon: Smartphone,
-    name: "iPhone",
-    note: "Public beta through TestFlight.",
-    href: KINEO_DOWNLOADS.iphone,
-    action: "Join the public beta",
-  },
-  { icon: Smartphone, name: "Android", note: PLATFORMS.kineo.android },
+/** Every kineō platform. A row without a link isn't available yet. */
+const kineoPlatforms: { name: string; note: string; href?: string; action?: string }[] = [
+  { name: "Mac", note: `${MAC_REQUIREMENT}.`, href: KINEO_DOWNLOADS.mac, action: "Download" },
+  { name: "Windows", note: "Installer for 64-bit Windows.", href: KINEO_DOWNLOADS.windows, action: "Download" },
+  { name: "Linux", note: "AppImage for 64-bit Linux.", href: KINEO_DOWNLOADS.linux, action: "Download" },
+  { name: "iPhone", note: "Public beta through TestFlight.", href: KINEO_DOWNLOADS.iphone, action: "Join the beta" },
+  { name: "Android", note: PLATFORMS.kineo.android },
 ];
+
+const section = "border-t border-[var(--color-border-subtle)] py-12 md:py-16";
+// Product names use the sans face, as on the home page: the display face's web font draws the ō in "kineō" with a loose macron.
+const h2 = "text-2xl font-semibold leading-tight text-[var(--color-text-primary)] sm:text-3xl";
+const body = "max-w-[32.5rem] text-base leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]";
+const textLink =
+  "text-[var(--color-accent-text)] underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-sm";
+const primaryButton =
+  "inline-flex min-h-11 items-center rounded-xl bg-[var(--color-accent-solid)] px-6 py-3 text-[15px] font-medium text-[var(--color-text-on-accent)] transition-colors duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2";
+
+function LinkRow({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <p className="mt-6 text-base text-[var(--color-text-secondary)]">
+      {links.map((l, i) => (
+        <span key={l.href}>
+          {i > 0 && <span aria-hidden="true"> · </span>}
+          <Link href={l.href} className={`whitespace-nowrap ${textLink}`}>{l.label}</Link>
+        </span>
+      ))}
+    </p>
+  );
+}
 
 export default function InstallPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)] text-[var(--color-text-primary)]">
       <SiteHeader active="install" />
 
-      <main
-        id="main-content"
-        className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 py-12 md:px-10 md:py-16"
-      >
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-2 text-xs font-medium text-[var(--color-accent-text)]">
-            fenna.tech / install hub
+      <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-6 md:px-10">
+        <section className="pt-10 pb-12 md:pt-24 md:pb-16">
+          <div className="max-w-[40rem]">
+            <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
+              Downloads and betas
+            </h1>
+            <p className="mt-6 text-lg leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
+              Download kineō, or join the NavigateMyDay beta on iPhone. The
+              Upload Portal runs in your browser, so there’s nothing to install
+              for it.
+            </p>
+          </div>
+        </section>
+
+        <section id="kineo" aria-labelledby="kineo-heading" className={`scroll-mt-24 ${section}`}>
+          <h2 id="kineo-heading" className={h2}>kineō</h2>
+          <p className={`mt-5 md:mt-6 ${body}`}>
+            Notes and invoicing for physiotherapists. Your notes and invoices
+            sync between your computer and your phone.
           </p>
-          <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-5xl [text-wrap:balance]">
-            Downloads and betas
-          </h1>
-          <p className="mt-3 text-base leading-[1.6] text-[var(--color-text-secondary)] sm:text-lg [text-wrap:pretty]">
-            Download fenna.tech apps or join a public beta. The web portals run in
-            your browser, so there’s nothing to install for those.
-          </p>
-        </div>
-
-        <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-6 py-10 sm:py-14">
-          <ul className="w-full space-y-6">
-            {installableApps.map((app) => (
-              <li key={app.slug} className="w-full">
-                <article className="brand-navigate surface-card card-outer-lg flex w-full min-h-[16rem] flex-col justify-between rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-border)] sm:p-7">
-                  <div className="space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <StatusLabel>{app.badge === "Beta" ? PLATFORMS.navigate.status : app.badge}</StatusLabel>
-                      <span className="font-mono text-xs tabular-nums text-[var(--color-text-muted)]">
-                        {app.platform}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
-                      <NavigateIcon size={84} className="shrink-0 self-start" />
-
-                      <div className="min-w-0 flex-1 space-y-2">
-                        <h2 className="text-xl font-semibold text-[var(--color-text-primary)] sm:text-2xl">
-                          {app.name}
-                        </h2>
-                        <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] sm:text-base [text-wrap:pretty]">
-                          {app.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-separator)] pt-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <a
-                        href={app.href}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--color-accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-on-accent)] transition hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:enabled:active:scale-[0.96]"
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
-                        Join iOS TestFlight Beta
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-
-                      <TestFlightQrToggle
-                        url={NAVIGATE_TESTFLIGHT_URL}
-                        qr={getQrSvgData(NAVIGATE_TESTFLIGHT_URL)}
-                        appName={app.name}
-                      />
-
-                      <Link
-                        href="/apps/navigate/docs"
-                        className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] sm:text-sm"
-                      >
-                        Documentation &amp; privacy
-                      </Link>
-                    </div>
-
-                    <span className="text-xs text-[var(--color-text-muted)]">
-                      Free during public beta
-                    </span>
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ul>
-
-          {/* kineō: OS-detected button, then every platform */}
-          <article
-            id="kineo"
-            aria-labelledby="kineo-download-heading"
-            className="surface-card card-outer-lg w-full scroll-mt-24 rounded-[28px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-[var(--shadow-card)] sm:p-7"
-          >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
-              <KineoIcon size={84} className="shrink-0 self-start" />
-              <div className="min-w-0 flex-1 space-y-2">
-                <h2
-                  id="kineo-download-heading"
-                  className="text-xl font-semibold text-[var(--color-text-primary)] sm:text-2xl"
-                >
-                  Download kineō
-                </h2>
-                <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] sm:text-base [text-wrap:pretty]">
-                  Simple notes and invoicing for physiotherapists. Use it on your
-                  computer and your phone. Your notes and invoices sync between
-                  them.
-                </p>
-              </div>
-            </div>
-
-            <KineoDownloadButton />
-
-            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {platforms.map((p) => {
-                const Icon = p.icon;
-                return (
-                  <li
-                    key={p.name}
-                    className="flex flex-col gap-3 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/50 p-4"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon className="h-5 w-5 shrink-0 text-[var(--color-text-primary)]" aria-hidden="true" />
-                      <h3 className="text-base font-semibold text-[var(--color-text-primary)]">
-                        {p.name}
-                      </h3>
-                    </div>
-                    <p className="text-sm text-[var(--color-text-secondary)]">{p.note}</p>
-                    {p.href ? (
-                      <a
-                        href={p.href}
-                        aria-label={`${p.action} for ${p.name}`}
-                        className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-                      >
+          <KineoDownloadButton />
+          <dl className="mt-6 max-w-[40rem]">
+            {kineoPlatforms.map((p) => (
+              <div
+                key={p.name}
+                className="grid gap-2 border-t border-[var(--color-border-subtle)] py-5 md:grid-cols-[160px_1fr] md:gap-8"
+              >
+                <dt className="text-lg font-medium text-[var(--color-text-primary)]">{p.name}</dt>
+                <dd className="text-base leading-[1.6] text-[var(--color-text-secondary)]">
+                  {p.note}
+                  {p.href && (
+                    <>
+                      {" "}
+                      <a href={p.href} aria-label={`${p.action} kineō for ${p.name}`} className={textLink}>
                         {p.action}
-                        {p.name === "iPhone" ? (
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
-                        )}
                       </a>
-                    ) : (
-                      <StatusLabel>Coming soon</StatusLabel>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[var(--color-separator)] pt-4">
-              <Link
-                href="/apps/kineo"
-                className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] sm:text-sm"
-              >
-                About kineō
-              </Link>
-              <Link
-                href="/apps/kineo/privacy"
-                className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] sm:text-sm"
-              >
-                Privacy policy
-              </Link>
-            </div>
-          </article>
-
-          <article className="w-full rounded-3xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/75 p-6 shadow-[var(--shadow-card)] sm:p-7">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] text-[var(--color-text-primary)]">
-                  <UploadCloud className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
-                      Secure Upload Portal
-                    </h2>
-                    <StatusLabel>Private, not for public use</StatusLabel>
-                  </div>
-                  <p className="text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                    Families and clinics open the Secure Upload Portal in any
-                    desktop or mobile browser from a private, single-use link.
-                    There’s no app to download and no account to set up.
-                  </p>
-                </div>
+                    </>
+                  )}
+                </dd>
               </div>
-            </div>
+            ))}
+          </dl>
+          <LinkRow
+            links={[
+              { href: "/apps/kineo", label: "About kineō" },
+              { href: "/apps/kineo/privacy", label: "Privacy policy" },
+            ]}
+          />
+        </section>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--color-separator)] pt-4">
-              <Link
-                href="/apps/upload"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-text-primary)] transition hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96] sm:text-sm"
-              >
-                Explore Upload Portal
-                <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/apps/upload/privacy"
-                className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] sm:text-sm"
-              >
-                Privacy Policy
-              </Link>
-            </div>
-          </article>
-        </div>
+        <section id="navigate" aria-labelledby="navigate-heading" className={`scroll-mt-24 ${section}`}>
+          <h2 id="navigate-heading" className={h2}>NavigateMyDay</h2>
+          <p className={`mt-5 md:mt-6 ${body}`}>
+            Today’s calendar stops and your go-to places, one tap from
+            directions. Free during the beta, on iPhone with iOS 17 or later.
+          </p>
+          <a href={NAVIGATE_TESTFLIGHT_URL} className={`mt-6 ${primaryButton}`}>
+            Join the TestFlight beta
+          </a>
+          <TestFlightQrToggle url={NAVIGATE_TESTFLIGHT_URL} qr={getQrSvgData(NAVIGATE_TESTFLIGHT_URL)} />
+          <LinkRow
+            links={[
+              { href: "/apps/navigate", label: "About NavigateMyDay" },
+              { href: "/apps/navigate/docs", label: "Setup guide" },
+              { href: "/apps/navigate/privacy", label: "Privacy policy" },
+            ]}
+          />
+        </section>
+
+        <section id="upload" aria-labelledby="upload-heading" className={`scroll-mt-24 ${section}`}>
+          <h2 id="upload-heading" className={h2}>Upload Portal</h2>
+          <p className={`mt-5 md:mt-6 ${body}`}>
+            There’s nothing to install. People open it in any browser from a
+            private, single-use link that your staff send them. Each portal is
+            set up for one organization, so there’s no public sign-up.
+          </p>
+          <LinkRow
+            links={[
+              { href: "/apps/upload", label: "About Upload Portal" },
+              { href: "/apps/upload/privacy", label: "Privacy policy" },
+            ]}
+          />
+        </section>
       </main>
 
       <SiteFooter />

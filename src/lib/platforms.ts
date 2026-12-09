@@ -11,7 +11,7 @@ export const PLATFORMS = {
     /** Compact line for cards and captions. */
     short: "Mac · Windows · Linux · iPhone beta · Android coming soon",
     desktop: "Mac, Windows or Linux",
-    android: "Coming soon.",
+    android: "Not available yet.",
   },
   navigate: {
     status: "iOS public beta · TestFlight",

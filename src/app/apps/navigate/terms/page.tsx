@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const toc = [
   { id: "who-we-are", title: "Who we are" },
   { id: "acceptance", title: "Accepting these terms" },
-  { id: "license", title: "Your license to use the app" },
+  { id: "license", title: "Your licence to use the app" },
   { id: "safety", title: "Safety and driving" },
   { id: "estimates", title: "Estimates only" },
   { id: "third-party", title: "Third-party services" },
@@ -78,10 +78,10 @@ export default function NavigateMyDayTermsPage() {
         </p>
       </Section>
 
-      <Section id="license" title="3. Your license to use the app">
+      <Section id="license" title="3. Your licence to use the app">
         <p>
           We give you a limited, revocable, non-exclusive, non-transferable
-          license to use the app on Apple devices that you own or control, for
+          licence to use the app on Apple devices that you own or control, for
           your personal use, as allowed by these terms and the Apple Media
           Services Terms and Conditions. We keep all other rights in the app.
         </p>
@@ -167,7 +167,7 @@ export default function NavigateMyDayTermsPage() {
       <Section id="user-content" title="9. Your content">
         <p>
           You keep ownership of the places, events and other content you add
-          to the app. You give us a limited license to store, process and sync
+          to the app. You give us a limited licence to store, process and sync
           that content only as needed to make the app’s features work, such as
           sharing it with members of your groups.
         </p>
@@ -256,7 +256,7 @@ export default function NavigateMyDayTermsPage() {
             responsible for the app and its content.
           </li>
           <li>
-            Your license is limited to use on Apple-branded products you own
+            Your licence is limited to use on Apple-branded products you own
             or control, as permitted by the Usage Rules in the Apple Media
             Services Terms and Conditions.
           </li>

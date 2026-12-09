@@ -54,8 +54,8 @@ export default function NavigatePage() {
             </h1>
             <p className="mt-6 text-lg leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
               NavigateMyDay puts your calendar appointments, pinned clinic
-              locations and shared team place groups in one place on your
-              iPhone. Clinicians and care staff on the road don’t have to copy
+              locations and team places in one place on your iPhone.
+              Clinicians and care staff on the road don’t have to copy
               addresses from one app to another.
             </p>
             <a
