@@ -26,12 +26,6 @@ export const PRODUCTS = [
   },
 ] as const;
 
-/**
- * The About page ships in MAR-147. Until it exists, the header and footer
- * leave the link out instead of pointing at a 404. Flip this when /about lands.
- */
-export const ABOUT_PAGE_LIVE = false;
-
 export const CONTACT_EMAIL = "support@fenna.tech";
 
 export const COMPANY_LINE =

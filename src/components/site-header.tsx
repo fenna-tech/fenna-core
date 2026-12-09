@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { LogoTile } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ABOUT_PAGE_LIVE, PRODUCTS } from "@/lib/site-nav";
+import { PRODUCTS } from "@/lib/site-nav";
 
 export interface SiteHeaderProps {
   active?:
@@ -196,16 +196,14 @@ export function SiteHeader({ active }: SiteHeaderProps) {
             {active === "install" && <CurrentBar />}
           </Link>
 
-          {ABOUT_PAGE_LIVE && (
-            <Link
-              href="/about"
-              aria-current={active === "about" ? "page" : undefined}
-              className={`${PILL} ${pillState(active === "about")}`}
-            >
-              About
-              {active === "about" && <CurrentBar />}
-            </Link>
-          )}
+          <Link
+            href="/about"
+            aria-current={active === "about" ? "page" : undefined}
+            className={`${PILL} ${pillState(active === "about")}`}
+          >
+            About
+            {active === "about" && <CurrentBar />}
+          </Link>
         </nav>
 
         <div className="hidden md:flex">
@@ -246,7 +244,7 @@ export function SiteHeader({ active }: SiteHeaderProps) {
           <hr className="my-2 border-[var(--color-border-subtle)]" />
           <ul className="flex flex-col gap-1">
             {mobileRow("install", "Install", "/apps/install")}
-            {ABOUT_PAGE_LIVE && mobileRow("about", "About", "/about")}
+            {mobileRow("about", "About", "/about")}
           </ul>
         </nav>
       )}
