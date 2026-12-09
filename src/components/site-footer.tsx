@@ -1,11 +1,6 @@
 import Link from "next/link";
 import { LogoTile } from "@/components/logo";
-import {
-  ABOUT_PAGE_LIVE,
-  COMPANY_LINE,
-  CONTACT_EMAIL,
-  PRODUCTS,
-} from "@/lib/site-nav";
+import { COMPANY_LINE, CONTACT_EMAIL, PRODUCTS } from "@/lib/site-nav";
 
 const LINK =
   "inline-flex min-h-11 items-center rounded-sm text-sm text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-page)] md:min-h-9";
@@ -60,13 +55,11 @@ export function SiteFooter() {
             </Column>
 
             <Column title="Company">
-              {ABOUT_PAGE_LIVE && (
-                <li>
-                  <Link href="/about" className={LINK}>
-                    About
-                  </Link>
-                </li>
-              )}
+              <li>
+                <Link href="/about" className={LINK}>
+                  About
+                </Link>
+              </li>
               <li>
                 <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>
                   {CONTACT_EMAIL}

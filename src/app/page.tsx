@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PLATFORMS } from "@/lib/platforms";
-import { ABOUT_PAGE_LIVE, CONTACT_EMAIL, PRODUCTS } from "@/lib/site-nav";
+import { CONTACT_EMAIL, PRODUCTS } from "@/lib/site-nav";
 
 const DISPLAY = "font-[family-name:var(--font-display)] font-medium text-[var(--color-text-primary)] [text-wrap:balance]";
 const BODY = "max-w-[50ch] text-base leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]";
@@ -137,11 +137,9 @@ export default function HomePage() {
                 {CONTACT_EMAIL}
               </a>
             </p>
-            {ABOUT_PAGE_LIVE && (
-              <Link href="/about" className={`${TEXT_LINK} mt-2`}>
-                More about us
-              </Link>
-            )}
+            <Link href="/about" className={`${TEXT_LINK} mt-2`}>
+              More about us
+            </Link>
           </div>
         </section>
       </main>
