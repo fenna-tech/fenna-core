@@ -30,6 +30,7 @@ const toc = [
   { id: "termination", title: "Termination" },
   { id: "governing-law", title: "Governing law and disputes" },
   { id: "app-store", title: "Apple App Store terms" },
+  { id: "google-play", title: "Google Play terms" },
   { id: "changes", title: "Changes to these terms" },
   { id: "general", title: "General terms" },
   { id: "contact", title: "Contact us" },
@@ -41,7 +42,7 @@ export default function NavigateMyDayTermsPage() {
       active="tos"
       title="Terms of Use"
       effectiveDate="October 29, 2026"
-      lastUpdated="October 29, 2026"
+      lastUpdated="December 16, 2026"
       toc={toc}
       otherDoc={{ href: "/apps/navigate/privacy", title: "Privacy Policy" }}
     >
@@ -58,9 +59,9 @@ export default function NavigateMyDayTermsPage() {
         </p>
         <p>
           These Terms of Use (“terms”) are an agreement between you and M2
-          Investments Corporation. They cover the NavigateMyDay iOS app and its
-          related services, including Siri shortcuts, widgets, CarPlay, and
-          location groups (together, the “app”).
+          Investments Corporation. They cover the NavigateMyDay apps for iOS and
+          Android and their related services, including location groups, and
+          Siri shortcuts and CarPlay on iOS (together, the “app”).
         </p>
       </Section>
 
@@ -81,9 +82,11 @@ export default function NavigateMyDayTermsPage() {
       <Section id="license" title="3. Your licence to use the app">
         <p>
           We give you a limited, revocable, non-exclusive, non-transferable
-          licence to use the app on Apple devices that you own or control, for
-          your personal use, as allowed by these terms and the Apple Media
-          Services Terms and Conditions. We keep all other rights in the app.
+          licence to use the app on Apple or Android devices that you own or
+          control, for your personal use, as allowed by these terms and the
+          terms of the store you got the app from (the Apple Media Services
+          Terms and Conditions or the Google Play Terms of Service). We keep
+          all other rights in the app.
         </p>
       </Section>
 
@@ -95,7 +98,7 @@ export default function NavigateMyDayTermsPage() {
           </li>
           <li>Always obey traffic laws, road signs, and road conditions.</li>
           <li>
-            CarPlay and Siri features are for convenience only and don’t
+            CarPlay and Siri features (on iOS) are for convenience only and don’t
             replace your own attention and judgment.
           </li>
           <li>You are solely responsible for your route and your safety.</li>
@@ -107,7 +110,8 @@ export default function NavigateMyDayTermsPage() {
           Travel times, leave-by times, reminders and addresses in the app are
           estimates based on third-party data. They may be wrong, late, or
           unavailable — for example because of traffic, outdated map data, a
-          missing network connection, or iOS notification settings.
+          missing network connection, or your device’s notification or
+          battery settings.
         </p>
         <p>
           We aren’t responsible for missed appointments, lateness, or any
@@ -292,7 +296,7 @@ export default function NavigateMyDayTermsPage() {
           </li>
           <li>
             Questions, complaints or claims about the app should be sent to us
-            using the contact details in section 19.
+            using the contact details in section 20.
           </li>
           <li>
             Apple and its subsidiaries are third-party beneficiaries of these
@@ -303,7 +307,27 @@ export default function NavigateMyDayTermsPage() {
         </List>
       </Section>
 
-      <Section id="changes" title="17. Changes to these terms">
+      <Section id="google-play" title="17. Google Play terms">
+        <p>If you got the app from Google Play:</p>
+        <List>
+          <li>
+            These terms are between you and M2 Investments Corporation only,
+            not Google. M2 Investments Corporation, not Google, is solely
+            responsible for the app and its content.
+          </li>
+          <li>
+            Your use of Google Play is also governed by the Google Play Terms
+            of Service. Google has no obligation to provide any maintenance or
+            support for the app.
+          </li>
+          <li>
+            Questions, complaints or claims about the app should be sent to us
+            using the contact details in section 20.
+          </li>
+        </List>
+      </Section>
+
+      <Section id="changes" title="18. Changes to these terms">
         <p>
           We may update these terms from time to time. When we do, we will
           change the “Last updated” date above, and for significant changes we
@@ -314,7 +338,7 @@ export default function NavigateMyDayTermsPage() {
         </p>
       </Section>
 
-      <Section id="general" title="18. General terms">
+      <Section id="general" title="19. General terms">
         <List>
           <li>
             <strong className="text-[var(--color-text-primary)]">Severability.</strong> If any part of
@@ -338,7 +362,7 @@ export default function NavigateMyDayTermsPage() {
         </List>
       </Section>
 
-      <Section id="contact" title="19. Contact us">
+      <Section id="contact" title="20. Contact us">
         <p>For questions, complaints, or support:</p>
         <p>
           Email <ContactEmail />. M2 Investments Corporation (doing business
