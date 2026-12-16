@@ -18,6 +18,7 @@ const toc = [
   { id: "what-the-app-does", title: "What the app does" },
   { id: "on-device", title: "Information that stays on your device" },
   { id: "calendar-access", title: "Calendar access" },
+  { id: "google-calendar-data", title: "Google Calendar data" },
   { id: "location-groups", title: "Information sent to our servers" },
   { id: "service-providers", title: "Service providers" },
   { id: "google-limited-use", title: "Google user data (Limited Use)" },
@@ -37,7 +38,7 @@ export default function NavigateMyDayPrivacyPage() {
       active="privacy"
       title="Privacy Policy"
       effectiveDate="October 29, 2026"
-      lastUpdated="December 7, 2026"
+      lastUpdated="December 16, 2026"
       toc={toc}
       otherDoc={{ href: "/apps/navigate/terms", title: "Terms of Use" }}
     >
@@ -56,14 +57,17 @@ export default function NavigateMyDayPrivacyPage() {
           M2 Investments Corporation is incorporated in British Columbia,
           Canada.
         </p>
-        <p>This policy applies only to the NavigateMyDay iOS app and its related services.</p>
+        <p>
+          This policy applies only to the NavigateMyDay apps for iOS and
+          Android and their related services.
+        </p>
       </Section>
 
       <Section id="what-the-app-does" title="2. What the app does">
         <p>
           NavigateMyDay links your calendar events to places, estimates travel
-          time, sends “leave by” reminders, and opens Apple Maps or Google Maps
-          for directions. It does not provide turn-by-turn navigation itself.
+          time, sends “leave by” reminders, and opens Apple Maps (iOS) or Google
+          Maps for directions. It does not provide turn-by-turn navigation itself.
         </p>
         <p>It also offers:</p>
         <List>
@@ -76,7 +80,7 @@ export default function NavigateMyDayPrivacyPage() {
             <strong className="text-[var(--color-text-primary)]">Location groups</strong> (optional):
             members share places and events with each other.
           </li>
-          <li>Siri shortcuts, home-screen and lock-screen widgets, and CarPlay.</li>
+          <li>Siri shortcuts and CarPlay, on iOS only.</li>
         </List>
       </Section>
 
@@ -85,14 +89,18 @@ export default function NavigateMyDayPrivacyPage() {
         <List>
           <li>your private places, settings and chosen calendars;</li>
           <li>
-            calendar events the app reads from Apple Calendar, Google Calendar
-            or Microsoft Outlook;
+            calendar events the app reads from Apple Calendar (iOS only),
+            Google Calendar or Microsoft Outlook;
+          </li>
+          <li>
+            camera images, which are used only to scan a group invite QR code
+            and are not saved or sent anywhere;
           </li>
           <li>
             your location, which is used only to estimate travel time and
             suggest nearby addresses. On Android, the start and end points of
             a trip are sent to us to estimate travel time and are not stored
-            (see section 5).
+            (see section 6).
           </li>
         </List>
         <p>
@@ -110,22 +118,55 @@ export default function NavigateMyDayPrivacyPage() {
           <li>
             <strong className="text-[var(--color-text-primary)]">Apple Calendar</strong> access uses
             the standard iOS permission. You can change it at any time in iOS
-            Settings.
+            Settings. Apple Calendar is not available on Android.
           </li>
           <li>
             <strong className="text-[var(--color-text-primary)]">Google Calendar and Microsoft Outlook</strong>{" "}
-            access uses OAuth sign-in. The access tokens are stored on your
-            device and used only to read and write your calendar events from
-            the device.
+            access uses OAuth sign-in. The sign-in is stored securely on your
+            device and is used only to read and write your calendar events
+            from the device.
           </li>
         </List>
         <p>
           We do not send your calendar contents to our servers, except shared
-          group events that you choose to create (see the next section).
+          group events that you choose to create (see section 6).
         </p>
       </Section>
 
-      <Section id="location-groups" title="5. Information sent to our servers">
+      <Section id="google-calendar-data" title="5. Google Calendar data">
+        <p>
+          When you connect a Google account, the app asks Google for access to
+          your calendar events and your list of calendars. It reads only:
+        </p>
+        <List>
+          <li>the title, start and end times, and location of each event;</li>
+          <li>
+            your calendar list: each calendar’s name, colour, and whether you
+            can edit it;
+          </li>
+          <li>
+            the email address of the Google account, which the app shows so
+            you know which account is connected.
+          </li>
+        </List>
+        <p>
+          The app looks at events from today to 31 days ahead. It doesn’t read
+          event notes (descriptions), attendees or attachments.
+        </p>
+        <p>
+          When you create, edit or delete an event in the app on a Google
+          calendar, the app sends that change to Google. It sends only the
+          title, location, and start and end times.
+        </p>
+        <p>
+          This data stays on your device. It is cached there so the app works
+          offline, and the cache is cleared when you disconnect the account.
+          It is never sent to our servers, except shared group events you
+          choose to create (see section 6).
+        </p>
+      </Section>
+
+      <Section id="location-groups" title="6. Information sent to our servers">
         <p>
           We receive information on our servers (fenna.tech/api) in two cases:
           travel times on Android, and location groups.
@@ -169,7 +210,7 @@ export default function NavigateMyDayPrivacyPage() {
         </p>
       </Section>
 
-      <Section id="service-providers" title="6. Service providers">
+      <Section id="service-providers" title="7. Service providers">
         <p>We use these providers to run the app’s features:</p>
         <List>
           <li><strong className="text-[var(--color-text-primary)]">Vercel</strong> – hosts our API.</li>
@@ -192,8 +233,9 @@ export default function NavigateMyDayPrivacyPage() {
             Microsoft Graph Calendar API.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Apple</strong> – MapKit travel times
-            and address search, Siri, and iCloud Keychain and Calendar.
+            <strong className="text-[var(--color-text-primary)]">Apple</strong> – on iOS, MapKit
+            travel times and address search, Siri, and iCloud Keychain and
+            Calendar.
           </li>
         </List>
         <p>
@@ -203,7 +245,7 @@ export default function NavigateMyDayPrivacyPage() {
         </p>
       </Section>
 
-      <Section id="google-limited-use" title="7. Google user data (Limited Use)">
+      <Section id="google-limited-use" title="8. Google user data (Limited Use)">
         <p>
           NavigateMyDay’s use of information received from Google APIs follows
           the{" "}
@@ -219,7 +261,7 @@ export default function NavigateMyDayPrivacyPage() {
         </p>
       </Section>
 
-      <Section id="what-we-dont-do" title="8. What we don’t do">
+      <Section id="what-we-dont-do" title="9. What we don’t do">
         <List>
           <li>We don’t show ads.</li>
           <li>We don’t track you across other companies’ apps or websites.</li>
@@ -228,7 +270,7 @@ export default function NavigateMyDayPrivacyPage() {
         </List>
       </Section>
 
-      <Section id="retention" title="9. Retention and deletion">
+      <Section id="retention" title="10. Retention and deletion">
         <List>
           <li>You can leave a group at any time.</li>
           <li>Group owners can delete a group or remove a device.</li>
@@ -249,16 +291,17 @@ export default function NavigateMyDayPrivacyPage() {
         </List>
       </Section>
 
-      <Section id="security" title="10. Security">
+      <Section id="security" title="11. Security">
         <p>
           Data is sent over HTTPS. Group access tokens are stored hashed on our
-          server and in the iOS Keychain on your device. No method of
+          server and on your device in the iOS Keychain or the Android
+          Keystore. No method of
           transmission or storage is 100% secure, so we can’t guarantee
           absolute security.
         </p>
       </Section>
 
-      <Section id="transfers" title="11. International transfers">
+      <Section id="transfers" title="12. International transfers">
         <p>
           We are based in Canada. Our service providers, Vercel and Neon, store
           and process location-group data in the United States, and Google,
@@ -269,7 +312,7 @@ export default function NavigateMyDayPrivacyPage() {
         </p>
       </Section>
 
-      <Section id="your-rights" title="12. Your privacy rights">
+      <Section id="your-rights" title="13. Your privacy rights">
         <p>
           Depending on where you live, you may have rights over your personal
           information, including under the EU General Data Protection
@@ -321,7 +364,7 @@ export default function NavigateMyDayPrivacyPage() {
         </p>
       </Section>
 
-      <Section id="children" title="13. Children">
+      <Section id="children" title="14. Children">
         <p>
           NavigateMyDay is not directed at children under 13, and you must be
           at least 13 to use it. We do not knowingly collect personal
@@ -330,7 +373,7 @@ export default function NavigateMyDayPrivacyPage() {
         </p>
       </Section>
 
-      <Section id="changes" title="14. Changes to this policy">
+      <Section id="changes" title="15. Changes to this policy">
         <p>
           We may update this policy from time to time. When we do, we will
           change the “Last updated” date above, and for significant changes we
@@ -339,7 +382,7 @@ export default function NavigateMyDayPrivacyPage() {
         </p>
       </Section>
 
-      <Section id="contact" title="15. Contact us">
+      <Section id="contact" title="16. Contact us">
         <p>For privacy questions, requests, or support:</p>
         <p>
           Email <ContactEmail />. Please include “NavigateMyDay privacy” in
