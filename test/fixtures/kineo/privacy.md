@@ -2,7 +2,7 @@ Skip to content
 
 # Privacy policy
 
-Last updated December 7, 2026
+Last updated December 16, 2026
 
 ## Who we are
 
@@ -80,7 +80,7 @@ You can:
 
 - Get a copy of your practice. Email us and we'll send it to you within 30 days.
 
-- Close your account by emailing us. We'll confirm, and delete your practice as described in "How long we keep it".
+- Delete your account in the app: Settings › Delete account. Or email us and we'll do it for you. Either way, we delete your practice as described in "How long we keep it".
 
 - Ask what information we hold about you, and how we've used it. We'll answer within 30 days.
 

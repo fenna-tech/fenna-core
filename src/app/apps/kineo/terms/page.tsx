@@ -43,7 +43,7 @@ export default function KineoTermsPage() {
       product="kineo"
       active="tos"
       title="Terms of use"
-      lastUpdated="November 13, 2026"
+      lastUpdated="December 16, 2026"
       toc={toc}
       otherDoc={{ href: "/apps/kineo/privacy", title: "Privacy policy" }}
     >
@@ -218,7 +218,8 @@ export default function KineoTermsPage() {
       <Section id="ending-your-account" title="Ending your account">
         <List>
           <li>
-            You can close your account at any time by emailing <ContactEmail />.
+            You can close your account at any time, in the app (Settings ›
+            Delete account) or by emailing <ContactEmail />.
             We’ll delete your practice 90 days later, as our <PrivacyLink />{" "}
             describes. Ask for a copy before then if you need one.
           </li>
