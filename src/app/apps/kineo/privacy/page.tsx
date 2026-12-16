@@ -34,7 +34,7 @@ export default function KineoPrivacyPage() {
       product="kineo"
       active="privacy"
       title="Privacy policy"
-      lastUpdated="December 7, 2026"
+      lastUpdated="December 16, 2026"
       toc={toc}
       otherDoc={{ href: "/apps/kineo/terms", title: "Terms of use" }}
     >
@@ -221,8 +221,9 @@ export default function KineoPrivacyPage() {
             within 30 days.
           </li>
           <li>
-            Close your account by emailing us. We’ll confirm, and delete your
-            practice as described in “
+            Delete your account in the app: Settings › Delete account. Or email
+            us and we’ll do it for you. Either way, we delete your practice as
+            described in “
             <IntLink href="#how-long-we-keep-it">How long we keep it</IntLink>”.
           </li>
           <li>
