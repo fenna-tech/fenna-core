@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     absolute: "NavigateMyDay · fenna.tech",
   },
   description:
-    "Your calendar stops and go-to clinic locations, each one tap from turn-by-turn directions on iOS. Sync Apple or Google Calendar, share place groups with your team, and leave on time.",
+    "Your calendar stops and go-to clinic locations, each one tap from turn-by-turn directions on iOS. Sync Apple Calendar, Google Calendar or Microsoft Outlook, share place groups with your team, and leave on time.",
   openGraph: {
     title: "NavigateMyDay · fenna.tech",
     description:
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const features = [
   {
     term: "Calendar sync",
-    body: "Connect Apple Calendar or Google Calendar, and today’s appointments that have addresses show up in one daily list. Start directions from there without switching apps.",
+    body: "Connect Apple Calendar, Google Calendar or Microsoft Outlook, and today’s appointments that have addresses show up in one daily list. Start directions from there without switching apps.",
   },
   {
     term: "Go-to places",
@@ -65,7 +65,7 @@ export default function NavigatePage() {
               Join the TestFlight beta
             </a>
             <p className="mt-4 text-sm text-[var(--color-text-secondary)]">
-              Free during the beta, on iPhone with iOS 17 or later.
+              Free during the beta, on iPhone with iOS 16 or later.
             </p>
             <p className="mt-2 text-base">
               <Link href="/apps/navigate/docs" className={textLink}>Read the setup guide</Link>
