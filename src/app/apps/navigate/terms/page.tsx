@@ -145,7 +145,8 @@ export default function NavigateMyDayTermsPage() {
           </li>
           <li>
             Content shared in a group is visible to the group’s members. Group
-            owners can see members’ device names or email addresses.
+            owners can see each member’s device name (“iPhone” or “Android
+            device”) and role.
           </li>
         </List>
       </Section>

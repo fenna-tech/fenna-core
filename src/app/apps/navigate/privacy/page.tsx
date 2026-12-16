@@ -190,19 +190,17 @@ export default function NavigateMyDayPrivacyPage() {
           <li>shared place names and addresses;</li>
           <li>shared event titles, times and locations;</li>
           <li>
-            one of the following to identify you as a member: a random install
-            identifier (device ID), a device name you enter, <em>or</em> the
-            verified email address of the Google or Microsoft account you
-            connect. For a connected account, we receive a signed sign-in
-            token, verify it, and keep the email address and account
-            identifier;
+            to identify you as a member, a random install identifier (device
+            ID) and a device name. The app sets the device name to “iPhone” or
+            “Android device”. It isn’t your phone’s own name, and the app
+            doesn’t send your name, email address or account details;
           </li>
           <li>your role in the group.</li>
         </List>
         <p>
           <strong className="text-[var(--color-text-primary)]">Who can see it:</strong> group content
-          is visible to the group’s members. Group owners can see members’
-          device names or email addresses.
+          is visible to the group’s members. Group owners can see each
+          member’s device name (“iPhone” or “Android device”) and role.
         </p>
         <p>
           We use this information only to provide and sync location groups and
@@ -354,7 +352,7 @@ export default function NavigateMyDayPrivacyPage() {
           <ContactEmail /> and tell us what you’d like to do. Because most data
           stays on your device, we can usually only act on location-group data
           we hold on our servers. To help us find it, include your group name
-          and the device name or email address you use in the group. We may
+          and roughly when you joined it. We may
           need to verify your request. We will respond within the time the law requires. An authorized
           agent may make a request for you where the law allows.
         </p>

@@ -8,7 +8,7 @@ import { StatusLabel } from "@/components/status-label";
 export const metadata: Metadata = {
   title: "NavigateMyDay · fenna.tech",
   description:
-    "NavigateMyDay is an iOS app that turns calendar events and saved places into one-tap directions. Connect Apple Calendar or Google Calendar, pin your go-to places, and leave when it’s time.",
+    "NavigateMyDay is an iOS app that turns calendar events and saved places into one-tap directions. Connect Apple Calendar, Google Calendar or Microsoft Outlook, pin your go-to places, and leave when it’s time.",
   openGraph: {
     title: "NavigateMyDay · fenna.tech",
     description:
@@ -59,8 +59,9 @@ export default function NavigateDocsPage() {
             </p>
             <p>
               You can connect{" "}
-              <strong className="text-[var(--color-text-primary)]">Apple Calendar</strong> or{" "}
-              <strong className="text-[var(--color-text-primary)]">Google Calendar</strong> so upcoming
+              <strong className="text-[var(--color-text-primary)]">Apple Calendar</strong>,{" "}
+              <strong className="text-[var(--color-text-primary)]">Google Calendar</strong> or{" "}
+              <strong className="text-[var(--color-text-primary)]">Microsoft Outlook</strong> so upcoming
               appointments appear on your dashboard. Saved places live on your
               device. When it’s time to leave, tap an event or a place to
               navigate.
@@ -115,7 +116,7 @@ export default function NavigateDocsPage() {
               "See today’s events with locations, ready to navigate",
               "Pin home, work, school and other places you go back to",
               "Open turn-by-turn directions without copying addresses",
-              "Works with Apple Calendar and Google Calendar",
+              "Works with Apple Calendar, Google Calendar and Microsoft Outlook",
             ].map((line) => (
               <li key={line} className="flex items-start gap-3">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent-text)]" aria-hidden="true" />
