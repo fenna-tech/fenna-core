@@ -97,7 +97,7 @@ export default function HomePage() {
                     {/* Outfit, not Fraunces: Fraunces misplaces the macron in "kineō" */}
                     <h3 className="text-2xl font-semibold leading-tight text-[var(--color-text-primary)]">{product.name}</h3>
                     <p className={BODY}>{product.summary}.</p>
-                    <p className="text-sm text-[var(--color-text-secondary)]">{row.note}</p>
+                    <p className="text-sm text-[var(--color-text-secondary)] [text-wrap:pretty]">{row.note}</p>
                     <Link href={product.href} className={TEXT_LINK}>
                       Read about {product.name}
                     </Link>

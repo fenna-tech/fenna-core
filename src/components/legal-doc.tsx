@@ -67,7 +67,7 @@ export function Section({
       <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] [text-wrap:balance]">
         {title}
       </h2>
-      <div className="max-w-[65ch] space-y-3 text-[var(--color-text-secondary)] [text-wrap:pretty]">
+      <div className="max-w-[32rem] space-y-3 text-[var(--color-text-secondary)] [text-wrap:pretty]">
         {children}
       </div>
     </section>
@@ -104,20 +104,11 @@ export function LegalDoc({
       : product === "kineo"
         ? KineoChrome
         : NavigateChrome;
-  const productLabel =
-    product === "upload"
-      ? "Secure Upload Portal"
-      : product === "kineo"
-        ? "kineō"
-        : "NavigateMyDay";
 
   return (
     <Chrome active={active}>
       <article className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 md:px-10 md:py-16">
-        <p className="text-xs font-medium text-[var(--color-accent-text)]">
-          {productLabel}
-        </p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-4xl [text-wrap:balance]">
           {title}
         </h1>
         <p className="mt-3 text-sm text-[var(--color-text-secondary)] [text-wrap:pretty]">

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { NavigateAppLogo } from "@/components/navigate-logo";
 import { NavigateChrome } from "@/components/navigate-chrome";
 import { PLATFORMS } from "@/lib/platforms";
@@ -50,7 +49,7 @@ export default function NavigateDocsPage() {
             </p>
           </div>
 
-          <div className="max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
+          <div className="max-w-[34rem] space-y-4 text-base leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
             <p>
               <strong className="text-[var(--color-text-primary)]">NavigateMyDay</strong> is an iOS app
               that helps you get to your next stop without hunting for
@@ -102,10 +101,7 @@ export default function NavigateDocsPage() {
 
       <section className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/40">
         <div className="mx-auto w-full max-w-3xl px-6 py-14 md:px-10 md:py-16">
-          <p className="text-xs font-medium text-[var(--color-accent-text)]">
-            Beta on iOS
-          </p>
-          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-3xl [text-wrap:balance]">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-text-primary)] sm:text-3xl [text-wrap:balance]">
             Your day, one tap from directions
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
@@ -117,7 +113,7 @@ export default function NavigateDocsPage() {
           <ul className="mt-8 space-y-3 text-sm leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
             {[
               "See today’s events with locations, ready to navigate",
-              "Pin home, work, school, and other places you revisit",
+              "Pin home, work, school and other places you go back to",
               "Open turn-by-turn directions without copying addresses",
               "Works with Apple Calendar and Google Calendar",
             ].map((line) => (
@@ -128,21 +124,12 @@ export default function NavigateDocsPage() {
             ))}
           </ul>
 
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              href="/apps/navigate/install"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-3 text-sm font-semibold text-[var(--color-text-on-accent)] shadow-xs transition-[background-color,transform] duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-            >
-              Join iOS TestFlight Beta
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/#products"
-              className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--color-bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] motion-safe:active:scale-[0.96]"
-            >
-              Browse all fenna apps
-            </Link>
-          </div>
+          <Link
+            href="/apps/navigate/install"
+            className="mt-10 inline-flex min-h-11 items-center rounded-xl bg-[var(--color-accent-solid)] px-6 py-3 text-[15px] font-medium text-[var(--color-text-on-accent)] transition-colors duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2"
+          >
+            Join the TestFlight beta
+          </Link>
         </div>
       </section>
     </NavigateChrome>
