@@ -5,6 +5,7 @@ import { NavigateChrome } from "@/components/navigate-chrome";
 import { DefinitionList } from "@/components/definition-list";
 import { StatusLabel } from "@/components/status-label";
 import { PLATFORMS } from "@/lib/platforms";
+import { NAVIGATE_APP_STORE_URL } from "@/lib/navigate-app-store";
 
 export const metadata: Metadata = {
   title: {
@@ -59,16 +60,19 @@ export default function NavigatePage() {
               addresses from one app to another.
             </p>
             <a
-              href="/apps/navigate/install"
+              href={NAVIGATE_APP_STORE_URL}
               className="mt-8 inline-flex min-h-11 items-center rounded-xl bg-[var(--color-accent-solid)] px-6 py-3 text-[15px] font-medium text-[var(--color-text-on-accent)] transition-colors duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2"
             >
-              Join the TestFlight beta
+              Pre-order on the App Store
             </a>
             <p className="mt-4 text-sm text-[var(--color-text-secondary)]">
-              Free during the beta, on iPhone with iOS 16 or later.
+              Out January 1, 2027. Pre-order now and it downloads to your
+              iPhone on launch day. Needs iOS 16 or later.
             </p>
             <p className="mt-2 text-base">
               <Link href="/apps/navigate/docs" className={textLink}>Read the setup guide</Link>
+              <span aria-hidden="true" className="text-[var(--color-text-secondary)]"> · </span>
+              <a href="/apps/navigate/beta" className={textLink}>Try the TestFlight beta</a>
             </p>
           </div>
           {/* Live capture over a test calendar with made-up appointments only. */}
