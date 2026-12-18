@@ -14,7 +14,7 @@ export const PLATFORMS = {
     android: "Not available yet.",
   },
   navigate: {
-    status: "iOS public beta · TestFlight",
-    short: "iPhone · iOS 17 or later",
+    status: "Pre-order on the App Store · Out January 1",
+    short: "iPhone · iOS 16 or later",
   },
 } as const;

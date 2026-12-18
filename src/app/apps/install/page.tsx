@@ -6,11 +6,12 @@ import { KineoDownloadButton } from "@/components/kineo-download";
 import { TestFlightQrToggle } from "@/components/testflight-qr-toggle";
 import { getQrSvgData } from "@/lib/qr-svg";
 import { NAVIGATE_TESTFLIGHT_URL } from "@/lib/navigate-testflight";
+import { NAVIGATE_APP_STORE_URL } from "@/lib/navigate-app-store";
 import { KINEO_DOWNLOADS, MAC_REQUIREMENT } from "@/lib/kineo-downloads";
 import { PLATFORMS } from "@/lib/platforms";
 
 const description =
-  "Download kineō, or join the NavigateMyDay beta on iPhone. The Upload Portal runs in your browser.";
+  "Download kineō, or pre-order NavigateMyDay on the App Store. The Upload Portal runs in your browser.";
 
 export const metadata: Metadata = {
   title: "Downloads and betas",
@@ -112,11 +113,18 @@ export default function InstallPage() {
           <h2 id="navigate-heading" className={h2}>NavigateMyDay</h2>
           <p className={`mt-5 md:mt-6 ${body}`}>
             Today’s calendar stops and your go-to places, one tap from
-            directions. Free during the beta, on iPhone with iOS 17 or later.
+            directions. On iPhone with iOS 16 or later. Out January 1, 2027:
+            pre-order now and it downloads to your iPhone on launch day.
           </p>
-          <a href={NAVIGATE_TESTFLIGHT_URL} className={`mt-6 ${primaryButton}`}>
-            Join the TestFlight beta
+          <a href={NAVIGATE_APP_STORE_URL} className={`mt-6 ${primaryButton}`}>
+            Pre-order on the App Store
           </a>
+          <p className={`mt-6 ${body}`}>
+            Want it before then? The TestFlight beta is free.{" "}
+            <a href={NAVIGATE_TESTFLIGHT_URL} className={textLink}>
+              Join the TestFlight beta
+            </a>
+          </p>
           <TestFlightQrToggle url={NAVIGATE_TESTFLIGHT_URL} qr={getQrSvgData(NAVIGATE_TESTFLIGHT_URL)} />
           <LinkRow
             links={[
