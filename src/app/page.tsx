@@ -9,7 +9,7 @@ import { ProductArt } from "@/components/product-art";
 import { SiteFrame } from "@/components/site-frame";
 import { NAVIGATE_APP_STORE_URL } from "@/lib/navigate-app-store";
 import { PLATFORMS } from "@/lib/platforms";
-import { CONTACT_EMAIL, PRODUCTS } from "@/lib/site-nav";
+import { CONTACT_EMAIL, MENU_PRODUCTS, PRODUCTS } from "@/lib/site-nav";
 
 type Point = { term: string; body: string };
 
@@ -185,7 +185,7 @@ export default function HomePage() {
           <Pill href="#products">See the products</Pill>
         </div>
         <ol className="space-y-6 lg:col-span-4 lg:col-start-6">
-          {PRODUCTS.map((product, i) => (
+          {MENU_PRODUCTS.map((product, i) => (
             <li key={product.key} className="flex gap-5">
               <Circle>{i + 1}</Circle>
               <div>
