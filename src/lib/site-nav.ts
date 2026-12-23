@@ -27,7 +27,7 @@ export const PRODUCTS = [
   },
 ] as const;
 
-/** The menu lists the products in its own order. Everywhere else uses the order above. */
+/** The menu and the list at the top of the home page use this order. Everywhere else uses the order above. */
 const MENU_ORDER = ["navigate", "kineo", "upload"];
 export const MENU_PRODUCTS = [...PRODUCTS].sort(
   (a, b) => MENU_ORDER.indexOf(a.key) - MENU_ORDER.indexOf(b.key),

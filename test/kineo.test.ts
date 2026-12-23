@@ -132,6 +132,10 @@ describe("site frame on product and legal pages", () => {
       for (const h of [`/apps/${key}`, `/apps/${key}/privacy`, `/apps/${key}/terms`]) expect(links).toContain(h);
     }
   });
+  it("numbers the list at the top of the home page in the menu's order", async () => {
+    const list = (await render("src/app/page.tsx")).match(/<ol.*?<\/ol>/s)?.[0] ?? "";
+    expect(hrefs(list)).toEqual(["/apps/navigate", "/apps/kineo", "/apps/upload"]);
+  });
   it("lists NavigateMyDay, kineō, then Upload Portal in both menus", async () => {
     const menus = (await render("src/app/page.tsx")).match(/<nav aria-label="Main".*?<\/nav>/gs) ?? [];
     expect(menus).toHaveLength(2);
