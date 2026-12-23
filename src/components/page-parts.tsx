@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const PILL =
-  "inline-flex min-h-11 items-center justify-between gap-6 rounded-full bg-pill px-5 text-left text-[15px] font-medium transition-colors duration-150 hover:bg-pill-hover";
+  "inline-flex min-h-11 items-center justify-between gap-6 rounded-full border border-line bg-pill px-5 text-left text-[15px] font-medium transition-colors duration-150 hover:bg-pill-hover";
 
 export const TEXT_LINK = "text-ink underline underline-offset-4 decoration-1 hover:decoration-2";
 

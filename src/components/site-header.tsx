@@ -91,7 +91,7 @@ function Wordmark() {
 /** A left column on wide screens, a top bar with a menu on small ones. */
 export function SiteHeader({ active, sub }: { active?: NavKey; sub?: SubPage }) {
   return (
-    <header className="sticky top-0 z-20 bg-page lg:static lg:col-span-3 lg:bg-transparent">
+    <header data-bar className="sticky top-0 z-20 lg:static lg:col-span-3">
       <div className="flex items-center justify-between py-1.5 pr-3 pl-5 lg:hidden">
         <Wordmark />
         <MobileMenu>

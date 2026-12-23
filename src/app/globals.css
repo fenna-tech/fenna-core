@@ -44,12 +44,13 @@
 }
 
 /*
- * One solid colour per page (Figma: "Page colour (MAR-184)"). SiteFrame sets
+ * One colour per page, fading to a darker shade at the bottom (Figma: "Page colour (MAR-184)"). SiteFrame sets
  * data-palette, and <html> reads it so overscroll and the page edges match.
  * Keep the backgrounds in step with THEME_COLOUR in site-frame.tsx.
  */
 html {
   --page: var(--fern-800);
+  --page-end: var(--fern-950);
   --tone-accent: var(--fern-600);
 
   --ink: var(--stone-50);
@@ -61,7 +62,7 @@ html {
   /* Height of the first row: the headline sits above it, the nav and content start at it. */
   --fold: clamp(20rem, 53svh, 38rem);
 
-  background: var(--page);
+  background: var(--page-end);
   color-scheme: dark;
   /* Height of the sticky bar, which only small screens have. */
   --bar: 3.5rem;
@@ -74,26 +75,31 @@ html {
 
 html:has([data-palette="upload"]) {
   --page: var(--stone-800);
+  --page-end: var(--stone-950);
   --tone-accent: var(--stone-600);
 }
 
 html:has([data-palette="navigate"]) {
   --page: var(--terra-900);
+  --page-end: var(--earth-950);
   --tone-accent: var(--earth-600);
 }
 
 html:has([data-palette="kineo"]) {
   --page: var(--fern-900);
+  --page-end: var(--fern-950);
   --tone-accent: var(--fern-700);
 }
 
 html:has([data-palette="install"]) {
   --page: var(--stone-850);
+  --page-end: var(--stone-950);
   --tone-accent: var(--stone-700);
 }
 
 html:has([data-palette="about"]) {
   --page: var(--stone-700);
+  --page-end: var(--stone-850);
   --tone-accent: var(--stone-500);
 }
 
@@ -118,6 +124,36 @@ html:has([data-palette="about"]) {
   --text-section--letter-spacing: -0.015em;
 
   --spacing-fold: var(--fold);
+}
+
+[data-palette] {
+  background: linear-gradient(to bottom, var(--page), transparent);
+}
+
+/* The small-screen bar and menu sit over the page, so they follow the gradient as it scrolls. */
+[data-bar] {
+  background: var(--page);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (width < 64rem) {
+    [data-bar] {
+      animation: follow-page linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  [data-bar] {
+    background: none;
+  }
+}
+
+@keyframes follow-page {
+  to {
+    background: var(--page-end);
+  }
 }
 
 :focus-visible {

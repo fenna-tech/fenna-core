@@ -33,8 +33,9 @@ export function MobileMenu({ children }: { children: React.ReactNode }) {
         <X className="hidden size-6 group-open:block" strokeWidth={1.5} aria-hidden="true" />
       </summary>
       <div
+        data-bar
         onClick={onClick}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-3.5rem)] overflow-y-auto bg-page px-5 pt-3 pb-8"
+        className="absolute inset-x-0 top-full h-[calc(100dvh-3.5rem)] overflow-y-auto px-5 pt-3 pb-8"
       >
         {children}
       </div>

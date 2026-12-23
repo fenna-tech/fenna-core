@@ -38,7 +38,7 @@ const x = (step: number) => ((step + 0.5) / STEPS.length) * 100;
 const y = (lane: number) => ((lane + 0.5) / LANES.length) * 100;
 
 const ARROW =
-  "inline-flex size-11 items-center justify-center rounded-full bg-pill transition-colors duration-150 hover:bg-pill-hover";
+  "inline-flex size-11 items-center justify-center rounded-full border border-line bg-pill transition-colors duration-150 hover:bg-pill-hover";
 
 /** One upload, step by step: who has it at each point. */
 export function PortalWorkflow() {
