@@ -20,12 +20,18 @@ export const PRODUCTS = [
   {
     key: "kineo",
     name: "kineō",
-    summary: "Notes and invoicing for physiotherapists",
+    summary: "Notes and invoicing for clinicians",
     href: "/apps/kineo",
     privacy: "/apps/kineo/privacy",
     terms: "/apps/kineo/terms",
   },
 ] as const;
+
+/** The menu lists the products in its own order. Everywhere else uses the order above. */
+const MENU_ORDER = ["navigate", "kineo", "upload"];
+export const MENU_PRODUCTS = [...PRODUCTS].sort(
+  (a, b) => MENU_ORDER.indexOf(a.key) - MENU_ORDER.indexOf(b.key),
+);
 
 export const CONTACT_EMAIL = "support@fenna.tech";
 

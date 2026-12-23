@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     absolute: "kineō · fenna.tech",
   },
   description:
-    "Simple notes and invoicing for physiotherapists. kineō keeps visit notes and invoices on your computer and phone, works offline and syncs between your devices.",
+    "Simple notes and invoicing for clinicians. kineō keeps visit notes and invoices on your computer and phone, works offline and syncs between your devices.",
   openGraph: {
     title: "kineō · fenna.tech",
-    description: "Simple notes and invoicing for physiotherapists.",
+    description: "Simple notes and invoicing for clinicians.",
     url: "https://fenna.tech/apps/kineo",
     images: [{ url: "/kineo/og.png", width: 1200, height: 630 }],
   },
@@ -45,25 +45,26 @@ export default function KineoPage() {
         action={<Pill href="/apps/install#kineo">Download kineō</Pill>}
         note={PLATFORMS.kineo.sentence}
       >
-        Simple notes and invoicing for physiotherapists in private practice. Write the visit note,
-        put the visit on an invoice, and record the payment when it comes in.
+        Simple notes and invoicing for clinicians in private practice. Write the visit note, put the
+        visit on an invoice, and record the payment when it comes in.
       </ProductHero>
 
       <FeatureSection
         items={features}
         image={{
-          src: "/home/kineo-home.png",
+          src: "/kineo/home.png",
           width: 2560,
           height: 1600,
           alt: "kineō on a desktop, showing a list of made-up patients and visits ready to invoice.",
         }}
       />
 
-      <Section id="who" lines={["Built for solo physios in BC"]}>
+      <Section id="who" lines={["Built for solo clinicians in BC"]}>
         <Prose>
           <p>
-            kineō is made for physiotherapists in British Columbia who run their own practice. It
-            does two things, notes and invoices, and keeps everything else out of the way.
+            kineō is made for health professionals in British Columbia who run their own practice,
+            such as physiotherapists. It does two things, notes and invoices, and keeps everything
+            else out of the way.
           </p>
           <p>
             Home shows who you’re seeing and what needs doing: visits ready to invoice, invoices not

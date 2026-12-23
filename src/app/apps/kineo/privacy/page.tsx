@@ -34,20 +34,20 @@ export default function KineoPrivacyPage() {
       product="kineo"
       active="privacy"
       title="Privacy policy"
-      lastUpdated="December 16, 2026"
+      lastUpdated="December 23, 2026"
       toc={toc}
       otherDoc={{ href: "/apps/kineo/terms", title: "Terms of use" }}
     >
       <Section id="who-we-are" title="Who we are">
         <p>
-          kineō is an app for physiotherapists in British Columbia to write
-          visit notes and send invoices. It is made by fenna.tech, a business
-          name of M2 Investments Corporation, in British Columbia, Canada
-          (“we”, “us”).
+          kineō is an app for health professionals in British Columbia, such as
+          physiotherapists, to write visit notes and send invoices. It is made by
+          fenna.tech, a business name of M2 Investments Corporation, in British
+          Columbia, Canada (“we”, “us”).
         </p>
         <p>
           This policy explains what information kineō handles, where it goes and
-          what you can do about it. “You” means the physiotherapist who uses
+          what you can do about it. “You” means the clinician who uses
           kineō. We handle personal information in line with British
           Columbia’s Personal Information Protection Act (PIPA).
         </p>
@@ -100,7 +100,7 @@ export default function KineoPrivacyPage() {
         </p>
         <p>
           You are responsible for your patients’ information. As the
-          physiotherapist, you collect it, decide what to record and decide who
+          clinician, you collect it, decide what to record and decide who
           receives it. We act as your service provider: we store and sync it so
           you can use kineō, and we don’t use it for anything else.
         </p>
@@ -238,7 +238,7 @@ export default function KineoPrivacyPage() {
         </List>
         <p>
           Patients who ask about their information should contact their
-          physiotherapist. If a patient contacts us, we’ll refer them to you,
+          clinician. If a patient contacts us, we’ll refer them to you,
           and help you answer.
         </p>
       </Section>
@@ -278,7 +278,7 @@ export default function KineoPrivacyPage() {
 
       <Section id="children" title="Children">
         <p>
-          kineō is for physiotherapists, not for children, and we don’t
+          kineō is for health professionals, not for children, and we don’t
           knowingly collect information from anyone under 19 as a user. Your
           patients may include children. Their information is yours to handle,
           including consent from a parent or guardian where your College’s

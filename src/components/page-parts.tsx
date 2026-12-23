@@ -46,10 +46,10 @@ export function Circle({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Breaks where the design does on wide screens, and wraps freely on small ones. */
-export function Lines({ lines }: { lines: string[] }) {
+/** Breaks where the design does on wide screens. Small ones wrap freely, unless `always` is set. */
+export function Lines({ lines, always = false }: { lines: string[]; always?: boolean }) {
   return lines.map((line, i) => (
-    <span key={line} className="lg:block">
+    <span key={line} className={always ? "block" : "lg:block"}>
       {i > 0 && " "}
       {line}
     </span>
@@ -64,7 +64,7 @@ export function PageTitle({ lines, children }: { lines: string[]; children: Reac
     <>
       <div className="flex flex-col justify-end pt-18 pb-12 lg:min-h-fold lg:pt-20 lg:pb-16">
         <h1 className={HERO}>
-          <Lines lines={lines} />
+          <Lines lines={lines} always />
         </h1>
       </div>
       <div className="grid gap-8 border-t border-line pt-6 lg:grid-cols-9 lg:gap-0">{children}</div>

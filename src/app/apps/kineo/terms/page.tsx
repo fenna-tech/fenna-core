@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "Terms of use · kineō",
   description:
-    "The terms of use for kineō, the notes and invoicing app for physiotherapists in British Columbia, made by fenna.tech (M2 Investments Corporation).",
+    "The terms of use for kineō, the notes and invoicing app for health professionals in British Columbia, made by fenna.tech (M2 Investments Corporation).",
 };
 
 const toc = [
@@ -43,7 +43,7 @@ export default function KineoTermsPage() {
       product="kineo"
       active="tos"
       title="Terms of use"
-      lastUpdated="December 16, 2026"
+      lastUpdated="December 23, 2026"
       toc={toc}
       otherDoc={{ href: "/apps/kineo/privacy", title: "Privacy policy" }}
     >
@@ -55,10 +55,10 @@ export default function KineoTermsPage() {
           kineō, you agree to these terms and to our <PrivacyLink />.
         </p>
         <p>
-          kineō is for regulated health professionals, starting with
-          physiotherapists in British Columbia. To use it, you must be at least
-          19 and able to agree to these terms. If you use kineō for a clinic or
-          company, you agree for it too.
+          kineō is for regulated health professionals in British Columbia, such
+          as physiotherapists. To use it, you must be at least 19 and able to
+          agree to these terms. If you use kineō for a clinic or company, you
+          agree for it too.
         </p>
       </Section>
 

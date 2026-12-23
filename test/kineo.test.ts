@@ -65,11 +65,17 @@ describe("overview page (/apps/kineo)", () => {
     const t = text(await render(PAGES.overview));
     expect(t).toContain("Less paperwork, more patients");
     for (const s of ["Visit notes", "Invoicing", "Works offline"]) expect(t).toContain(s);
-    expect(t).toContain("Built for solo physios in BC");
+    expect(t).toContain("Built for solo clinicians in BC");
     expect(t.toLowerCase()).toContain("privacy");
     for (const p of ["Mac", "Windows", "iPhone", "Android"]) expect(t).toContain(p);
     expect(t.toLowerCase()).toContain("beta");
     expect(t).toContain("Download kineō");
+  });
+
+  it("speaks to clinicians in general, with physiotherapists as one example", async () => {
+    const mod = await import(/* @vite-ignore */ resolve(ROOT, PAGES.overview));
+    expect(JSON.stringify(mod.metadata)).not.toMatch(/physio/i);
+    expect(text(await render(PAGES.overview)).match(/physio\w*/gi)).toEqual(["physiotherapists"]);
   });
 
   it("has one primary action: Download", async () => {
@@ -87,8 +93,8 @@ describe("overview page (/apps/kineo)", () => {
 });
 
 describe.each([
-  ["privacy", PAGES.privacy, PRIVACY_HEADINGS, "Privacy policy", "/apps/kineo/terms", "December 16, 2026"],
-  ["terms", PAGES.terms, TERMS_HEADINGS, "Terms of use", "/apps/kineo/privacy", "December 16, 2026"],
+  ["privacy", PAGES.privacy, PRIVACY_HEADINGS, "Privacy policy", "/apps/kineo/terms", "December 23, 2026"],
+  ["terms", PAGES.terms, TERMS_HEADINGS, "Terms of use", "/apps/kineo/privacy", "December 23, 2026"],
 ] as const)("%s page", (_n, file, headings, h1, crossLink, updated) => {
   it("renders title, date and every section heading", async () => {
     const t = text(await render(file));
@@ -125,6 +131,12 @@ describe("site frame on product and legal pages", () => {
       const links = hrefs(await render(`src/app/apps/${key}${sub}/page.tsx`));
       for (const h of [`/apps/${key}`, `/apps/${key}/privacy`, `/apps/${key}/terms`]) expect(links).toContain(h);
     }
+  });
+  it("lists NavigateMyDay, kineō, then Upload Portal in both menus", async () => {
+    const menus = (await render("src/app/page.tsx")).match(/<nav aria-label="Main".*?<\/nav>/gs) ?? [];
+    expect(menus).toHaveLength(2);
+    for (const menu of menus)
+      expect(hrefs(menu)).toEqual(["/", "/apps/navigate", "/apps/kineo", "/apps/upload", "/apps/install", "/about"]);
   });
   it("marks the current page in the nav", async () => {
     expect(await render(PAGES.terms)).toMatch(/aria-current="page"[^>]*href="\/apps\/kineo\/terms"/);
