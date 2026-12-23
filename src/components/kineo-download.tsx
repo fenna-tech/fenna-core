@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
+import { Pill } from "@/components/page-parts";
 import { KINEO_DOWNLOADS } from "@/lib/kineo-downloads";
 
 type Os = keyof typeof KINEO_DOWNLOADS;
@@ -25,7 +26,7 @@ export function detectOs(ua: string, touchPoints = 0): Os | null {
 
 const noop = () => () => {};
 
-/** Primary button for the visitor's own OS. Renders nothing until detected, so the platform list below always works. */
+/** Primary button for the visitor's own OS. Until that's known it points at the platform list. */
 export function KineoDownloadButton() {
   const os = useSyncExternalStore(
     noop,
@@ -33,16 +34,10 @@ export function KineoDownloadButton() {
     () => null,
   );
 
-  if (!os) return null;
-  const Icon = os === "iphone" ? ArrowUpRight : ArrowDownToLine;
-
+  if (!os) return <Pill href="#kineo">Download kineō</Pill>;
   return (
-    <a
-      href={KINEO_DOWNLOADS[os]}
-      className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--color-accent-solid)] px-6 py-3 text-[15px] font-medium text-[var(--color-text-on-accent)] transition-colors duration-150 hover:bg-[var(--color-accent-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2"
-    >
+    <Pill href={KINEO_DOWNLOADS[os]} icon={os === "iphone" ? ArrowUpRight : ArrowDownToLine}>
       {LABELS[os]}
-      <Icon className="h-4 w-4" aria-hidden="true" />
-    </a>
+    </Pill>
   );
 }

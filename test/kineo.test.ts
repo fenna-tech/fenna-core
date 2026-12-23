@@ -51,9 +51,6 @@ describe("kineo routes exist", () => {
       expect(typeof mod.default).toBe("function");
     });
   }
-  it("components exist", () => {
-    expect(exists("src/components/kineo-chrome.tsx")).toBe(true);
-  });
 });
 
 describe("overview page (/apps/kineo)", () => {
@@ -122,17 +119,15 @@ describe("key legal content", () => {
   });
 });
 
-describe("LegalDoc + chrome", () => {
-  it("LegalDoc supports kineo and uses KineoChrome", () => {
-    const src = read("src/components/legal-doc.tsx");
-    expect(src).toContain("kineo");
-    expect(src).toContain("KineoChrome");
-  });
-  it("KineoChrome links Overview / Privacy / Terms", () => {
-    const src = read("src/components/kineo-chrome.tsx");
-    for (const l of ["Overview", "Privacy", "Terms", "/apps/kineo", "/apps/kineo/privacy", "/apps/kineo/terms"]) {
-      expect(src).toContain(l);
+describe("site frame on product and legal pages", () => {
+  it.each(["upload", "navigate", "kineo"])("%s pages link to overview, privacy and terms", async (key) => {
+    for (const sub of ["", "/privacy", "/terms"]) {
+      const links = hrefs(await render(`src/app/apps/${key}${sub}/page.tsx`));
+      for (const h of [`/apps/${key}`, `/apps/${key}/privacy`, `/apps/${key}/terms`]) expect(links).toContain(h);
     }
+  });
+  it("marks the current page in the nav", async () => {
+    expect(await render(PAGES.terms)).toMatch(/aria-current="page"[^>]*href="\/apps\/kineo\/terms"/);
   });
 });
 
@@ -181,9 +176,6 @@ describe("no regressions", () => {
     for (const l of ["/apps/navigate/privacy", "/apps/navigate/terms", "/apps/upload/privacy", "/apps/upload/terms"]) {
       expect(footer).toContain(l);
     }
-    const legal = read("src/components/legal-doc.tsx");
-    expect(legal).toContain("NavigateChrome");
-    expect(legal).toContain("UploadChrome");
   });
   it("existing navigate redirects remain", async () => {
     const cfg = (await import(/* @vite-ignore */ resolve(ROOT, "next.config.mjs"))).default;

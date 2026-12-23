@@ -1,4 +1,4 @@
-/** Shared by the header and footer. */
+/** Shared by the header and footer. `docs` is an extra page listed under the product in the nav. */
 export const PRODUCTS = [
   {
     key: "upload",
@@ -13,6 +13,7 @@ export const PRODUCTS = [
     name: "NavigateMyDay",
     summary: "Today’s calendar stops, one tap from directions",
     href: "/apps/navigate",
+    docs: "/apps/navigate/docs",
     privacy: "/apps/navigate/privacy",
     terms: "/apps/navigate/terms",
   },

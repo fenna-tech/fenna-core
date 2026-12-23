@@ -43,12 +43,12 @@ export default function UploadPortalTermsPage() {
       <Section id="scope" title="1. Scope and acceptance">
         <p>
           These terms cover use of fenna.tech’s{" "}
-          <strong className="text-[var(--color-text-primary)]">
+          <strong className="text-ink">
             secure upload portal
           </strong>
           , including the live General Movements Assessment Parent Upload Portal
           built with the Developmental Disabilities Association (
-          <strong className="text-[var(--color-text-primary)]">DDA</strong>).
+          <strong className="text-ink">DDA</strong>).
         </p>
         <p>
           fenna.tech is published by Marcus Fan. Questions:{" "}
@@ -78,7 +78,7 @@ export default function UploadPortalTermsPage() {
         </List>
         <p>
           It is{" "}
-          <strong className="text-[var(--color-text-primary)]">not</strong> a
+          <strong className="text-ink">not</strong> a
           full electronic medical record, video editing tool, or general
           file-sharing platform.
         </p>
@@ -87,19 +87,19 @@ export default function UploadPortalTermsPage() {
       <Section id="eligibility" title="3. Who may use it">
         <List>
           <li>
-            <strong className="text-[var(--color-text-primary)]">
+            <strong className="text-ink">
               Organizations
             </strong>{" "}
             may use a deployment they have arranged with fenna.tech, subject to
             any separate agreement.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Staff</strong>{" "}
+            <strong className="text-ink">Staff</strong>{" "}
             may use the admin console only with an allowlisted account and only
             for legitimate organizational purposes.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">
+            <strong className="text-ink">
               Parents and other uploaders
             </strong>{" "}
             may use a link solely to submit the requested file for the person and
@@ -175,9 +175,9 @@ export default function UploadPortalTermsPage() {
       <Section id="disclaimers" title="9. Disclaimers">
         <p>
           The portal is provided{" "}
-          <strong className="text-[var(--color-text-primary)]">as is</strong>{" "}
+          <strong className="text-ink">as is</strong>{" "}
           and{" "}
-          <strong className="text-[var(--color-text-primary)]">
+          <strong className="text-ink">
             as available
           </strong>
           , to the fullest extent permitted by law. fenna.tech disclaims

@@ -15,15 +15,15 @@ export function TestFlightQrToggle({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mt-4">
-      <p className="text-sm text-[var(--color-text-secondary)]">
+    <div className="mt-1">
+      <p className="text-sm text-ink-soft">
         On a computer?{" "}
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-controls="testflight-qr-panel"
-          className="rounded-sm text-[var(--color-accent-text)] underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
+          className="py-2 text-ink underline underline-offset-4"
         >
           {open ? "Hide the QR code" : "Show a QR code"}
         </button>{" "}
@@ -32,8 +32,8 @@ export function TestFlightQrToggle({
 
       {open && (
         <div id="testflight-qr-panel" className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-          {/* Always on white, so the iPhone camera reads it in dark mode too. */}
-          <div className="w-fit shrink-0 rounded-xl border border-[var(--color-border-subtle)] bg-white p-3">
+          {/* Always on white, so the iPhone camera reads it. */}
+          <div className="w-fit shrink-0 rounded-xl bg-white p-3">
             <svg
               role="img"
               aria-label={`QR code that opens the ${appName} TestFlight invite`}
@@ -45,10 +45,10 @@ export function TestFlightQrToggle({
               <path d={path} fill="currentColor" />
             </svg>
           </div>
-          <p className="max-w-[24rem] text-sm leading-[1.6] text-[var(--color-text-secondary)] [text-wrap:pretty]">
+          <p className="max-w-[24rem] text-sm leading-[1.6] text-ink-soft [text-wrap:pretty]">
             Point your iPhone camera at the code to open the {appName} invite
             in TestFlight.
-            <span className="mt-1 block break-all font-mono text-[var(--color-text-muted)]">{url}</span>
+            <span className="mt-1 block break-all font-mono">{url}</span>
           </p>
         </div>
       )}

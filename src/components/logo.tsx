@@ -29,16 +29,3 @@ export function LogoMark({
     </svg>
   );
 }
-
-/** Mark inside a botanical tile, matching the brand app icon. */
-export function LogoTile({ className }: { className?: string }) {
-  return (
-    <span
-      className={`flex items-center justify-center rounded-[0.7rem] bg-[var(--color-accent-solid)] text-[var(--color-text-on-accent)] shadow-sm border border-black/5 dark:border-white/10 ${
-        className ?? "h-8 w-8"
-      }`}
-    >
-      <LogoMark className="h-[62%] w-[62%]" />
-    </span>
-  );
-}

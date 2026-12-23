@@ -1,12 +1,7 @@
 @import "tailwindcss";
 
-/* next-themes toggles a `.dark` class, so `dark:` must not follow the OS. */
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  /* ==========================================================================
-     Primitives: warm stone neutrals and fern
-     ========================================================================== */
+  /* Primitives: warm stone neutrals, fern and terracotta */
 
   /* Stone ramp, warm paper to near-black */
   --stone-25: #fefdfc;  /* oklch(99.4% 0.002 90) - Light elevated card surface */
@@ -43,296 +38,249 @@
   --terra-700: #8c3d22; /* oklch(46.0% 0.115 39) - Light warm accent text (7.06:1 AAA on stone-50) */
   --terra-900: #361e14; /* oklch(26.5% 0.042 42) - Dark warm accent subtle bg */
 
-  /* Status / Secondary Ramps (Hue separated >= 15° from 153°) */
-  /* Warm Ochre (Hue 72°-78° - warnings & beta badges) */
-  --ochre-100: #faebd3; /* oklch(94.5% 0.035 78) - Light warning/beta subtle background */
-  --ochre-300: #e8bc7d; /* oklch(82.0% 0.095 76) - Dark warning/beta text */
-  --ochre-700: #744703; /* oklch(44.0% 0.095 68) - Light warning/beta text (6.76:1 AA on ochre-100) */
-  --ochre-900: #32220c; /* oklch(26.5% 0.042 72) - Dark warning/beta subtle background */
-
-  /* Terracotta Clay (Hue 28° - danger & destructive states) */
-  --clay-100: #ffe6e2;  /* oklch(94.5% 0.030 28) - Light danger subtle background */
-  --clay-300: #f8aa9f;  /* oklch(81.0% 0.095 28) - Dark danger text & solid */
-  --clay-600: #9d352d;  /* oklch(48.0% 0.140 28) - Light danger solid fill */
-  --clay-700: #862721;  /* oklch(42.0% 0.130 28) - Light danger text (7.60:1 AAA on clay-100) */
-  --clay-900: #381c19;  /* oklch(26.5% 0.045 28) - Dark danger subtle background */
-
-  /* ==========================================================================
-     TIER 2 SEMANTIC ROLE TOKENS (Light Mode)
-     ========================================================================== */
-  --color-bg-page: var(--stone-50);
-  --color-bg-subtle: var(--stone-100);
-  --color-bg-surface: var(--stone-25);
-  --color-bg-surface-hover: var(--stone-100);
-  --color-bg-sunken: var(--stone-100);
-  --color-bg-spotlight: var(--stone-950);
-
-  --color-text-primary: var(--stone-950);
-  --color-text-secondary: var(--stone-600);
-  --color-text-muted: var(--stone-500);
-  --color-text-on-accent: var(--stone-25);
-  --color-text-on-spotlight: var(--stone-50);
-
-  --color-border-subtle: var(--stone-200);
-  --color-border: var(--stone-200);
-  --color-border-strong: var(--stone-300);
-  --color-border-focus: var(--fern-600);
-  --color-separator: var(--stone-200);
-
-  /* Primary CTA: Neutral high-contrast ink (Claude / Cohere / Programa pattern) */
-  --color-cta-primary-bg: var(--stone-950);
-  --color-cta-primary-hover: var(--stone-800);
-  --color-cta-primary-text: var(--stone-25);
-
-  /* Restrained Botanical Brand Accent (10% surgical emphasis) */
-  --color-accent-subtle: var(--fern-100);
-  --color-accent-border: var(--fern-200);
-  --color-accent-solid: var(--fern-700);
-  --color-accent-solid-hover: var(--fern-800);
-  --color-accent-text: var(--fern-600);
-
-  /* Secondary Warm Terracotta Accent */
-  --color-terra-subtle: var(--terra-100);
-  --color-terra-text: var(--terra-700);
-
-  --color-warning-subtle: var(--ochre-100);
-  --color-warning-text: var(--ochre-700);
-
-  --color-danger-subtle: var(--clay-100);
-  --color-danger-solid: var(--clay-600);
-  --color-danger-text: var(--clay-700);
-
-  /* Neutral Layered Elevation Shadows */
-  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.04), 0 4px 12px oklch(0 0 0 / 0.03);
-  --shadow-raised: 0 2px 6px oklch(0 0 0 / 0.05), 0 12px 28px oklch(0 0 0 / 0.06);
-
-  /* ==========================================================================
-     BACKWARD-COMPATIBLE LEGACY ALIASES (Light Mode)
-     ========================================================================== */
-  --cream: var(--stone-50);
-  --cream-deep: var(--stone-100);
-  --ink: var(--stone-950);
-  --ink-soft: var(--stone-600);
-  --moss: var(--fern-600);
-  --leaf: var(--fern-500);
-  --forest: var(--fern-800);
-  --mist: var(--stone-200);
-  --card: var(--stone-25);
-
-  --bloom-leaf: rgba(89, 142, 105, 0.08);
-  --bloom-moss: rgba(60, 111, 76, 0.06);
-  --bloom-mist: rgba(224, 221, 215, 0.4);
-}
-
-.dark {
-  /* ==========================================================================
-     TIER 2 SEMANTIC ROLE TOKENS (Dark Mode)
-     ========================================================================== */
-  --color-bg-page: var(--stone-950);
-  --color-bg-subtle: var(--stone-900);
-  --color-bg-surface: var(--stone-850);
-  --color-bg-surface-hover: var(--stone-800);
-  --color-bg-sunken: var(--stone-900);
-  --color-bg-spotlight: var(--stone-850);
-
-  --color-text-primary: var(--stone-50);
-  --color-text-secondary: var(--stone-200);
-  --color-text-muted: var(--stone-300);
-  --color-text-on-accent: var(--stone-950);
-  --color-text-on-spotlight: var(--stone-50);
-
-  --color-border-subtle: var(--stone-800);
-  --color-border: var(--stone-700);
-  --color-border-strong: var(--stone-600);
-  --color-border-focus: var(--fern-300);
-  --color-separator: var(--stone-800);
-
-  /* Primary button: light on dark */
-  --color-cta-primary-bg: var(--stone-50);
-  --color-cta-primary-hover: var(--stone-200);
-  --color-cta-primary-text: var(--stone-950);
-
-  /* Restrained Botanical Brand Accent */
-  --color-accent-subtle: var(--fern-900);
-  --color-accent-border: var(--fern-700);
-  --color-accent-solid: var(--fern-300);
-  --color-accent-solid-hover: var(--fern-200);
-  --color-accent-text: var(--fern-300);
-
-  /* Secondary Warm Terracotta Accent */
-  --color-terra-subtle: var(--terra-900);
-  --color-terra-text: var(--terra-300);
-
-  --color-warning-subtle: var(--ochre-900);
-  --color-warning-text: var(--ochre-300);
-
-  --color-danger-subtle: var(--clay-900);
-  --color-danger-solid: var(--clay-300);
-  --color-danger-text: var(--clay-300);
-
-  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.25), 0 4px 12px oklch(0 0 0 / 0.18);
-  --shadow-raised: 0 4px 10px oklch(0 0 0 / 0.30), 0 16px 32px oklch(0 0 0 / 0.25);
-
-  /* ==========================================================================
-     BACKWARD-COMPATIBLE LEGACY ALIASES (Dark Mode)
-     ========================================================================== */
-  --cream: var(--stone-950);
-  --cream-deep: var(--stone-900);
-  --ink: var(--stone-50);
-  --ink-soft: var(--stone-200);
-  --moss: var(--fern-300);
-  --leaf: var(--fern-400);
-  --forest: var(--fern-200);
-  --mist: var(--stone-800);
-  --card: var(--stone-850);
-
-  --bloom-leaf: rgba(158, 200, 170, 0.06);
-  --bloom-moss: rgba(89, 142, 105, 0.05);
-  --bloom-mist: rgba(33, 32, 30, 0.5);
-
-  color-scheme: dark;
-}
-
-/* NavigateMyDay "Earth" accent (Figma v2 palette), scoped to its pages and install card */
-.brand-navigate {
-  --color-accent-subtle: var(--terra-100);
-  --color-accent-border: #e6c3ae;
-  --color-accent-solid: #9e502b;
-  --color-accent-solid-hover: #8b4626;
-  --color-accent-text: #9e502b;
-  --color-border-focus: #9e502b;
-}
-
-.dark .brand-navigate {
-  --color-accent-subtle: var(--terra-900);
-  --color-accent-border: #6b3a22;
-  --color-accent-solid: #e39a74;
-  --color-accent-solid-hover: var(--terra-300);
-  --color-accent-text: #e39a74;
-  --color-border-focus: #e39a74;
-}
-
-@theme inline {
-  /* Tier 1 Primitive Ramps */
-  --color-stone-25: var(--stone-25);
-  --color-stone-50: var(--stone-50);
-  --color-stone-100: var(--stone-100);
-  --color-stone-200: var(--stone-200);
-  --color-stone-300: var(--stone-300);
-  --color-stone-400: var(--stone-400);
-  --color-stone-500: var(--stone-500);
-  --color-stone-600: var(--stone-600);
-  --color-stone-700: var(--stone-700);
-  --color-stone-800: var(--stone-800);
-  --color-stone-850: var(--stone-850);
-  --color-stone-900: var(--stone-900);
-  --color-stone-950: var(--stone-950);
-
-  --color-fern-50: var(--fern-50);
-  --color-fern-100: var(--fern-100);
-  --color-fern-200: var(--fern-200);
-  --color-fern-300: var(--fern-300);
-  --color-fern-400: var(--fern-400);
-  --color-fern-500: var(--fern-500);
-  --color-fern-600: var(--fern-600);
-  --color-fern-700: var(--fern-700);
-  --color-fern-800: var(--fern-800);
-  --color-fern-900: var(--fern-900);
-  --color-fern-950: var(--fern-950);
-
-  --color-ochre-100: var(--ochre-100);
-  --color-ochre-300: var(--ochre-300);
-  --color-ochre-700: var(--ochre-700);
-  --color-ochre-900: var(--ochre-900);
-
-  --color-clay-100: var(--clay-100);
-  --color-clay-300: var(--clay-300);
-  --color-clay-600: var(--clay-600);
-  --color-clay-700: var(--clay-700);
-  --color-clay-900: var(--clay-900);
-
-  /* Tier 2 Semantic Role Tokens */
-  --color-bg-page: var(--color-bg-page);
-  --color-bg-subtle: var(--color-bg-subtle);
-  --color-bg-surface: var(--color-bg-surface);
-  --color-bg-surface-hover: var(--color-bg-surface-hover);
-  --color-bg-sunken: var(--color-bg-sunken);
-  --color-bg-spotlight: var(--color-bg-spotlight);
-
-  --color-text-primary: var(--color-text-primary);
-  --color-text-secondary: var(--color-text-secondary);
-  --color-text-muted: var(--color-text-muted);
-  --color-text-on-accent: var(--color-text-on-accent);
-  --color-text-on-spotlight: var(--color-text-on-spotlight);
-
-  --color-border-subtle: var(--color-border-subtle);
-  --color-border: var(--color-border);
-  --color-border-strong: var(--color-border-strong);
-  --color-border-focus: var(--color-border-focus);
-  --color-separator: var(--color-separator);
-
-  --color-accent-subtle: var(--color-accent-subtle);
-  --color-accent-border: var(--color-accent-border);
-  --color-accent-solid: var(--color-accent-solid);
-  --color-accent-solid-hover: var(--color-accent-solid-hover);
-  --color-accent-text: var(--color-accent-text);
-
-  --color-cta-primary-bg: var(--color-cta-primary-bg);
-  --color-cta-primary-hover: var(--color-cta-primary-hover);
-  --color-cta-primary-text: var(--color-cta-primary-text);
-
-  --color-terra-subtle: var(--color-terra-subtle);
-  --color-terra-text: var(--color-terra-text);
-
-  --color-warning-subtle: var(--color-warning-subtle);
-  --color-warning-text: var(--color-warning-text);
-
-  --color-danger-subtle: var(--color-danger-subtle);
-  --color-danger-solid: var(--color-danger-solid);
-  --color-danger-text: var(--color-danger-text);
-
-  /* Legacy Aliases */
-  --color-cream: var(--cream);
-  --color-cream-deep: var(--cream-deep);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-moss: var(--moss);
-  --color-leaf: var(--leaf);
-  --color-forest: var(--forest);
-  --color-mist: var(--mist);
-  --color-card: var(--card);
-
-  /* Typography */
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
+  /* NavigateMyDay "Earth" accent (Figma v2 palette) */
+  --earth-600: #9e502b;
+  --earth-950: #1d0f09;
 }
 
 /*
- * Page background on <html>.
- * scroll-padding-block-start accommodates the sticky SiteHeader.
+ * One colour per page, fading to a darker shade at the bottom (Figma: "Page colour (MAR-184)"). SiteFrame sets
+ * data-palette, and <html> reads it so overscroll and the page edges match.
+ * Keep the backgrounds in step with THEME_COLOUR in site-frame.tsx.
  */
 html {
-  background: var(--color-bg-page);
-  scroll-padding-block-start: 5rem;
+  --page: var(--fern-800);
+  --page-end: var(--fern-950);
+  --tone-accent: var(--fern-600);
+
+  --ink: var(--stone-50);
+  --ink-soft: var(--stone-300);
+  --line: rgb(250 248 245 / 0.16);
+  --pill: rgb(19 19 17 / 0.55);
+  --panel: rgb(19 19 17 / 0.22);
+
+  /* Height of the first row: the headline sits above it, the nav and content start at it. */
+  --fold: clamp(20rem, 53svh, 38rem);
+
+  background: var(--page-end);
+  color-scheme: dark;
+  /* Height of the sticky bar, which only small screens have. */
+  --bar: 3.5rem;
+  scroll-padding-block-start: calc(var(--bar) + 1.5rem);
+
+  @media (min-width: 64rem) {
+    --bar: 0px;
+  }
+}
+
+html:has([data-palette="upload"]) {
+  --page: var(--stone-800);
+  --page-end: var(--stone-950);
+  --tone-accent: var(--stone-600);
+}
+
+html:has([data-palette="navigate"]) {
+  --page: var(--terra-900);
+  --page-end: var(--earth-950);
+  --tone-accent: var(--earth-600);
+}
+
+html:has([data-palette="kineo"]) {
+  --page: var(--fern-900);
+  --page-end: var(--fern-950);
+  --tone-accent: var(--fern-700);
+}
+
+html:has([data-palette="install"]) {
+  --page: var(--stone-850);
+  --page-end: var(--stone-950);
+  --tone-accent: var(--stone-700);
+}
+
+html:has([data-palette="about"]) {
+  --page: var(--stone-700);
+  --page-end: var(--stone-850);
+  --tone-accent: var(--stone-500);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-tone-accent: var(--tone-accent);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-pill: var(--pill);
+  --color-pill-hover: var(--stone-950);
+  --color-panel: var(--panel);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+
+  --text-hero: clamp(2.5rem, 3.9vw, 4.5rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.02em;
+  --text-section: clamp(2rem, 2.8vw, 3.25rem);
+  --text-section--line-height: 1.08;
+  --text-section--letter-spacing: -0.015em;
+
+  --spacing-fold: var(--fold);
+}
+
+[data-palette] {
+  background: linear-gradient(to bottom, var(--page), transparent);
+}
+
+/* The small-screen bar and menu sit over the page, so they follow the gradient as it scrolls. */
+[data-bar] {
+  background: var(--page);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (width < 64rem) {
+    [data-bar] {
+      animation: follow-page linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  [data-bar] {
+    background: none;
+  }
+}
+
+@keyframes follow-page {
+  to {
+    background: var(--page-end);
+  }
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--page);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Showcase phones sit straight on the page colour and fade into it where they're cropped. */
+@utility fade-bottom {
+  mask-image: linear-gradient(to top, transparent, black 18%);
+}
+
+@utility fade-top {
+  mask-image: linear-gradient(to bottom, transparent, black 18%);
+}
+
+/*
+ * As a showcase image scrolls away it dissolves from the top down along a linear gradient.
+ * --fade runs from 0 (all visible) to 1 (gone). The browser drives it from the scroll position,
+ * except in the pinned story, where the image stays put and PinnedStory sets it instead.
+ */
+@property --fade {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes fade-away {
+  to {
+    --fade: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-showcase] {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent calc(var(--fade) * 140% - 40%),
+      black calc(var(--fade) * 140%)
+    );
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-showcase] {
+      animation: fade-away linear both;
+      animation-timeline: view(var(--bar) 0px);
+      animation-range: exit 0% exit 90%;
+    }
+
+    [data-pinned] [data-showcase] {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * Home: the three products share one pinned stage and cross-fade on scroll.
+ * PinnedStory only sets data-pinned on wide, tall screens without reduced
+ * motion. Everywhere else the products follow each other as normal sections.
+ */
+[data-pinned] {
+  height: calc(var(--story-count) * 100svh);
+}
+
+[data-pinned] > [data-story-stage] {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  align-items: center;
+}
+
+[data-pinned] [data-story-item] {
+  grid-area: 1 / 1;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-pinned] [data-story-item][data-active] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+[data-pinned] [data-showcase] {
+  aspect-ratio: auto;
+  height: clamp(15rem, 100svh - 32rem, 34rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+    transition: background-color 0.4s ease-out;
   }
-}
 
-body {
-  color: var(--color-text-primary);
-  font-family: var(--font-sans), system-ui, sans-serif;
-}
+  [data-story-item] {
+    transition: opacity 0.35s ease-out;
+  }
 
-::selection {
-  background: var(--color-accent-subtle);
-  color: var(--color-accent-solid);
+  [data-faq] {
+    interpolate-size: allow-keywords;
+  }
+
+  [data-faq]::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.2s ease-out,
+      content-visibility 0.2s allow-discrete;
+  }
+
+  [data-faq][open]::details-content {
+    height: auto;
+  }
 }

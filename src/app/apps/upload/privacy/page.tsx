@@ -41,12 +41,12 @@ export default function UploadPortalPrivacyPage() {
       <Section id="scope" title="1. Scope and publisher">
         <p>
           This privacy statement covers fenna.tech’s{" "}
-          <strong className="text-[var(--color-text-primary)]">
+          <strong className="text-ink">
             secure upload portal
           </strong>
           , including live deployments such as the General Movements Assessment
           Parent Upload Portal built with the Developmental Disabilities
-          Association (<strong className="text-[var(--color-text-primary)]">DDA</strong>).
+          Association (<strong className="text-ink">DDA</strong>).
         </p>
         <p>
           fenna.tech is published by Marcus Fan. For privacy questions, email{" "}
@@ -71,24 +71,24 @@ export default function UploadPortalPrivacyPage() {
         <p>
           Depending on how a deployment is configured, the portal may process:
         </p>
-        <div className="overflow-x-auto rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)]">
+        <div className="overflow-x-auto rounded-xl border border-line bg-panel">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/60">
-                <th className="px-4 py-3 font-semibold text-[var(--color-text-primary)]">
+              <tr className="border-b border-line bg-panel">
+                <th className="px-4 py-3 font-semibold text-ink">
                   Kind of information
                 </th>
-                <th className="px-4 py-3 font-semibold text-[var(--color-text-primary)]">
+                <th className="px-4 py-3 font-semibold text-ink">
                   Examples
                 </th>
-                <th className="px-4 py-3 font-semibold text-[var(--color-text-primary)]">
+                <th className="px-4 py-3 font-semibold text-ink">
                   Typical purpose
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--color-border-subtle)]">
+            <tbody className="divide-y divide-line">
               <tr>
-                <td className="px-4 py-3 font-medium text-[var(--color-text-primary)]">
+                <td className="px-4 py-3 font-medium text-ink">
                   Link details
                 </td>
                 <td className="px-4 py-3">
@@ -99,7 +99,7 @@ export default function UploadPortalPrivacyPage() {
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-medium text-[var(--color-text-primary)]">
+                <td className="px-4 py-3 font-medium text-ink">
                   Upload details
                 </td>
                 <td className="px-4 py-3">
@@ -110,7 +110,7 @@ export default function UploadPortalPrivacyPage() {
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-medium text-[var(--color-text-primary)]">
+                <td className="px-4 py-3 font-medium text-ink">
                   Uploaded files
                 </td>
                 <td className="px-4 py-3">
@@ -121,7 +121,7 @@ export default function UploadPortalPrivacyPage() {
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-medium text-[var(--color-text-primary)]">
+                <td className="px-4 py-3 font-medium text-ink">
                   Admin account details
                 </td>
                 <td className="px-4 py-3">
@@ -130,7 +130,7 @@ export default function UploadPortalPrivacyPage() {
                 <td className="px-4 py-3">Sign in to the admin console</td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-medium text-[var(--color-text-primary)]">
+                <td className="px-4 py-3 font-medium text-ink">
                   Operational logs
                 </td>
                 <td className="px-4 py-3">
@@ -145,7 +145,7 @@ export default function UploadPortalPrivacyPage() {
         </div>
         <p>
           Parents and other uploaders do{" "}
-          <strong className="text-[var(--color-text-primary)]">not</strong>{" "}
+          <strong className="text-ink">not</strong>{" "}
           create accounts. Opening a link does not require a Microsoft login.
         </p>
       </Section>
@@ -175,19 +175,19 @@ export default function UploadPortalPrivacyPage() {
       <Section id="access" title="6. Who can see what">
         <List>
           <li>
-            <strong className="text-[var(--color-text-primary)]">
+            <strong className="text-ink">
               Uploaders
             </strong>{" "}
             only see the upload page for their own link.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">
+            <strong className="text-ink">
               Allowlisted clinic or organization staff
             </strong>{" "}
             can use the admin console and access files in their own storage.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">
+            <strong className="text-ink">
               fenna.tech
             </strong>{" "}
             may access operational systems as needed to host, maintain, or
@@ -238,21 +238,21 @@ export default function UploadPortalPrivacyPage() {
       <Section id="choices" title="10. Your choices and requests">
         <List>
           <li>
-            <strong className="text-[var(--color-text-primary)]">
+            <strong className="text-ink">
               Parents / uploaders:
             </strong>{" "}
             contact the clinic or organization that sent you the link, or email{" "}
             <ContactEmail /> if you need help reaching them.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">
+            <strong className="text-ink">
               Organizations:
             </strong>{" "}
             manage links, settings, and storage access in the admin console;
             contact <ContactEmail /> for product or hosting questions.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">
+            <strong className="text-ink">
               Access or deletion requests
             </strong>{" "}
             for files already in organizational storage should go to that

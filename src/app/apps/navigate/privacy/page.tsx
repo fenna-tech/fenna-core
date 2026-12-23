@@ -72,12 +72,12 @@ export default function NavigateMyDayPrivacyPage() {
         <p>It also offers:</p>
         <List>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Assisted Care mode</strong> (optional):
+            <strong className="text-ink">Assisted Care mode</strong> (optional):
             a caregiver sets up places and shared events for someone who needs
             a simpler, read-only screen.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Location groups</strong> (optional):
+            <strong className="text-ink">Location groups</strong> (optional):
             members share places and events with each other.
           </li>
           <li>Siri shortcuts and CarPlay, on iOS only.</li>
@@ -106,7 +106,7 @@ export default function NavigateMyDayPrivacyPage() {
         <p>
           Some of this information is processed by Apple, Google or Microsoft
           to provide their services (for example, travel-time estimates). See{" "}
-          <a href="#service-providers" className="font-medium text-[var(--color-accent-text)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] rounded-xs">
+          <a href="#service-providers" className="font-medium text-ink underline underline-offset-4">
             Service providers
           </a>
           .
@@ -116,12 +116,12 @@ export default function NavigateMyDayPrivacyPage() {
       <Section id="calendar-access" title="4. Calendar access">
         <List>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Apple Calendar</strong> access uses
+            <strong className="text-ink">Apple Calendar</strong> access uses
             the standard iOS permission. You can change it at any time in iOS
             Settings. Apple Calendar is not available on Android.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Google Calendar and Microsoft Outlook</strong>{" "}
+            <strong className="text-ink">Google Calendar and Microsoft Outlook</strong>{" "}
             access uses OAuth sign-in. The sign-in is stored securely on your
             device and is used only to read and write your calendar events
             from the device.
@@ -172,7 +172,7 @@ export default function NavigateMyDayPrivacyPage() {
           travel times on Android, and location groups.
         </p>
         <p>
-          <strong className="text-[var(--color-text-primary)]">Travel times on Android.</strong> Android has
+          <strong className="text-ink">Travel times on Android.</strong> Android has
           no built-in travel-time service, so the app sends us the start and
           end coordinates of a trip, the travel mode and a random install
           identifier (device ID). We round the coordinates to about 11 metres
@@ -182,7 +182,7 @@ export default function NavigateMyDayPrivacyPage() {
           limit how many requests one install can make.
         </p>
         <p>
-          <strong className="text-[var(--color-text-primary)]">Location groups.</strong> When you use
+          <strong className="text-ink">Location groups.</strong> When you use
           location groups, we receive:
         </p>
         <List>
@@ -198,7 +198,7 @@ export default function NavigateMyDayPrivacyPage() {
           <li>your role in the group.</li>
         </List>
         <p>
-          <strong className="text-[var(--color-text-primary)]">Who can see it:</strong> group content
+          <strong className="text-ink">Who can see it:</strong> group content
           is visible to the group’s members. Group owners can see each
           member’s device name (“iPhone” or “Android device”) and role.
         </p>
@@ -211,27 +211,27 @@ export default function NavigateMyDayPrivacyPage() {
       <Section id="service-providers" title="7. Service providers">
         <p>We use these providers to run the app’s features:</p>
         <List>
-          <li><strong className="text-[var(--color-text-primary)]">Vercel</strong> – hosts our API.</li>
+          <li><strong className="text-ink">Vercel</strong> – hosts our API.</li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Neon</strong> – Postgres database for
+            <strong className="text-ink">Neon</strong> – Postgres database for
             location-group data, provided through Vercel.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Google</strong> – sign-in, the Google
+            <strong className="text-ink">Google</strong> – sign-in, the Google
             Calendar API, and address suggestions (Google Places), which
             receive the address text you type.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">OpenRouteService</strong> (HeiGIT,
+            <strong className="text-ink">OpenRouteService</strong> (HeiGIT,
             Germany) – travel times on Android. It receives the rounded start
             and end points of a trip, not your device ID.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Microsoft</strong> – sign-in and the
+            <strong className="text-ink">Microsoft</strong> – sign-in and the
             Microsoft Graph Calendar API.
           </li>
           <li>
-            <strong className="text-[var(--color-text-primary)]">Apple</strong> – on iOS, MapKit
+            <strong className="text-ink">Apple</strong> – on iOS, MapKit
             travel times and address search, Siri, and iCloud Keychain and
             Calendar.
           </li>
@@ -319,7 +319,7 @@ export default function NavigateMyDayPrivacyPage() {
           Personal Information Protection Act (BC PIPA), and the California Consumer Privacy
           Act as amended by the California Privacy Rights Act (CCPA/CPRA).
         </p>
-        <p><strong className="text-[var(--color-text-primary)]">GDPR and UK GDPR.</strong> You may have the right to:</p>
+        <p><strong className="text-ink">GDPR and UK GDPR.</strong> You may have the right to:</p>
         <List>
           <li>access the personal information we hold about you;</li>
           <li>correct inaccurate information;</li>
@@ -330,14 +330,14 @@ export default function NavigateMyDayPrivacyPage() {
           <li>complain to your local data protection authority.</li>
         </List>
         <p>
-          <strong className="text-[var(--color-text-primary)]">Canada (PIPEDA and BC PIPA).</strong>{" "}
+          <strong className="text-ink">Canada (PIPEDA and BC PIPA).</strong>{" "}
           You may have the right to access the personal information we hold
           about you, ask us to correct it, withdraw your consent (subject to
           legal or contractual limits), and complain to the Office of the
           Privacy Commissioner of Canada or the Office of the Information and
           Privacy Commissioner for British Columbia.
         </p>
-        <p><strong className="text-[var(--color-text-primary)]">California (CCPA/CPRA).</strong> You may have the right to:</p>
+        <p><strong className="text-ink">California (CCPA/CPRA).</strong> You may have the right to:</p>
         <List>
           <li>know what personal information we collect, use and disclose;</li>
           <li>access, correct and delete your personal information;</li>
@@ -348,7 +348,7 @@ export default function NavigateMyDayPrivacyPage() {
           <li>not be discriminated against for exercising these rights.</li>
         </List>
         <p>
-          <strong className="text-[var(--color-text-primary)]">How to make a request.</strong> Email{" "}
+          <strong className="text-ink">How to make a request.</strong> Email{" "}
           <ContactEmail /> and tell us what you’d like to do. Because most data
           stays on your device, we can usually only act on location-group data
           we hold on our servers. To help us find it, include your group name
