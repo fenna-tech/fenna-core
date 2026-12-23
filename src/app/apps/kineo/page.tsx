@@ -52,7 +52,7 @@ export default function KineoPage() {
       <FeatureSection
         items={features}
         image={{
-          src: "/home/kineo-home.png",
+          src: "/kineo/home.png",
           width: 2560,
           height: 1600,
           alt: "kineō on a desktop, showing a list of made-up patients and visits ready to invoice.",

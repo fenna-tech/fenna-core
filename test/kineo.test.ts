@@ -93,8 +93,8 @@ describe("overview page (/apps/kineo)", () => {
 });
 
 describe.each([
-  ["privacy", PAGES.privacy, PRIVACY_HEADINGS, "Privacy policy", "/apps/kineo/terms", "December 16, 2026"],
-  ["terms", PAGES.terms, TERMS_HEADINGS, "Terms of use", "/apps/kineo/privacy", "December 16, 2026"],
+  ["privacy", PAGES.privacy, PRIVACY_HEADINGS, "Privacy policy", "/apps/kineo/terms", "December 23, 2026"],
+  ["terms", PAGES.terms, TERMS_HEADINGS, "Terms of use", "/apps/kineo/privacy", "December 23, 2026"],
 ] as const)("%s page", (_n, file, headings, h1, crossLink, updated) => {
   it("renders title, date and every section heading", async () => {
     const t = text(await render(file));

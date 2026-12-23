@@ -2,13 +2,13 @@ Skip to content
 
 # Terms of use
 
-Last updated December 16, 2026
+Last updated December 23, 2026
 
 ## Agreement
 
 These terms are an agreement between you and M2 Investments Corporation, doing business as fenna.tech, in British Columbia, Canada ("we", "us"), the maker of kineō. By creating an account or using kineō, you agree to these terms and to our Privacy policy.
 
-kineō is for regulated health professionals, starting with physiotherapists in British Columbia. To use it, you must be at least 19 and able to agree to these terms. If you use kineō for a clinic or company, you agree for it too.
+kineō is for regulated health professionals in British Columbia, such as physiotherapists. To use it, you must be at least 19 and able to agree to these terms. If you use kineō for a clinic or company, you agree for it too.
 
 ## The service
 

@@ -18,8 +18,8 @@ const SHOTS: Record<ProductKey, { alt: string; left: Shot; right: Shot }> = {
   },
   kineo: {
     alt: "kineō on a desktop: a blank SOAP note and an invoice waiting on payment, both for made-up patients.",
-    left: { src: "/home/kineo-note.png", width: 2560, height: 1600 },
-    right: { src: "/kineo/invoice.png", width: 2560, height: 1600 },
+    left: { src: "/kineo/note.png", width: 2560, height: 1600 },
+    right: { src: "/kineo/invoice-sent.png", width: 2560, height: 1600 },
   },
 };
 
