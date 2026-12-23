@@ -180,7 +180,7 @@ const CHANGES = [
 export default function HomePage() {
   return (
     <SiteFrame active="home">
-      <PageTitle lines={["Small apps for clinics", "and the people who work in them"]}>
+      <PageTitle lines={["We know you’re busy.", "We’re here to make sure you stay moving."]}>
         <div className="lg:col-span-5">
           <Pill href="#products">See the products</Pill>
         </div>
