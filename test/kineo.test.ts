@@ -65,11 +65,17 @@ describe("overview page (/apps/kineo)", () => {
     const t = text(await render(PAGES.overview));
     expect(t).toContain("Less paperwork, more patients");
     for (const s of ["Visit notes", "Invoicing", "Works offline"]) expect(t).toContain(s);
-    expect(t).toContain("Built for solo physios in BC");
+    expect(t).toContain("Built for solo clinicians in BC");
     expect(t.toLowerCase()).toContain("privacy");
     for (const p of ["Mac", "Windows", "iPhone", "Android"]) expect(t).toContain(p);
     expect(t.toLowerCase()).toContain("beta");
     expect(t).toContain("Download kineō");
+  });
+
+  it("speaks to clinicians in general, with physiotherapists as one example", async () => {
+    const mod = await import(/* @vite-ignore */ resolve(ROOT, PAGES.overview));
+    expect(JSON.stringify(mod.metadata)).not.toMatch(/physio/i);
+    expect(text(await render(PAGES.overview)).match(/physio\w*/gi)).toEqual(["physiotherapists"]);
   });
 
   it("has one primary action: Download", async () => {

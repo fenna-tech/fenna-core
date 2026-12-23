@@ -4,7 +4,7 @@ This is the code for [fenna.tech](https://fenna.tech), the website for fenna's a
 
 ## The apps
 
-- **kineō** keeps visit notes and invoices for physiotherapists, on computer and phone, and works offline. [fenna.tech/apps/kineo](https://fenna.tech/apps/kineo)
+- **kineō** keeps visit notes and invoices for clinicians, on computer and phone, and works offline. [fenna.tech/apps/kineo](https://fenna.tech/apps/kineo)
 - **NavigateMyDay** puts your calendar stops and regular locations one tap from directions on iPhone, and lets a team share places. [fenna.tech/apps/navigate](https://fenna.tech/apps/navigate)
 - **Secure Upload Portal** collects sensitive files through single-use links and saves them to an organization's cloud storage. [fenna.tech/apps/upload](https://fenna.tech/apps/upload)
 

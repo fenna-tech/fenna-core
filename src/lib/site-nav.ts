@@ -20,7 +20,7 @@ export const PRODUCTS = [
   {
     key: "kineo",
     name: "kineō",
-    summary: "Notes and invoicing for physiotherapists",
+    summary: "Notes and invoicing for clinicians",
     href: "/apps/kineo",
     privacy: "/apps/kineo/privacy",
     terms: "/apps/kineo/terms",
