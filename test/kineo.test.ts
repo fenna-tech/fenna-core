@@ -126,6 +126,12 @@ describe("site frame on product and legal pages", () => {
       for (const h of [`/apps/${key}`, `/apps/${key}/privacy`, `/apps/${key}/terms`]) expect(links).toContain(h);
     }
   });
+  it("lists NavigateMyDay, kineō, then Upload Portal in both menus", async () => {
+    const menus = (await render("src/app/page.tsx")).match(/<nav aria-label="Main".*?<\/nav>/gs) ?? [];
+    expect(menus).toHaveLength(2);
+    for (const menu of menus)
+      expect(hrefs(menu)).toEqual(["/", "/apps/navigate", "/apps/kineo", "/apps/upload", "/apps/install", "/about"]);
+  });
   it("marks the current page in the nav", async () => {
     expect(await render(PAGES.terms)).toMatch(/aria-current="page"[^>]*href="\/apps\/kineo\/terms"/);
   });

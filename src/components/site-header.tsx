@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/logo";
 import { MobileMenu } from "@/components/mobile-menu";
-import { PRODUCTS } from "@/lib/site-nav";
+import { MENU_PRODUCTS, type PRODUCTS } from "@/lib/site-nav";
 
 export type NavKey = "home" | (typeof PRODUCTS)[number]["key"] | "install" | "about";
 export type SubPage = "docs" | "privacy" | "terms";
@@ -37,7 +37,7 @@ function NavList({ active, sub }: { active?: NavKey; sub?: SubPage }) {
           Home
         </Row>
       </li>
-      {PRODUCTS.map((p) => (
+      {MENU_PRODUCTS.map((p) => (
         <li key={p.key}>
           <Row href={p.href} current={active === p.key && !sub}>
             {p.name}
