@@ -27,7 +27,7 @@ const SHOTS: Record<ProductKey, { alt: string; left: Shot; right: Shot }> = {
  * Two screenshots side by side, straight on the page colour. Phones rise into the left half
  * and hang from the top of the right one, so the two show different parts of the screen, and
  * fade out where they're cropped. Desktop screens are cropped to a rounded card.
- * Small screens get the left half only.
+ * Small screens get the left half only. data-showcase adds the fade on scroll (see globals.css).
  */
 export function ProductArt({ product, priority = false }: { product: ProductKey; priority?: boolean }) {
   const { alt, left, right } = SHOTS[product];
@@ -39,7 +39,7 @@ export function ProductArt({ product, priority = false }: { product: ProductKey;
 
   return (
     <div
-      data-story-art
+      data-showcase
       className="grid h-80 lg:aspect-[1048/432] lg:h-auto lg:grid-cols-2 lg:gap-4"
     >
       <div className={`relative overflow-hidden ${phone ? "fade-bottom" : "rounded-xl"}`}>

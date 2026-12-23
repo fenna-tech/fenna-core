@@ -2,6 +2,10 @@
 
 import { Children, useEffect, useRef, useState } from "react";
 
+/** How far through its screen of scrolling an item starts to dissolve, and where it's gone. */
+const FADE_FROM = 0.15;
+const FADE_TO = 0.6;
+
 /**
  * Pins its children to the screen one at a time and cross-fades between them on scroll.
  * Small or short screens and reduced motion get plain stacked sections (see globals.css).
@@ -23,15 +27,23 @@ export function PinnedStory({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!pinned) return;
+    const story = ref.current;
+    if (!pinned || !story) return;
+    const elements = [...story.querySelectorAll<HTMLElement>("[data-story-item]")];
     const onScroll = () => {
-      const top = ref.current?.getBoundingClientRect().top ?? 0;
-      const index = Math.round(-top / window.innerHeight);
-      setActive(Math.min(items.length - 1, Math.max(0, index)));
+      const screens = -story.getBoundingClientRect().top / window.innerHeight;
+      setActive(Math.min(items.length - 1, Math.max(0, Math.round(screens))));
+      elements.forEach((el, i) => {
+        const fade = (screens - i - FADE_FROM) / (FADE_TO - FADE_FROM);
+        el.style.setProperty("--fade", String(Math.min(1, Math.max(0, fade))));
+      });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      elements.forEach((el) => el.style.removeProperty("--fade"));
+    };
   }, [pinned, items.length]);
 
   /** Tabbing into a hidden item scrolls to it, so keyboard focus is never invisible. */

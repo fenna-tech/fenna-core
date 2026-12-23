@@ -18,18 +18,21 @@ export function FeatureSection({
           <RuledList items={items} />
         </div>
         {phone ? (
-          <div className="fade-bottom relative h-96 overflow-hidden lg:col-span-4 lg:h-auto lg:min-h-120">
-            <Image
-              {...image}
-              alt={image.alt}
-              sizes="280px"
-              className="absolute top-6 left-1/2 w-[min(70%,17.5rem)] -translate-x-1/2 rounded-t-[2.5rem] lg:top-10"
-            />
+          <div data-showcase className="grid h-96 lg:col-span-4 lg:h-auto lg:min-h-120">
+            <div className="fade-bottom relative overflow-hidden">
+              <Image
+                {...image}
+                alt={image.alt}
+                sizes="280px"
+                className="absolute top-6 left-1/2 w-[min(70%,17.5rem)] -translate-x-1/2 rounded-t-[2.5rem] lg:top-10"
+              />
+            </div>
           </div>
         ) : (
           <Image
             {...image}
             alt={image.alt}
+            data-showcase
             sizes="(min-width: 1024px) 700px, 160vw"
             className="h-80 rounded-xl object-cover object-left-top lg:col-span-4 lg:mt-6 lg:h-full"
           />

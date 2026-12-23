@@ -63,7 +63,13 @@ html {
 
   background: var(--page);
   color-scheme: dark;
-  scroll-padding-block-start: 5rem;
+  /* Height of the sticky bar, which only small screens have. */
+  --bar: 3.5rem;
+  scroll-padding-block-start: calc(var(--bar) + 1.5rem);
+
+  @media (min-width: 64rem) {
+    --bar: 0px;
+  }
 }
 
 html:has([data-palette="upload"]) {
@@ -144,6 +150,45 @@ summary::-webkit-details-marker {
 }
 
 /*
+ * As a showcase image scrolls away it dissolves from the top down along a linear gradient.
+ * --fade runs from 0 (all visible) to 1 (gone). The browser drives it from the scroll position,
+ * except in the pinned story, where the image stays put and PinnedStory sets it instead.
+ */
+@property --fade {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes fade-away {
+  to {
+    --fade: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-showcase] {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent calc(var(--fade) * 140% - 40%),
+      black calc(var(--fade) * 140%)
+    );
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-showcase] {
+      animation: fade-away linear both;
+      animation-timeline: view(var(--bar) 0px);
+      animation-range: exit 0% exit 90%;
+    }
+
+    [data-pinned] [data-showcase] {
+      animation: none;
+    }
+  }
+}
+
+/*
  * Home: the three products share one pinned stage and cross-fade on scroll.
  * PinnedStory only sets data-pinned on wide, tall screens without reduced
  * motion. Everywhere else the products follow each other as normal sections.
@@ -172,7 +217,7 @@ summary::-webkit-details-marker {
   pointer-events: auto;
 }
 
-[data-pinned] [data-story-art] {
+[data-pinned] [data-showcase] {
   aspect-ratio: auto;
   height: clamp(15rem, 100svh - 32rem, 34rem);
 }
